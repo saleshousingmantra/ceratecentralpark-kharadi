@@ -38,8 +38,8 @@ for f in sorted(files):
         o=len(re.findall(r'<'+tag+r'[\s>]',raw));c=raw.count('</'+tag+'>')
         if o!=c:bad.append((rel,'unbalanced <'+tag+'>',f'{o} open / {c} close'))
     rob=s.find('meta',{'name':'robots'})['content']
-    if rel in('/thank-you/index.html','/404.html','/sitemap/index.html') and 'noindex' not in rob:bad.append((rel,'should be noindex'))
-    if rel not in('/thank-you/index.html','/404.html','/sitemap/index.html') and 'noindex' in rob:bad.append((rel,'unexpected noindex'))
+    if rel in('/thank-you/index.html','/404.html') and 'noindex' not in rob:bad.append((rel,'should be noindex'))
+    if rel not in('/thank-you/index.html','/404.html') and 'noindex' in rob:bad.append((rel,'unexpected noindex'))
     for v in s.find_all(['link','script']):
         u=v.get('href') or v.get('src') or ''
         if u.startswith('/') and u.split('?')[0].endswith(('.css','.js')) and '?v=' not in u and 'cdn' not in u:bad.append((rel,'no ?v',u))

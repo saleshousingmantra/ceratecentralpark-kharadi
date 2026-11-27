@@ -3,6 +3,17 @@
 Facts come only from the developer's launch material shared by the sales team (price table, token offers, project summary).
 Anything not in that material is a TODO (see README); nothing is invented."""
 from urllib.parse import quote_plus
+import datetime as _dt, glob as _glob, hashlib as _hl, os as _os
+
+
+def _ver():
+    """Cache-busting version: a hash of the CSS and JS sources, so ?v= changes only when those files change."""
+    base = _os.path.join(_os.path.dirname(__file__), "src")
+    h = _hl.md5()
+    for f in sorted(_glob.glob(base + "/css/*.css") + _glob.glob(base + "/js/*.js")):
+        h.update(open(f, "rb").read())
+    return h.hexdigest()[:8]
+
 
 DOMAIN = "https://ceratecentralpark.com"
 NAME = "Ceratec Central Park Kharadi"
@@ -10,8 +21,8 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261129a"
-TODAY = "2026-11-28"
+VER = _ver()
+TODAY = _dt.date.today().isoformat()
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Ceratec+Central+Park+Awhalwadi+Pune"

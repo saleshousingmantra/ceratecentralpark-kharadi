@@ -5,6 +5,7 @@ import json, os, re, html
 from PIL import Image
 from content import *
 from extra import EXTRA
+import legal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -74,13 +75,16 @@ def brand(cls="brand", href="/"):
 
 
 # ------------------------------------------------------------------ head
-def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", og_image=OG, type_="website", blog=False, preload=""):
+def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", og_image=OG, type_="website", blog=False, preload="", keywords=None):
     url = DOMAIN + path
     og_alt = f"{SHORT}: European-inspired homes by {DEV}"
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>' for j in jsonld)
     cssfile = "blog" if blog else "style"
+    kw = keywords or ", ".join([re.sub(r"\s*\|.*$", "", title), "Ceratec Central Park Kharadi", "Ceratec Central Park", "flats in Kharadi Pune", "Ceratec Group", "Awhalwadi Kharadi"])
+    lat, lon = MAPQ.split(",")
+    place_tags = f'<meta property="place:location:latitude" content="{lat}">\n<meta property="place:location:longitude" content="{lon}">\n' if path == "/" else ""
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -89,6 +93,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc, True)}">
 <meta name="author" content="{DEV}">
+<meta name="keywords" content="{E(kw, True)}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#8e0f1c">
 <meta name="format-detection" content="telephone=yes">
@@ -97,7 +102,9 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta name="geo.region" content="IN-MH">
 <meta name="geo.placename" content="Awhalwadi, Kharadi, Pune, Maharashtra">
-<meta property="og:type" content="{type_}">
+<meta name="geo.position" content="{lat};{lon}">
+<meta name="ICBM" content="{lat}, {lon}">
+{place_tags}<meta property="og:type" content="{type_}">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{E(title, True)}">
@@ -164,7 +171,7 @@ def interest_select(sid):
     return f'<select id="{sid}" name="interest" required>{opts}</select>'
 
 
-def form(p, form_id, button, title=None, consent="By submitting you agree to be contacted."):
+def form(p, form_id, button, title=None, consent='By submitting you agree to be contacted. See our <a href="/privacy-policy/">Privacy Policy</a>.'):
     t = f'<p class="ct" id="{p}FormTitle">{title}</p>' if title else ""
     meta = (f'<div class="form-meta"><span>{ic("building")}<span><small>Project</small><b data-config-text="PROJECT_NAME">{SHORT}</b></span></span>'
             f'<span>{ic("user")}<span><small>Relationship Manager</small><b data-config-text="DEFAULT_MANAGER_NAME">Ravindra Kagade</b></span></span></div>')
@@ -182,7 +189,7 @@ def form(p, form_id, button, title=None, consent="By submitting you agree to be 
 
 
 def footer(blog=False):
-    nav = [("Home", "/"), ("Guides", "/blog/"), ("Site map", "/sitemap/"), ("Pricing", "/#configurations"), ("Offers", "/#offers"), ("Location", "/#location"), ("Contact", "/#contact")]
+    nav = [("Home", "/"), ("Guides", "/blog/"), ("Site map", "/sitemap/"), ("Privacy", "/privacy-policy/"), ("Cookies", "/cookie-policy/"), ("Pricing", "/#configurations"), ("Offers", "/#offers"), ("Location", "/#location"), ("Contact", "/#contact")]
     links = "".join(f'<a href="{h}">{n}</a>' for n, h in nav)
     cta = ""
     if not blog:
@@ -416,7 +423,7 @@ def home():
     promos = [('ceratec-central-park-gold-token-ad', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-ad', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-ad', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
     promo = "".join(f'<li><button type="button" class="promo-b zoom" data-zoom="/images/promo/{f}.webp" data-alt="{E(a, True)}" aria-label="Enlarge advertisement">{img("/images/promo/" + f + ".webp", a, sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 72vw")}</button></li>' for f, a in promos)
     gs = {x["slug"]: x for x in GUIDES}
-    quick = "".join(f'<a href="{guide_path(gs[s])}">{n}</a>' for n, s in [("Price list", "ceratec-central-park-price-list"), ("Home types", "ceratec-central-park-floor-plans"), ("RERA details", "ceratec-central-park-rera-details"), ("2 BHK", "2-bhk-flats-in-kharadi-awhalwadi"), ("3 BHK", "3-bhk-flats-in-kharadi-awhalwadi"), ("Duplex", "4-5-bhk-duplex-in-kharadi-awhalwadi"), ("Amenities", "ceratec-central-park-amenities-buyers-guide")])
+    quick = "".join(f'<a href="{guide_path(gs[s])}">{n}</a>' for n, s in [("Price list", "ceratec-central-park-price-list"), ("Home types", "ceratec-central-park-floor-plans"), ("RERA details", "ceratec-central-park-rera-details"), ("2 BHK", "2-bhk-flats-in-kharadi-awhalwadi"), ("3 BHK", "3-bhk-flats-in-kharadi-awhalwadi"), ("Duplex", "4-5-bhk-duplex-in-kharadi-awhalwadi"), ("Amenities", "ceratec-central-park-amenities-buyers-guide"), ("EMI calculator", "home-loan-emi-calculator"), ("Under ₹1 Cr", "flats-under-1-crore-in-kharadi"), ("Brochure", "ceratec-central-park-brochure")])
 
     body = f"""<body>
 {SPRITE}
@@ -587,6 +594,11 @@ def guide_page(i, g_):
         {"@type": "BlogPosting", "@id": DOMAIN + path + "#article", "headline": title[:110], "description": g_["desc"], "image": OG, "datePublished": TODAY, "dateModified": TODAY,
          "inLanguage": "en-IN", "mainEntityOfPage": DOMAIN + path, "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "about": {"@id": DOMAIN + "/#residence"}, "isPartOf": {"@id": DOMAIN + "/#website"}},
         crumbs([("Home", "/"), ("Guides", "/blog/"), (cat_name, f"/blog/{cat_slug}/"), (title, path)])]}]
+    if g_.get("faq"):
+        ld[0]["@graph"].append({"@type": "FAQPage", "@id": DOMAIN + path + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g_["faq"]]})
+    if g_["cat"] == "tool":
+        ld[0]["@graph"].append({"@type": "WebApplication", "@id": DOMAIN + path + "#app", "name": title, "url": DOMAIN + path, "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+                                "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}})
     brandspan = "" if ("Ceratec Central Park" in title) else f'<span class="h1-brand">{BRAND}</span> '
     h = head(title if len(title) <= 60 else title[:57] + "…", g_["desc"], path, ld, type_="article", blog=True, **({"robots": "noindex, follow"} if g_.get("noindex") else {}))
     page = f"""<body class="blog">
@@ -647,7 +659,7 @@ def sitemap_html():
     path = "/sitemap/"
     sec = "".join(f'<h2>{CATS[c][1]}</h2><ul>' + "".join(f'<li><a href="{guide_path(x)}">{E(x["title"])}</a></li>' for x in GUIDES if x["cat"] == c) + "</ul>" for c in CATS)
     ld = [{"@context": "https://schema.org", "@graph": [org(), crumbs([("Home", "/"), ("Site map", path)])]}]
-    h = head(f"Site Map | {NAME}", f"All pages of the {NAME} website: home, price list, home types, RERA details, amenities and locality guides.", path, ld, robots="noindex, follow", blog=True)
+    h = head(f"Site Map | {NAME}", f"All pages of the {NAME} website: home, price list, home types, RERA details, amenities and locality guides.", path, ld, blog=True)
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
@@ -673,9 +685,50 @@ def utility_pages():
 {footer(True)}<script defer src="/js/blog.js?v={VER}"></script></body></html>""")
 
 
+def legal_pages():
+    ld = [{"@context": "https://schema.org", "@graph": [org()]}]
+    for path, (t, d, body) in (("/privacy-policy/", legal.PRIVACY), ("/cookie-policy/", legal.COOKIE)):
+        title = f"{t} | {BRAND}"
+        if len(title) > 60:
+            title = f"{t} | Ceratec Central Park"
+        hh = head(title, d[:160], path, ld, blog=True)
+        heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+        toc = "".join(f'<li><a href="#{a}">{x}</a></li>' for a, x in heads)
+        w(path.strip("/") + "/index.html", hh + f"""<body class="blog"><div id="rp" aria-hidden="true"></div>{header(True)}
+<main id="main"><section class="bhero"><div class="container"><p class="crumbs"><a href="/">Home</a> &rsaquo; {t}</p><h1>{t}: {BRAND}</h1><p class="dek">{E(d)}</p><div class="metarow"><span>Updated {TODAY}</span></div></div></section>
+<div class="post-layout container"><article class="post-body">{body}</article>
+<aside class="side"><details class="toc" open><summary>On this page</summary><ol>{toc}</ol></details></aside></div></main>
+{footer(True)}<script defer src="/js/blog.js?v={VER}"></script></body></html>""")
+
+
+def lastmods(urls):
+    """Honest <lastmod>: a page's date changes only when its content changes (dates and ?v= versions are ignored in the hash).
+    State lives in scripts/lastmod.json. The page's own dateModified and 'Updated' text are rewritten to match."""
+    import hashlib
+    mf = os.path.join(ROOT, "scripts", "lastmod.json")
+    old = json.load(open(mf)) if os.path.exists(mf) else {}
+    new, out = {}, {}
+    for u in urls:
+        fp = os.path.join(ROOT, u.strip("/"), "index.html") if u != "/" else os.path.join(ROOT, "index.html")
+        h = open(fp, encoding="utf8").read()
+        norm = re.sub(r"\?v=[0-9a-f]+", "", re.sub(r"20\d\d-\d\d-\d\d", "", h))
+        dg = hashlib.md5(norm.encode()).hexdigest()
+        prev = old.get(u)
+        date = prev["date"] if prev and prev["hash"] == dg else TODAY
+        new[u] = {"hash": dg, "date": date}
+        out[u] = date
+        if date != TODAY:
+            h2 = re.sub(r"20\d\d-\d\d-\d\d", lambda m: date if m.group(0) == TODAY else m.group(0), h)
+            if h2 != h:
+                open(fp, "w", encoding="utf8").write(h2)
+    json.dump(new, open(mf, "w"), indent=0, sort_keys=True)
+    return out
+
+
 def static_files():
-    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES if not x.get("noindex")]
-    w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES if not x.get("noindex")] + ["/sitemap/", "/privacy-policy/", "/cookie-policy/"]
+    lm = lastmods(urls)
+    w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{lm[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     w("manifest.webmanifest", json.dumps({"name": SHORT, "short_name": NAME, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#8e0f1c",
                                           "icons": [{"src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2))
@@ -692,4 +745,5 @@ if __name__ == "__main__":
         listing(f"/blog/{slug}/", f"{name} | {NAME}", d[:160], f"{name}: {BRAND}", d, [x for x in GUIDES if x["cat"] == c], crumb_name=name, parent=True)
     sitemap_html()
     utility_pages()
+    legal_pages()
     print("built; sitemap urls:", static_files())

@@ -172,7 +172,11 @@ def bhk_page(b, pl, places):
                 f"<p><strong>Is the project RERA registered?</strong> The number will be published here once the developer confirms it. Verify it on MahaRERA before paying any token.</p>")
     sect_more = f"<h2 id=\"more\">More in {place}</h2>" + other_links(b, pl, places) + "<p>Read the <a href=\"/blog/ceratec-central-park/" + ({"2": "2-bhk-flats-in-kharadi-awhalwadi", "3": "3-bhk-flats-in-kharadi-awhalwadi", "4.5": "4-5-bhk-duplex-in-kharadi-awhalwadi"}[b]) + f"/\">full {lab} guide</a> for questions to ask the sales team.</p>"
     body = intro + sect_place + sect_suit + sect_cost + sect_sc + sect_check + sect_faq + sect_more + C.CTA
-    return dict(slug=page_slug(b, pl["key"]), cat=CAT, title=title, desc=desc,
+    faq = [(f"What is the price of a {lab} at Ceratec Central Park?", f"From {inr(lo)} to {inr(hi)}, depending on the variant and floor. Terms and conditions apply."),
+           ("What is the carpet area?", f"{area}."),
+           ("Is there a token offer?", f"Yes, the launch material lists a {tk['name']} of {tk['amount']} with total benefits of {tk['total']} and a {tp['name']} of {tp['amount']} with total benefits of {tp['total']}. Terms and conditions apply."),
+           ("Is the project RERA registered?", "The number will be published here once the developer confirms it. Verify it on MahaRERA before paying any token.")]
+    return dict(slug=page_slug(b, pl["key"]), cat=CAT, title=title, desc=desc, faq=faq,
                 takeaways=[f"{lab} homes at Ceratec Central Park run {area} carpet, from {inr(lo)} to {inr(hi)}.",
                            f"The project is at Awhalwadi, Kharadi, Pune: use the map links to check your {place} route.",
                            "Compare total cost and carpet area, and verify RERA before paying a token."], body=body)

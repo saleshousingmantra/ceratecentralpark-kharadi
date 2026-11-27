@@ -30,3 +30,9 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 
 ## Note on the launch advertisements
 `images/promo/` holds the developer's three launch ads (pricing, Gold Token, Platinum Token), shown under the hero. The artwork itself contains spelling slips ("ACERS", "BENIFIT"); ask the developer for corrected files and replace the images (same file names) when they arrive.
+
+## Audit and policies
+- Run `python3 scripts/audit_seo.py` after every build; it must print `AUDIT PASSED: 0 problems`.
+- `/privacy-policy/` and `/cookie-policy/` (copy in `scripts/legal.py`) describe what the site does today. Update them, and add a consent banner, before adding analytics, ad pixels or a chat widget. Have a lawyer review before launch.
+- CSS/JS `?v=` is a hash of the source files (`_ver()` in `content.py`). Sitemap `<lastmod>` comes from `scripts/lastmod.json` (content hashes); commit that file.
+- Images are cached for a year: when you replace an image, give it a new file name.
