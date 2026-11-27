@@ -27,3 +27,6 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 1. Create a GitHub repo, push `main`, connect it to the Hostinger website for ceratecentralpark.com (auto-deploy), or upload a zip of the site without `.git`, `scripts/` and `*.md`.
 2. Check `/`, `/blog/`, `/sitemap.xml`, `/robots.txt` return 200 and the live title matches.
 3. Search Console: add the Domain property (DNS TXT), submit `sitemap.xml`, request indexing for the home page and the project pages.
+
+## Note on the launch advertisements
+`images/promo/` holds the developer's three launch ads (pricing, Gold Token, Platinum Token), shown under the hero. The artwork itself contains spelling slips ("ACERS", "BENIFIT"); ask the developer for corrected files and replace the images (same file names) when they arrive.

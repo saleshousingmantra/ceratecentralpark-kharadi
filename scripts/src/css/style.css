@@ -760,3 +760,12 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .modal-logo { width: auto; height: 50px; filter: none; }
 .dev-brand img.dev-logo { width: auto; height: 56px; }
 @media (max-width: 430px) { .brand .brand-logo { height: 40px; } .brand .bt b { font-size: 14px; white-space: nowrap; } .brand .bt small { font-size: 9px; letter-spacing: .22em; } .brand .brand-logo + .bt { padding-left: 9px; } }
+
+/* Launch advertisements under the hero */
+.promo { padding-block: 10px 6px; }
+.promo-row { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.promo-b { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #5c0a12; cursor: zoom-in; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+.promo-b:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.promo-b img { width: 100%; height: auto; display: block; }
+.promo-note { text-align: center; margin: 12px 0 0; }
+@media (max-width: 767px) { .promo-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .promo-row::-webkit-scrollbar { display: none; } .promo-row li { scroll-snap-align: center; } }
