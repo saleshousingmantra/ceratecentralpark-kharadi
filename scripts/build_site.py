@@ -75,9 +75,9 @@ def brand(cls="brand", href="/"):
 
 
 # ------------------------------------------------------------------ head
-def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", og_image=OG, type_="website", blog=False, preload="", keywords=None):
+def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", og_image=OG, type_="website", blog=False, preload="", keywords=None, og_alt=None):
     url = DOMAIN + path
-    og_alt = f"{SHORT}: European-inspired homes by {DEV}"
+    og_alt = og_alt or f"{SHORT}: 2, 3 and 4.5 BHK homes by {DEV}"
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>' for j in jsonld)
@@ -354,7 +354,7 @@ def render_body(g_):
         i = b.rfind('<p class="soft-cta">')
         b = b[:i] + ex + b[i:] if i >= 0 else b + ex
     b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([c for c in CONFIGS if c[1] != "4.5 BHK Duplex"] if m.group(1) == "ALL_SIMPLEX" else [CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
-    b = b.replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
+    b = b.replace("@@AMENGALLERY@@", amen_gallery()).replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))
     return tables(b)
@@ -364,8 +364,23 @@ def read_min(g_):
     return max(2, round(len(re.sub(r"<[^>]+>", " ", render_body(g_)).split()) / 200))
 
 
+def blog_alt(g_):
+    t = g_["title"]
+    return f"{t} (guide illustration)" if "Ceratec Central Park" in t else f"{SHORT}: {t} (guide illustration)"
+
+
+def blog_img(g_, sizes, eager=False):
+    return img(f"/images/blog/{g_['slug']}.webp", blog_alt(g_), sizes=sizes, eager=eager)
+
+
+def amen_gallery():
+    items = [("amenity-open-theatre-placeholder", "Open theatre"), ("amenity-childrens-play-area-placeholder", "Children's play area"), ("amenity-pet-park-placeholder", "Pet park")]
+    figs = "".join(f'<figure>{img(f"/images/gallery/{f}.webp", f"{SHORT}: {d} amenity, representative image", sizes="(min-width: 1024px) 240px, 33vw")}<figcaption>{d}</figcaption></figure>' for f, d in items)
+    return f'<div class="agal">{figs}</div><p class="note">Representative images of amenity types, shown as placeholders until the project\'s own renders are available.</p>'
+
+
 def gcard(g_, tag="h3"):
-    return (f'<a class="gcard" href="{guide_path(g_)}" data-title="{E(g_["title"], True)}" data-cat="{g_["cat"]}"><div class="im im-ph" aria-hidden="true"><span>{CAT_LABEL[g_["cat"]]}</span></div>'
+    return (f'<a class="gcard" href="{guide_path(g_)}" data-title="{E(g_["title"], True)}" data-cat="{g_["cat"]}"><div class="im">{blog_img(g_, "(min-width: 1024px) 360px, (min-width: 600px) 45vw, 92vw")}</div>'
             f'<div class="tx"><small>{CAT_LABEL[g_["cat"]]}</small><{tag}>{E(g_["title"])}</{tag}><p>{E(g_["desc"])}</p><div class="ft"><span>{read_min(g_)} min read</span><em>Read guide &rarr;</em></div></div></a>')
 
 
@@ -422,7 +437,7 @@ def home():
            ("amenity-basketball-court-placeholder", "Basketball court"), ("amenity-open-chess-placeholder", "Open chess"), ("amenity-fountain-area-placeholder", "Fountain area")]
     g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/gallery/{f}.webp" data-alt="{E(A(d + " amenity, representative image"), True)}" aria-label="Enlarge {E(d, True)}">'
                  f'{img(f"/images/gallery/{f}.webp", A(d + " amenity, representative image"), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{d}</span></button>' for f, d in GAL)
-    glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im gl-ph" aria-hidden="true"><em>{CAT_LABEL[x["cat"]]}</em></span>'
+    glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
     promos = [('ceratec-central-park-gold-token-ad', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-ad', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-ad', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
     promo = "".join(f'<li><button type="button" class="promo-b zoom" data-zoom="/images/promo/{f}.webp" data-alt="{E(a, True)}" aria-label="Enlarge advertisement">{img("/images/promo/" + f + ".webp", a, sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 72vw")}</button></li>' for f, a in promos)
@@ -601,7 +616,7 @@ def guide_page(i, g_):
     title = g_["title"]
     ld = [{"@context": "https://schema.org", "@graph": [
         org(),
-        {"@type": "BlogPosting", "@id": DOMAIN + path + "#article", "headline": title[:110], "description": g_["desc"], "image": OG, "datePublished": TODAY, "dateModified": TODAY,
+        {"@type": "BlogPosting", "@id": DOMAIN + path + "#article", "headline": title[:110], "description": g_["desc"], "image": f"{DOMAIN}/images/blog/{g_['slug']}-og.jpg", "datePublished": TODAY, "dateModified": TODAY,
          "inLanguage": "en-IN", "mainEntityOfPage": DOMAIN + path, "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "about": {"@id": DOMAIN + "/#residence"}, "isPartOf": {"@id": DOMAIN + "/#website"}},
         crumbs([("Home", "/"), ("Guides", "/blog/"), (cat_name, f"/blog/{cat_slug}/"), (title, path)])]}]
     if g_.get("faq"):
@@ -610,7 +625,7 @@ def guide_page(i, g_):
         ld[0]["@graph"].append({"@type": "WebApplication", "@id": DOMAIN + path + "#app", "name": title, "url": DOMAIN + path, "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
                                 "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}})
     brandspan = "" if ("Ceratec Central Park" in title) else f'<span class="h1-brand">{BRAND}</span> '
-    h = head(title if len(title) <= 60 else title[:57] + "…", g_["desc"], path, ld, type_="article", blog=True, **({"robots": "noindex, follow"} if g_.get("noindex") else {}))
+    h = head(title if len(title) <= 60 else title[:57] + "…", g_["desc"], path, ld, type_="article", blog=True, og_image=f"{DOMAIN}/images/blog/{g_['slug']}-og.jpg", og_alt=blog_alt(g_), **({"robots": "noindex, follow"} if g_.get("noindex") else {}))
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
@@ -620,6 +635,7 @@ def guide_page(i, g_):
 <span class="tag-pill">{CAT_LABEL[g_["cat"]]}</span><h1>{brandspan}{E(title)}</h1><p class="dek">{E(g_["desc"])}</p>
 <div class="metarow"><span>{read_min(g_)} min read</span><span>Updated {TODAY}</span><span>{SHORT}</span><button type="button" class="copybtn" data-copy>Copy link</button></div></div></section>
 <div class="post-layout container"><article class="post-body">
+<figure class="feat">{blog_img(g_, "(min-width: 1024px) 760px, 100vw", eager=True)}</figure>
 <div class="takeaways"><p class="kt">Key takeaways</p><ul>{tk}</ul></div>
 {body}
 <h2 class="relh">Related guides</h2><div class="gcards two">{relh}</div>

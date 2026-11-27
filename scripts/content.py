@@ -201,6 +201,8 @@ g("ceratec-central-park-amenities", "project",
   """
 <h2 id="overview">Amenities at a glance</h2>
 <p>Ceratec Central Park Kharadi is presented with 25 amenities, planned around recreation, fitness, relaxation and green open spaces. The list covers a swimming pool and kids' pool, jacuzzi, sauna and steam, a gym, a yoga and Zumba room, a mini theatre, an open theatre, a children's play area, a treehouse play zone, a pet park, a crèche, a senior zone, a temple, a multipurpose hall, basketball, multipurpose and badminton courts, table tennis, a mini bowling alley, open chess, a fountain area, a pergola seating area, a business centre and guest suites.</p>
+<h2 id="gallery">Amenity images</h2>
+@@AMENGALLERY@@
 <h2 id="groups">By who uses them</h2>
 <ul>
 <li><strong>Children:</strong> the children's play area, the treehouse play zone and the crèche.</li>
@@ -491,6 +493,8 @@ g("ceratec-central-park-amenities-buyers-guide", "buying",
   """
 <h2 id="overview">Why an amenity list needs a second look</h2>
 <p>Ceratec Central Park Kharadi lists 25 amenities, from a swimming pool and kids' pool to a mini bowling alley and guest suites. Few households use all of them. The useful question is not how long the list is, but how many items your own household will use in a normal week, and what you will pay to keep them running. This guide walks through the list by lifestyle so you can judge it against your own routine. For the plain list, see the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+<h2 id="gallery">Amenity images</h2>
+@@AMENGALLERY@@
 <h2 id="families">If you have young children</h2>
 <p>Look at the children's play area, the treehouse play zone and the crèche first. Ask how far they are from the tower you are considering, whether they are visible from the podium or garden where parents sit, and whether play areas are kept away from roads and parking. The kids' pool is only as useful as its timings and lifeguard arrangements, so ask about both. The pergola seating area and the fountain area matter more than they look, because they are where parents actually wait.</p>
 <h2 id="fitness">If fitness is part of your routine</h2>
