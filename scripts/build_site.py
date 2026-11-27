@@ -69,7 +69,7 @@ LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp"
 
 def brand(cls="brand", href="/"):
     if "footer" in cls:
-        return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{LOGO_WHITE}<span class="bt"><small>Ceratec</small><b>Central Park Kharadi</b></span></a>'
+        return f'<a href="{href}" class="{cls}">{LOGO_WHITE}<span class="bt"><small>Ceratec</small><b>Central Park Kharadi</b></span></a>'
     return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{LOGO_RED}<span class="bt"><b>Ceratec Central Park</b></span></a>'
 
 
@@ -231,7 +231,7 @@ def scripts_home():
 # ------------------------------------------------------------------ HOME
 AMEN_ICONS = {"Swimming pool and kids' pool": "pool", "Jacuzzi": "pool", "Sauna and steam": "sparkle", "Gym with cardio and weight-training zones": "gym", "Yoga and Zumba room": "yoga", "Deck with sunbeds": "pool", "Mini theatre": "hall", "Open theatre": "sparkle", "Children's play area": "kids", "Treehouse play zone": "tree", "Pet park": "tree", "Crèche": "shield", "Senior lounge and senior zone": "senior", "Temple": "building", "Multipurpose hall": "hall", "Basketball court": "run", "Multipurpose court": "run", "Badminton court": "run", "Table tennis": "game", "Mini bowling alley": "game", "Open chess": "game", "Fountain area": "sparkle", "Seating and pergola area": "tree", "Business centre": "briefcase", "Guest suites": "bed"}
 CFG = {c[0]: c for c in CONFIGS}
-CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide"}
+CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide"}
 
 
 def guide_path(g_):
@@ -346,6 +346,7 @@ def render_body(g_):
     if ex:
         i = b.rfind('<p class="soft-cta">')
         b = b[:i] + ex + b[i:] if i >= 0 else b + ex
+    b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
     b = b.replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))
@@ -553,7 +554,12 @@ def home():
 
 
 def tables(b):
-    b = re.sub(r'<table class="tbl[^"]*">', '<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="compare">', b)
+    n = [0]
+
+    def wrap(_m):
+        n[0] += 1
+        return f'<div class="tw" tabindex="0" role="region" aria-label="Table {n[0]}, scrolls sideways on small screens"><table class="compare">'
+    b = re.sub(r'<table class="tbl[^"]*">', wrap, b)
     return b.replace("</table>", "</table></div>")
 
 
@@ -582,7 +588,7 @@ def guide_page(i, g_):
          "inLanguage": "en-IN", "mainEntityOfPage": DOMAIN + path, "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "about": {"@id": DOMAIN + "/#residence"}, "isPartOf": {"@id": DOMAIN + "/#website"}},
         crumbs([("Home", "/"), ("Guides", "/blog/"), (cat_name, f"/blog/{cat_slug}/"), (title, path)])]}]
     brandspan = "" if ("Ceratec Central Park" in title) else f'<span class="h1-brand">{BRAND}</span> '
-    h = head(title if len(title) <= 60 else title[:57] + "…", g_["desc"], path, ld, type_="article", blog=True)
+    h = head(title if len(title) <= 60 else title[:57] + "…", g_["desc"], path, ld, type_="article", blog=True, **({"robots": "noindex, follow"} if g_.get("noindex") else {}))
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
@@ -615,7 +621,7 @@ def listing(path, title, desc, h1, dek, items, filt=False, crumb_name="Guides", 
     chips = ""
     if filt:
         chips = ('<div class="chips2" role="group" aria-label="Filter guides"><button type="button" class="on" data-cat="all">All guides</button><button type="button" data-cat="project">Project pages</button>'
-                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button></div><p class="count" aria-live="polite"></p>')
+                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button><button type="button" data-cat="bhk">Home types by area</button></div><p class="count" aria-live="polite"></p>')
     search = '<label class="search"><span class="sr-only">Search guides</span><input id="q" type="search" placeholder="Search guides, e.g. price, schools, metro" autocomplete="off"></label>' if filt else ""
     h = head(title, desc, path, ld, blog=True)
     crumbs_html = '<p class="crumbs"><a href="/">Home</a>' + (' &rsaquo; <a href="/blog/">Guides</a>' if parent else "") + f' &rsaquo; {crumb_name}</p>'
@@ -668,7 +674,7 @@ def utility_pages():
 
 
 def static_files():
-    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES]
+    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES if not x.get("noindex")]
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     w("manifest.webmanifest", json.dumps({"name": SHORT, "short_name": NAME, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#8e0f1c",

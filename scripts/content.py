@@ -10,7 +10,7 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128s"
+VER = "20261128w"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
@@ -509,4 +509,7 @@ CATS = {
     "project": ("ceratec-central-park", "Project pages", "Price list, home types, RERA details, amenities and overview for Ceratec Central Park Kharadi."),
     "locality": ("locality", "Locality guides", "Living, commute, schools and hospitals around Awhalwadi and Kharadi, Pune."),
     "buying": ("buying-guides", "Buying guides", "Compare home types, understand token booking and read a cost sheet before you buy."),
+    "bhk": ("home-types-by-area", "Home types by area", "2, 3 and 4.5 BHK homes at Ceratec Central Park, with prices, carpet areas and EMI examples, for Kharadi, Awhalwadi and Pune."),
 }
+
+import pseo  # noqa: E402,F401  (appends the generated home-type pages to GUIDES)
