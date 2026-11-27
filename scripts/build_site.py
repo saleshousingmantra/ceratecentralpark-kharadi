@@ -231,7 +231,7 @@ def scripts_home():
 # ------------------------------------------------------------------ HOME
 AMEN_ICONS = {"Swimming pool and kids' pool": "pool", "Jacuzzi": "pool", "Sauna and steam": "sparkle", "Gym with cardio and weight-training zones": "gym", "Yoga and Zumba room": "yoga", "Deck with sunbeds": "pool", "Mini theatre": "hall", "Open theatre": "sparkle", "Children's play area": "kids", "Treehouse play zone": "tree", "Pet park": "tree", "Crèche": "shield", "Senior lounge and senior zone": "senior", "Temple": "building", "Multipurpose hall": "hall", "Basketball court": "run", "Multipurpose court": "run", "Badminton court": "run", "Table tennis": "game", "Mini bowling alley": "game", "Open chess": "game", "Fountain area": "sparkle", "Seating and pergola area": "tree", "Business centre": "briefcase", "Guest suites": "bed"}
 CFG = {c[0]: c for c in CONFIGS}
-CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide"}
+CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide", "budget": "Budget guide", "topic": "Kharadi flat guide", "tool": "Calculator"}
 
 
 def guide_path(g_):
@@ -621,7 +621,7 @@ def listing(path, title, desc, h1, dek, items, filt=False, crumb_name="Guides", 
     chips = ""
     if filt:
         chips = ('<div class="chips2" role="group" aria-label="Filter guides"><button type="button" class="on" data-cat="all">All guides</button><button type="button" data-cat="project">Project pages</button>'
-                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button><button type="button" data-cat="bhk">Home types by area</button></div><p class="count" aria-live="polite"></p>')
+                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button><button type="button" data-cat="bhk">Home types by area</button><button type="button" data-cat="budget">By budget</button><button type="button" data-cat="topic">Kharadi flat guides</button><button type="button" data-cat="tool">Calculators</button></div><p class="count" aria-live="polite"></p>')
     search = '<label class="search"><span class="sr-only">Search guides</span><input id="q" type="search" placeholder="Search guides, e.g. price, schools, metro" autocomplete="off"></label>' if filt else ""
     h = head(title, desc, path, ld, blog=True)
     crumbs_html = '<p class="crumbs"><a href="/">Home</a>' + (' &rsaquo; <a href="/blog/">Guides</a>' if parent else "") + f' &rsaquo; {crumb_name}</p>'

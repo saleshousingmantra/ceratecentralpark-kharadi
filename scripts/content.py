@@ -10,7 +10,7 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128x"
+VER = "20261129a"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
@@ -513,3 +513,4 @@ CATS = {
 }
 
 import pseo  # noqa: E402,F401  (appends the generated home-type pages to GUIDES)
+import seo_pages  # noqa: E402,F401  (budget, topic and calculator pages)

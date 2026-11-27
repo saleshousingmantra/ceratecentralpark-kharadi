@@ -122,3 +122,14 @@ table.compare.kv th{width:34%;background:var(--bg-alt)}
 .bhero { background: radial-gradient(ellipse at 80% 10%, rgba(230,191,104,.22), transparent 55%), linear-gradient(135deg, #8e0f1c, #5c0a12); }
 .gcard .im-ph { min-height: 110px; }
 .gcard .im-ph { background-color: #8e0f1c; background-image: radial-gradient(ellipse at 85% 10%, rgba(230,191,104,.35), transparent 55%), linear-gradient(135deg, #8e0f1c, #5c0a12); color: #fff; }
+
+/* calculators */
+.calc{display:grid;gap:14px;margin:18px 0;padding:20px;border:1px solid var(--line,#e8d9db);border-radius:16px;background:#fff}
+.calc .cf{display:flex;flex-direction:column;gap:6px}
+.calc label{font-weight:600;font-size:15px}
+.calc input,.calc select{width:100%;padding:12px 14px;border:1px solid #cdb8bb;border-radius:10px;font-size:16px;background:#fff;color:inherit}
+.calc input:focus,.calc select:focus{outline:2px solid #8e0f1c;outline-offset:1px}
+.calc .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 0}
+.calc .out>div{background:#fdf3f4;border-radius:12px;padding:14px}
+.calc .out dt{font-size:13px;color:#5c4a4d}
+.calc .out dd{margin:4px 0 0;font-weight:700;font-size:20px;color:#8e0f1c;overflow-wrap:anywhere}
