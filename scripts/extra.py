@@ -115,7 +115,7 @@ EXTRA["4-5-bhk-duplex-in-kharadi-awhalwadi"] = """
 </ul>
 <h2 id="range">Why the range is so wide</h2>
 <p>The duplex spans 1,344 to 1,850 sq ft and ₹1.69 to ₹2.29 crore, so two duplex units can differ by about ₹60 lakh. Ask how many duplex layouts there are, which sizes are available, and where each sits in the towers. Insist on the plan of the exact unit before you compare prices.</p>
-<h2 id="who">Who should look at a duplex</h2>
+<h2 id="who-duplex">Who should look at a duplex</h2>
 <p>A duplex suits large or joint households that want separate zones, or buyers who prefer a house-like layout inside a community. If you value a single-level home with fewer stairs, a Garden 3 BHK may suit you better. Ask the sales team about the maintenance charge for a larger home, since it is often charged on area.</p>
 """
 

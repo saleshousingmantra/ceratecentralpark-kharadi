@@ -36,3 +36,5 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 - `/privacy-policy/` and `/cookie-policy/` (copy in `scripts/legal.py`) describe what the site does today. Update them, and add a consent banner, before adding analytics, ad pixels or a chat widget. Have a lawyer review before launch.
 - CSS/JS `?v=` is a hash of the source files (`_ver()` in `content.py`). Sitemap `<lastmod>` comes from `scripts/lastmod.json` (content hashes); commit that file.
 - Images are cached for a year: when you replace an image, give it a new file name.
+- Also run `python3 scripts/audit_deep.py`. Add `public/` verification tags (Google Search Console TXT in DNS, Bing) after deploy.
+- Speed check: Lighthouse against a gzip-enabled server; do not animate above-the-fold content.

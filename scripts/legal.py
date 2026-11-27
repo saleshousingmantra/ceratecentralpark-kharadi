@@ -41,3 +41,19 @@ COOKIE = ("Cookie Policy", "What cookies and similar storage this website uses, 
 <h2 id="future">If this changes</h2>
 <p>If we add analytics, advertising pixels or a chat widget, we will update this page and ask for your consent where the law requires it. See also our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 """)
+
+ABOUT = ("About This Website", "Who runs this website, where its information comes from, how we keep it accurate and how to reach us.", """
+<h2 id="who">Who we are</h2>
+<p>This is the marketing website of an authorised channel partner for Ceratec Central Park Kharadi, a residential project by Ceratec Group at Awhalwadi, Kharadi, Pune. We help buyers get the price list, cost sheet, floor plans and site visits. We are not the developer, and this is not the developer's official website. The developer's own site is <a href="https://www.ceratecgroup.com/" target="_blank" rel="noopener">ceratecgroup.com</a>.</p>
+<h2 id="independence">What that means for you</h2>
+<p>Channel partners are typically paid by the developer, so treat this site as a sales channel and not as an independent review. We try to be useful and honest, and we say plainly when something is not confirmed.</p>
+<h2 id="sources">Where the information comes from</h2>
+<ul><li>Prices, carpet areas, home types and token offers come from the developer's launch material shared with the sales team.</li>
+<li>Calculations, such as price per sq ft and EMI examples, are our own arithmetic on those figures and are labelled as illustrations.</li>
+<li>Locality information points to live map links. We do not state distances or travel times we have not verified.</li>
+<li>We do not publish reviews or testimonials that we cannot verify. Items that are not yet confirmed, such as the RERA number and possession date, are marked as such.</li></ul>
+<h2 id="accuracy">Keeping it accurate</h2>
+<p>Every page shows when it was last updated. Plans, specifications, amenities and prices change with approvals, so ask the sales team for the current cost sheet before you decide, and verify the project's registration on <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">MahaRERA</a>.</p>
+<h2 id="corrections">Corrections and contact</h2>
+<p>If you spot an error, tell us through the Enquire form on the <a href="/#contact">home page</a> and we will check and correct it. Our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a> explain how we handle your details.</p>
+""")

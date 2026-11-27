@@ -41,7 +41,7 @@ def dims(src):
 def img(src, alt, cls="", sizes="100vw", eager=False, extra=""):
     base = src[:-5]
     fw, h = dims(src)
-    ss = [f"{base}-{v}.webp {v}w" for v in (480, 800) if v < fw and os.path.exists(os.path.join(ROOT, f"{base}-{v}.webp".lstrip("/")))]
+    ss = [f"{base}-{v}.webp {v}w" for v in (480, 640, 800) if v < fw and os.path.exists(os.path.join(ROOT, f"{base}-{v}.webp".lstrip("/")))]
     ss.append(f"{src} {fw}w")
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
@@ -140,7 +140,7 @@ def org():
             "logo": DOMAIN + "/images/icon-512.png", "image": OG, "priceRange": f"{PRICE_FROM} - {PRICE_TO}",
             "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
             "areaServed": {"@type": "City", "name": "Pune"}, "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, 
-            "contactPoint": [{"@type": "ContactPoint", "url": DOMAIN + "/#contact", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Marathi"]}]}
+            "contactPoint": [{"@type": "ContactPoint", "telephone": "+91" + PHONE, "url": DOMAIN + "/#contact", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Marathi"]}]}
 
 
 def crumbs(items):
@@ -184,12 +184,12 @@ def form(p, form_id, button, title=None, consent='By submitting you agree to be 
     return (f'<form class="lead-form" id="{form_id}" novalidate>{t}{meta}<div class="field-grid">{fields}</div>'
             '<input type="hidden" name="project"><input type="hidden" name="developer"><input type="hidden" name="manager_name"><input type="hidden" name="manager_email">'
             '<input type="hidden" name="source"><input type="hidden" name="source_link">'
-            f'<button type="submit" class="btn btn-gold btn-block">{button}{ic("arrow")}</button><p class="consent">{consent}</p></form>'
+            f'<button type="submit" class="btn btn-gold btn-block">{button}{ic("arrow")}</button><p class="consent">{consent}</p><noscript><p class="consent">This form needs JavaScript. Please call or WhatsApp the sales team on the number in the buttons below, or enable JavaScript.</p></noscript></form>'
             '<div class="success-message" role="status"><strong>Thank you!</strong> Our sales team will call you shortly.</div>')
 
 
 def footer(blog=False):
-    nav = [("Home", "/"), ("Guides", "/blog/"), ("Site map", "/sitemap/"), ("Privacy", "/privacy-policy/"), ("Cookies", "/cookie-policy/"), ("Pricing", "/#configurations"), ("Offers", "/#offers"), ("Location", "/#location"), ("Contact", "/#contact")]
+    nav = [("Home", "/"), ("Guides", "/blog/"), ("Site map", "/sitemap/"), ("About", "/about/"), ("Privacy", "/privacy-policy/"), ("Cookies", "/cookie-policy/"), ("Pricing", "/#configurations"), ("Offers", "/#offers"), ("Location", "/#location"), ("Contact", "/#contact")]
     links = "".join(f'<a href="{h}">{n}</a>' for n, h in nav)
     cta = ""
     if not blog:
@@ -433,7 +433,7 @@ def home():
 <section class="hero" aria-labelledby="heroTitle">
   <div class="hero-bg hero-pattern" aria-hidden="true"></div>
   <div class="container hero-grid">
-    <div class="hero-copy rv">
+    <div class="hero-copy">
       <p class="badge-pill"><span class="pulse" aria-hidden="true"></span>Token Booking Open &middot; Kharadi, Pune</p>
       <h1 id="heroTitle"><span class="h1-a">Ceratec Central Park</span> <span class="h1-b">Kharadi, Pune</span> <span class="h1-c">Smart, Garden &amp; Duplex Homes: 2, 3 &amp; 4.5 BHK</span></h1>
       <p class="tagline">at Awhalwadi, part of Greater Kharadi, by {DEV}</p>
@@ -448,7 +448,7 @@ def home():
         <button class="btn btn-ghost" data-open-modal data-plan="2 BHK">{ic("file")}Get Cost Sheet</button>
       </div>
     </div>
-    <div class="card form-card hero-form rv">{form("hero", "heroForm", "Request Call Back", title='Get <span class="hl">Price</span> &amp; Brochure')}</div>
+    <div class="card form-card hero-form">{form("hero", "heroForm", "Request Call Back", title='Get <span class="hl">Price</span> &amp; Brochure')}</div>
   </div>
 </section>
 
@@ -687,7 +687,7 @@ def utility_pages():
 
 def legal_pages():
     ld = [{"@context": "https://schema.org", "@graph": [org()]}]
-    for path, (t, d, body) in (("/privacy-policy/", legal.PRIVACY), ("/cookie-policy/", legal.COOKIE)):
+    for path, (t, d, body) in (("/about/", legal.ABOUT), ("/privacy-policy/", legal.PRIVACY), ("/cookie-policy/", legal.COOKIE)):
         title = f"{t} | {BRAND}"
         if len(title) > 60:
             title = f"{t} | Ceratec Central Park"
@@ -726,9 +726,13 @@ def lastmods(urls):
 
 
 def static_files():
-    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES if not x.get("noindex")] + ["/sitemap/", "/privacy-policy/", "/cookie-policy/"]
+    urls = ["/", "/blog/"] + [f"/blog/{CATS[c][0]}/" for c in CATS] + [guide_path(x) for x in GUIDES if not x.get("noindex")] + ["/sitemap/", "/about/", "/privacy-policy/", "/cookie-policy/"]
     lm = lastmods(urls)
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{lm[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    ks = [("Home", "/"), ("Price list", "/blog/ceratec-central-park/ceratec-central-park-price-list/"), ("Home types and carpet areas", "/blog/ceratec-central-park/ceratec-central-park-floor-plans/"),
+          ("RERA details", "/blog/ceratec-central-park/ceratec-central-park-rera-details/"), ("Amenities", "/blog/ceratec-central-park/ceratec-central-park-amenities/"),
+          ("All guides", "/blog/"), ("Flats by budget", "/blog/flats-by-budget/"), ("Calculators", "/blog/calculators/"), ("About this site", "/about/")]
+    w("llms.txt", f"# {NAME}\n\n> {NAME} by {DEV}: 2, 3 and 4.5 BHK homes at Awhalwadi, Kharadi, Pune, from {PRICE_FROM} to {PRICE_TO}. This is the marketing website of an authorised channel partner, not the developer's official site. Prices, areas and offers come from the developer's launch material and are subject to change; verify RERA on MahaRERA.\n\n## Key pages\n\n" + "\n".join(f"- [{n}]({DOMAIN}{p})" for n, p in ks) + "\n")
     w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     w("manifest.webmanifest", json.dumps({"name": SHORT, "short_name": NAME, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#8e0f1c",
                                           "icons": [{"src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2))
