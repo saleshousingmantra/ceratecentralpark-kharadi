@@ -4,6 +4,7 @@ Run:  python3 scripts/build_site.py"""
 import json, os, re, html
 from PIL import Image
 from content import *
+from extra import EXTRA
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -317,11 +318,35 @@ def body_size(group):
 """ + CTA
 
 
+def emi(p, rate, years):
+    r = rate / 1200.0
+    n = years * 12
+    return round(p * r * (1 + r) ** n / ((1 + r) ** n - 1))
+
+
+def emi_table():
+    yrs = (15, 20, 25)
+    head = "".join(f"<th>{y} years</th>" for y in yrs)
+    trs = "".join(f"<tr><th>{r}% a year</th>" + "".join(f"<td>₹{emi(1000000, r, y):,}</td>" for y in yrs) + "</tr>" for r in (8, 9, 10))
+    return f'<table class="tbl kv"><thead><tr><th>Interest rate</th>{head}</tr></thead><tbody>{trs}</tbody></table>'
+
+
+def ppsf_line():
+    lows = sorted(((c[7] / c[5], c[2]) for c in CONFIGS))
+    highs = sorted(((c[8] / c[6], c[2]) for c in CONFIGS))
+    return (f"The lowest rate per sq ft on the list works out to about ₹{round(lows[0][0], -1):,.0f} for the {lows[0][1]}, and the highest to about ₹{round(highs[-1][0], -1):,.0f} for the {highs[-1][1]}.")
+
+
 def render_body(g_):
     b = g_["body"]
     m = re.match(r"@@SIZE:(.+)@@$", b)
     if m:
         b = body_size(m.group(1))
+    ex = EXTRA.get(g_["slug"], "")
+    if ex:
+        i = b.rfind('<p class="soft-cta">')
+        b = b[:i] + ex + b[i:] if i >= 0 else b + ex
+    b = b.replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))
     return tables(b)
