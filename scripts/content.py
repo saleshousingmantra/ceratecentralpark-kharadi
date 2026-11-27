@@ -10,7 +10,7 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128o"
+VER = "20261128p"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"

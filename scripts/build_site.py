@@ -132,7 +132,7 @@ def org():
     return {"@type": ["RealEstateAgent", "Organization"], "@id": ORG_ID, "name": f"{NAME} by {DEV}", "url": DOMAIN + "/",
             "logo": DOMAIN + "/images/icon-512.png", "image": OG, "priceRange": f"{PRICE_FROM} - {PRICE_TO}",
             "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
-            "areaServed": {"@type": "City", "name": "Pune"},
+            "areaServed": {"@type": "City", "name": "Pune"}, "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, 
             "contactPoint": [{"@type": "ContactPoint", "url": DOMAIN + "/#contact", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Marathi"]}]}
 
 
@@ -387,7 +387,7 @@ def home():
          "description": f"{NAME} by {DEV}: a residential development at Awhalwadi, Kharadi, Pune with 2 BHK, 3 BHK and 4.5 BHK duplex homes, smart homes, garden residences and 25+ amenities, part of the 26-acre, 26-tower Greater Kharadi development.",
          "url": DOMAIN + "/", "image": [OG],
          "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
-         "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Kharadi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
+         "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Kharadi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
          "keywords": "Ceratec Central Park, Ceratec Central Park Kharadi, Ceratec Central Park Awhalwadi, Ceratec Greater Kharadi, flats in Kharadi, 2 BHK Kharadi, 3 BHK Kharadi, 4.5 BHK duplex Kharadi, Ceratec Group Pune",
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen],
          "containsPlace": [{"@id": a["@id"]} for a in apts], "brand": {"@type": "Brand", "name": NAME}},
