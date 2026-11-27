@@ -13,7 +13,7 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 ## TODO: facts we do not have yet (nothing was invented)
 | Item | Where to add it |
 |---|---|
-| Relationship manager name, phone and email | `scripts/src/js/config.js` and `PHONE` in `scripts/build_site.py`. The phone is currently the placeholder `0000000000`, so do not deploy until it is set |
+| Relationship manager email (name Ravindra Kagade and phone 9022062585 are set) | `scripts/src/js/config.js` |
 | MahaRERA registration number | FAQ, RERA guide and footer text in `content.py` / `build_site.py`; add `identifier` to the schema |
 | Possession date | FAQ |
 | Floor plans, master plan, renders, gallery, brochure PDF | Add images under `images/`, then add a gallery and floor-plan sections; the home page has no project images yet |

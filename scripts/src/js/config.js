@@ -31,12 +31,12 @@ window.SITE_CONFIG = {
      email is sent to this RM. */
   DEFAULT_DEVELOPER_NAME: "Ceratec Group",
 
-  DEFAULT_MANAGER_NAME: "",
+  DEFAULT_MANAGER_NAME: "Ravindra Kagade",
   DEFAULT_MANAGER_EMAIL: "",
 
   /* Default phone used for the Call buttons and WhatsApp chats on the page.
      10-digit Indian mobile; app.js adds the 91 country code. */
-  DEFAULT_PHONE: "0000000000",
+  DEFAULT_PHONE: "9022062585",
 
   /* Seconds before the enquiry popup opens by itself. 0 = never (recommended: Google penalises
      popups that cover the page on load; let people open it with the Enquire / WhatsApp buttons). */

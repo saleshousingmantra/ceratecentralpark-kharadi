@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 OG = DOMAIN + "/images/og-image.jpg"
 SPRITE = open(os.path.join(ROOT, "scripts", "sprite.html"), encoding="utf8").read()
-PHONE = "0000000000"  # TODO: replace with the relationship manager number (also in scripts/src/js/config.js)
+PHONE = "9022062585"
 TEL = "tel:+91" + PHONE
 
 
@@ -62,8 +62,13 @@ def emblem(cls):
     return EMBLEM.replace('class="emblem"', f'class="{cls}"')
 
 
+LOGO_RED = '<img class="brand-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group">'
+LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group">'
+
+
 def brand(cls="brand", href="/"):
-    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{EMBLEM}<span class="bt"><small>Ceratec</small><b>Central Park</b></span></a>'
+    logo = LOGO_WHITE if "footer" in cls else LOGO_RED
+    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{logo}<span class="bt"><small>Kharadi, Pune</small><b>Central Park</b></span></a>'
 
 
 # ------------------------------------------------------------------ head
@@ -107,7 +112,6 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 <meta name="twitter:image" content="{og_image}">
 <meta name="twitter:image:alt" content="{E(og_alt, True)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/images/logo/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -160,7 +164,8 @@ def interest_select(sid):
 
 def form(p, form_id, button, title=None, consent="By submitting you agree to be contacted."):
     t = f'<p class="ct" id="{p}FormTitle">{title}</p>' if title else ""
-    meta = f'<div class="form-meta"><span>{ic("building")}<span><small>Project</small><b data-config-text="PROJECT_NAME">{SHORT}</b></span></span></div>'
+    meta = (f'<div class="form-meta"><span>{ic("building")}<span><small>Project</small><b data-config-text="PROJECT_NAME">{SHORT}</b></span></span>'
+            f'<span>{ic("user")}<span><small>Relationship Manager</small><b data-config-text="DEFAULT_MANAGER_NAME">Ravindra Kagade</b></span></span></div>')
     fields = ""
     for nm, lab, extra in (("name", "Full name", 'type="text" autocomplete="name" required minlength="3" placeholder="Your full name"'),
                            ("phone", "Mobile number", 'type="tel" inputmode="numeric" autocomplete="tel" required maxlength="10" placeholder="10-digit mobile"'),
@@ -209,7 +214,7 @@ def modal_block():
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
-    <div class="modal-head">{emblem("modal-logo")}<div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
+    <div class="modal-head"><img class="modal-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group"><div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
     {form("modal", "modalForm", "Get Details")}
   </div>
 </div>
@@ -480,7 +485,7 @@ def home():
 <section class="section tight" id="rera" aria-labelledby="devTitle"><div class="container">
   <h2 id="devTitle" class="section-title rv">About the <span class="hl">Developer</span></h2>
   <div class="dev-card rv">
-    <div class="dev-brand">{emblem("emblem sm")}<strong>{DEV}</strong></div>
+    <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
     <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations". Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
     <p class="dev-rera">{ic("shield")}<span><small>MahaRERA Reg. No.</small><strong>To be published once confirmed</strong></span><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">Verify{ic("arrow")}</a></p>
   </div>

@@ -745,3 +745,18 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .offer { min-width: 0; }
 .offer .btn { white-space: normal; text-align: center; }
 .gcard .im-ph, .gl-im.gl-ph { background-color: #8e0f1c; }
+
+/* Ceratec Group logo */
+.brand { gap: 12px; }
+.brand .brand-logo { height: 46px; width: auto; }
+@media (min-width: 768px) { .brand .brand-logo { height: 52px; } }
+.brand .brand-logo + .bt { padding-left: 12px; border-left: 2px solid var(--line); }
+.brand .bt b { font-size: 18px; letter-spacing: .05em; }
+@media (min-width: 768px) { .brand .bt b { font-size: 20px; } }
+.footer-brand { flex-direction: column; gap: 10px; }
+.footer-brand .brand-logo { height: 84px; width: auto; filter: none; }
+.footer-brand .bt { align-items: center; }
+.footer-brand .brand-logo + .bt { padding: 0; border: 0; }
+.modal-logo { width: auto; height: 50px; filter: none; }
+.dev-brand img.dev-logo { width: auto; height: 56px; }
+@media (max-width: 430px) { .brand .brand-logo { height: 40px; } .brand .bt b { font-size: 14px; white-space: nowrap; } .brand .bt small { font-size: 9px; letter-spacing: .22em; } .brand .brand-logo + .bt { padding-left: 9px; } }
