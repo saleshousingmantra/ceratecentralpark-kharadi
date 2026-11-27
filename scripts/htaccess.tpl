@@ -1,0 +1,41 @@
+# One canonical address for search engines: https://@@HOST@@
+# Sends http:// and www. visitors to the https, non-www site with a permanent (301) redirect.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://@@HOST@@/$1 [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+# Do not serve repo and build files
+<FilesMatch "^(README\.md|package\.json|\.gitignore)$">
+Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/scripts/
+
+# Send /index.html (and /folder/index.html) to the clean URL: one address per page
+<IfModule mod_rewrite.c>
+  RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ https://@@HOST@@/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

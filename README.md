@@ -1,0 +1,29 @@
+# Ceratec Central Park, Kharadi (https://ceratecentralpark.com)
+
+Static HTML/CSS/JS landing site and guide hub for Ceratec Central Park by Ceratec Group, Awhalwadi, Kharadi, Pune. Built from the master checklist in `Realestate-website-checklists`.
+
+```bash
+bash scripts/build_all.sh       # rebuild pages, minify/trim CSS and JS, run the QA checks
+python3 scripts/build_site.py   # pages only
+bash scripts/optimize.sh        # CSS and JS only (needs: npm i esbuild purgecss; set TOOLS to that folder)
+python3 scripts/qa.py . "Ceratec|Kharadi"
+```
+Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; CSS and JS sources in `scripts/src/` (the files served from `css/` and `js/` are generated). After any change bump `VER` in `content.py`.
+
+## TODO: facts we do not have yet (nothing was invented)
+| Item | Where to add it |
+|---|---|
+| Relationship manager name, phone and email | `scripts/src/js/config.js` and `PHONE` in `scripts/build_site.py`. The phone is currently the placeholder `0000000000`, so do not deploy until it is set |
+| MahaRERA registration number | FAQ, RERA guide and footer text in `content.py` / `build_site.py`; add `identifier` to the schema |
+| Possession date | FAQ |
+| Floor plans, master plan, renders, gallery, brochure PDF | Add images under `images/`, then add a gallery and floor-plan sections; the home page has no project images yet |
+| Final amenity list (25+) | The eight highlights come from the project's public listing; confirm against the brochure (`AMENITIES` in `content.py`) |
+| Whether "26 acres, 26 towers" is the whole Greater Kharadi development or Central Park alone | Overview and FAQ copy |
+| Whether prices are all-inclusive, and what the token benefits mean in practice | Price list and token guides |
+| Street address, pincode, verified map pin | Schema and location block (the map pin comes from the project's Google Maps listing) |
+| Permission to publish the developer's launch material and prices | Developer |
+
+## Deploy
+1. Create a GitHub repo, push `main`, connect it to the Hostinger website for ceratecentralpark.com (auto-deploy), or upload a zip of the site without `.git`, `scripts/` and `*.md`.
+2. Check `/`, `/blog/`, `/sitemap.xml`, `/robots.txt` return 200 and the live title matches.
+3. Search Console: add the Domain property (DNS TXT), submit `sitemap.xml`, request indexing for the home page and the project pages.
