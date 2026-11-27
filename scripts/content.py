@@ -10,7 +10,7 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128q"
+VER = "20261128s"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
@@ -208,7 +208,7 @@ g("ceratec-central-park-amenities", "project",
 <li>Who will run and maintain the pool, gym and hall, and what are the opening hours?</li>
 <li>Where exactly are the amenities relative to the tower you are considering?</li>
 </ul>
-<p>Amenity lists are indicative and follow the sanctioned plans. Also read the <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a>.</p>
+<p>Amenity lists are indicative and follow the sanctioned plans. Also read the <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a> and our <a href="/blog/buying-guides/ceratec-central-park-amenities-buyers-guide/">guide to which amenities you will actually use</a>.</p>
 """ + CTA)
 
 g("ceratec-central-park-kharadi-overview", "project",
@@ -469,6 +469,40 @@ g("newly-launched-flat-buying-checklist", "buying",
 <p>Visit the location and the sales office. Read <a href="/blog/locality/living-in-awhalwadi-kharadi-pune/">our guide to living in Awhalwadi and Kharadi</a> before you go. Ask which towers are being built first, which amenities arrive with each phase, and how the sales team handles changes to plans.</p>
 <h2 id="compare">Comparing with other projects</h2>
 <p>Compare homes on carpet area, total payable, the promoter's delivery record and the stage of approvals. A lower price with a weaker track record or a later completion date may cost more in the long run.</p>
+""" + CTA)
+
+g("ceratec-central-park-amenities-buyers-guide", "buying",
+  "Ceratec Central Park Amenities: Which Will You Use?",
+  "Which of the 25 Ceratec Central Park Kharadi amenities will you use? A guide for families, fitness fans, seniors and remote workers, plus running costs.",
+  ["A long list only helps if you will use it: match the amenities to your household.",
+   "Pools, theatres and courts add running costs that return as maintenance charges.",
+   "Ask where each amenity sits, when it opens and how it is booked."],
+  """
+<h2 id="overview">Why an amenity list needs a second look</h2>
+<p>Ceratec Central Park Kharadi lists 25 amenities, from a swimming pool and kids' pool to a mini bowling alley and guest suites. Few households use all of them. The useful question is not how long the list is, but how many items your own household will use in a normal week, and what you will pay to keep them running. This guide walks through the list by lifestyle so you can judge it against your own routine. For the plain list, see the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+<h2 id="families">If you have young children</h2>
+<p>Look at the children's play area, the treehouse play zone and the crèche first. Ask how far they are from the tower you are considering, whether they are visible from the podium or garden where parents sit, and whether play areas are kept away from roads and parking. The kids' pool is only as useful as its timings and lifeguard arrangements, so ask about both. The pergola seating area and the fountain area matter more than they look, because they are where parents actually wait.</p>
+<h2 id="fitness">If fitness is part of your routine</h2>
+<p>The gym with cardio and weight-training zones, the yoga and Zumba room, the swimming pool, the jacuzzi and the sauna and steam rooms make up the wellness group. Ask about equipment, trainer availability, opening hours and whether the sauna and steam rooms are included in the standard maintenance charge or sold as a paid membership. Wellness facilities with heating and filtration are among the costliest to run, so a clear answer on charges is worth getting in writing.</p>
+<h2 id="sports">If you or your teenagers play sports</h2>
+<p>The basketball court, the multipurpose court, the badminton court, table tennis, open chess and the mini bowling alley cover most indoor and outdoor play. Ask whether the courts are lit for evening use, whether they can be booked, and whether they sit close to homes where noise could be a problem. A court next to a bedroom window is a different experience from one on the far side of the garden.</p>
+<h2 id="leisure">If you like to entertain or unwind</h2>
+<p>The mini theatre, the open theatre, the multipurpose hall, the deck with sunbeds and the pet park serve families and groups. Ask how the hall and theatre are booked, whether there is a charge for private events, and what the rules are for noise and timings. Pet owners should ask about rules for pets in lifts and common areas, not only the pet park itself.</p>
+<h2 id="seniors">If you are buying for parents</h2>
+<p>The senior lounge and senior zone, the temple and the fountain area are the quiet group. Check how far they are from the lifts and the tower, whether the paths are level and well lit, and whether there is seating along the way. For older residents, a short, flat walk matters more than a long list.</p>
+<h2 id="work">If you work from home or host guests</h2>
+<p>The business centre and the guest suites are practical amenities that are easy to overlook. Ask whether the business centre has bookable rooms and reliable connectivity, and how guest suites are priced and booked. Compare that with simply hiring a hotel room for visiting relatives a few times a year.</p>
+<h2 id="costs">The cost question</h2>
+<p>Amenities are paid for through maintenance. A community with a heated pool, a theatre, a bowling alley and a sauna will have higher running costs than one with a garden and a gym. Ask for the proposed maintenance per square foot, what it covers, and who will run the clubhouse after handover. Ask also whether the facilities open together or in phases, because an amenity that opens two years after possession does little for you in year one.</p>
+<h2 id="checklist">Checklist for your site visit</h2>
+<ul>
+<li>Ask which amenities will be ready at handover and which come later.</li>
+<li>Ask to see each amenity you care about on the master plan and its distance from your tower.</li>
+<li>Ask for maintenance charges, in writing, with a list of what they include.</li>
+<li>Ask about booking, timings and any membership fees for the pool, theatre, hall and guest suites.</li>
+<li>Ask who will operate and staff the facilities and what happens after the first years.</li>
+</ul>
+<p>The amenity list is indicative and follows the sanctioned plans. Compare it with the <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a> and the <a href="/blog/buying-guides/how-to-read-a-flat-cost-sheet/">cost sheet guide</a> before you decide.</p>
 """ + CTA)
 
 CATS = {
