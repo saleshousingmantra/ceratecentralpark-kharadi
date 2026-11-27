@@ -5,12 +5,12 @@ Anything not in that material is a TODO (see README); nothing is invented."""
 from urllib.parse import quote_plus
 
 DOMAIN = "https://ceratecentralpark.com"
-NAME = "Ceratec Central Park"
+NAME = "Ceratec Central Park Kharadi"
 BRAND = "Ceratec Central Park Kharadi"
-SHORT = "Ceratec Central Park, Kharadi"
+SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128i"
+VER = "20261128k"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
@@ -98,18 +98,18 @@ def g(slug, cat, title, desc, takeaways, body):
     GUIDES.append(dict(slug=slug, cat=cat, title=title, desc=desc, takeaways=takeaways, body=body))
 
 
-CTA = '<p class="soft-cta">Want the current cost sheet and brochure for Ceratec Central Park? <a href="/#contact">Send an enquiry</a> or use the Call and WhatsApp buttons on this page.</p>'
+CTA = '<p class="soft-cta">Want the current cost sheet and brochure for Ceratec Central Park Kharadi? <a href="/#contact">Send an enquiry</a> or use the Call and WhatsApp buttons on this page.</p>'
 
 # ------------------------------------------------------------------ project pages
 g("ceratec-central-park-price-list", "project",
-  "Ceratec Central Park Price List, Kharadi",
-  "Ceratec Central Park price list, Awhalwadi Kharadi: 2 BHK from ₹78.99 lakh, 3 BHK from ₹93.44 lakh and 4.5 BHK duplex up to ₹2.29 crore.",
+  "Ceratec Central Park Kharadi Price List",
+  "Ceratec Central Park Kharadi price list, Awhalwadi Kharadi: 2 BHK from ₹78.99 lakh, 3 BHK from ₹93.44 lakh and 4.5 BHK duplex up to ₹2.29 crore.",
   ["Prices run from ₹78.99 lakh (2 BHK) to ₹2.29 crore (4.5 BHK duplex).",
    "Seven home types, from 717 sq ft to 1,850 sq ft carpet area.",
    "Terms and conditions apply; ask for the current cost sheet in writing."],
   """
 <h2 id="table">The full price list</h2>
-<p>Ceratec Central Park offers seven home types at Awhalwadi, Kharadi. The table lists the carpet area and the price range for each, as given in the developer's launch material. Terms and conditions apply, and prices are subject to change.</p>
+<p>Ceratec Central Park Kharadi offers seven home types at Awhalwadi, Kharadi. The table lists the carpet area and the price range for each, as given in the developer's launch material. Terms and conditions apply, and prices are subject to change.</p>
 @@PRICETABLE@@
 <p class="note">Prices and carpet areas as given in the developer's launch material. The per sq ft figure is our own arithmetic on the lowest and highest listed price and carpet area for each type, rounded, and is meant only for comparison.</p>
 <h2 id="read">How to read these prices</h2>
@@ -126,14 +126,14 @@ g("ceratec-central-park-price-list", "project",
 """ + CTA)
 
 g("ceratec-central-park-floor-plans", "project",
-  "Ceratec Central Park Floor Plans and Home Types",
-  "Ceratec Central Park home types: 2 BHK, 3 BHK Smart, Garden residences and 4.5 BHK duplex, with carpet areas from 717 to 1,850 sq ft.",
+  "Ceratec Central Park Kharadi Floor Plans and Home Types",
+  "Ceratec Central Park Kharadi home types: 2 BHK, 3 BHK Smart, Garden residences and 4.5 BHK duplex, with carpet areas from 717 to 1,850 sq ft.",
   ["Seven home types: 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex.",
    "Carpet areas range from 717 sq ft to 1,850 sq ft.",
    "Plan drawings are shared by the sales team; ask for the plan of your unit."],
   """
 <h2 id="types">The seven home types</h2>
-<p>The developer groups the homes at Ceratec Central Park into smart homes, garden residences and luxury duplexes. The table shows the carpet area of each type.</p>
+<p>The developer groups the homes at Ceratec Central Park Kharadi into smart homes, garden residences and luxury duplexes. The table shows the carpet area of each type.</p>
 @@AREATABLE@@
 <p>The developer lists "Smart" and "Garden" as separate categories. The launch material does not describe what each category includes, so ask the sales team what a Garden home adds, how big the garden or terrace area is, and where those homes sit in the towers.</p>
 <h2 id="plans">Getting the plan of your unit</h2>
@@ -152,14 +152,14 @@ g("ceratec-central-park-floor-plans", "project",
 """ + CTA)
 
 g("ceratec-central-park-rera-details", "project",
-  "Ceratec Central Park RERA Details, Kharadi",
-  "Ceratec Central Park RERA details: developer Ceratec Group, location at Awhalwadi, Kharadi, and how to verify the project on MahaRERA.",
+  "Ceratec Central Park Kharadi RERA Details",
+  "Ceratec Central Park Kharadi RERA details: developer Ceratec Group, location at Awhalwadi, Kharadi, and how to verify the project on MahaRERA.",
   ["Developer: Ceratec Group. Location: Awhalwadi, Kharadi, Pune.",
    "The RERA registration number will be shown here once the developer confirms it.",
    "Verify any Maharashtra project on the MahaRERA website before you pay a token."],
   """
 <h2 id="status">Registration status</h2>
-<p>Ceratec Central Park is developed by Ceratec Group at Awhalwadi, Kharadi, Pune. The project's RERA registration number has not been confirmed to us yet, so we do not print one. As soon as the developer shares it, it will appear on this page, in the home page footer and in the project's structured data. Until then, please ask the sales team for the registration number in writing and check it yourself using the steps below, especially before paying a token.</p>
+<p>Ceratec Central Park Kharadi is developed by Ceratec Group at Awhalwadi, Kharadi, Pune. The project's RERA registration number has not been confirmed to us yet, so we do not print one. As soon as the developer shares it, it will appear on this page, in the home page footer and in the project's structured data. Until then, please ask the sales team for the registration number in writing and check it yourself using the steps below, especially before paying a token.</p>
 <h2 id="why">Why RERA matters to a buyer</h2>
 <p>Under the Real Estate (Regulation and Development) Act, a project of this size must be registered with the state authority before it is advertised or sold. The registration page publishes the promoter's details, the approved plans, the declared completion date, the status of construction and the bank account in which buyers' payments are held. Checking it is the single most useful step before paying any booking amount.</p>
 <h2 id="verify">How to verify a project on MahaRERA</h2>
@@ -171,7 +171,7 @@ g("ceratec-central-park-rera-details", "project",
 <li>Compare the registered project name with the name on your booking form and agreement.</li>
 </ol>
 <h2 id="names">Check the project name</h2>
-<p>This development is marketed as Ceratec Central Park and has also been called Greater Kharadi by the developer. A registration may be filed under a different project name or phase, so ask the sales team which registered name and number belong to the tower you are buying in, and match it on the MahaRERA site.</p>
+<p>This development is marketed as Ceratec Central Park Kharadi and has also been called Greater Kharadi by the developer. A registration may be filed under a different project name or phase, so ask the sales team which registered name and number belong to the tower you are buying in, and match it on the MahaRERA site.</p>
 <h2 id="flags">Warning signs</h2>
 <ul>
 <li>A promoter or agent who will not share the registration number in writing.</li>
@@ -182,14 +182,14 @@ g("ceratec-central-park-rera-details", "project",
 """ + CTA)
 
 g("ceratec-central-park-amenities", "project",
-  "Ceratec Central Park Amenities, 25+ Features",
-  "Ceratec Central Park amenities at Awhalwadi, Kharadi: 25+ features including a swimming pool, gym, kids' play areas and a jogging and cycle track.",
+  "Ceratec Central Park Kharadi Amenities, 25+ Features",
+  "Ceratec Central Park Kharadi amenities at Awhalwadi, Kharadi: 25+ features including a swimming pool, gym, kids' play areas and a jogging and cycle track.",
   ["The project lists 25+ amenities across the development.",
    "Highlights include a swimming pool, gymnasium, indoor games and a yoga lawn.",
    "The final amenity list follows the sanctioned plans."],
   """
 <h2 id="overview">Amenities at a glance</h2>
-<p>Ceratec Central Park is presented with 25+ amenities, planned around recreation, fitness, relaxation and green open spaces. The highlights listed for the project are the swimming pool, gymnasium, kids' play areas, indoor games, a jogging and cycle track, a multipurpose hall, a senior citizens' area and a yoga lawn.</p>
+<p>Ceratec Central Park Kharadi is presented with 25+ amenities, planned around recreation, fitness, relaxation and green open spaces. The highlights listed for the project are the swimming pool, gymnasium, kids' play areas, indoor games, a jogging and cycle track, a multipurpose hall, a senior citizens' area and a yoga lawn.</p>
 <h2 id="groups">By who uses them</h2>
 <ul>
 <li><strong>Children:</strong> kids' play areas.</li>
@@ -210,9 +210,9 @@ g("ceratec-central-park-amenities", "project",
 """ + CTA)
 
 g("ceratec-central-park-kharadi-overview", "project",
-  "Ceratec Central Park Kharadi, Project Overview",
-  "Overview of Ceratec Central Park by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 25+ amenities.",
-  ["Ceratec Central Park is part of Ceratec Group's Greater Kharadi development at Awhalwadi, Pune.",
+  "Ceratec Central Park Kharadi Project Overview",
+  "Overview of Ceratec Central Park Kharadi by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 25+ amenities.",
+  ["Ceratec Central Park Kharadi is part of Ceratec Group's Greater Kharadi development at Awhalwadi, Pune.",
    "Seven home types from 717 to 1,850 sq ft, priced from ₹78.99 lakh to ₹2.29 crore.",
    "Smart homes, garden residences and luxury duplexes in one development."],
   """
@@ -220,8 +220,8 @@ g("ceratec-central-park-kharadi-overview", "project",
 @@SNAPSHOT@@
 <h2 id="idea">More choices, more space, more lifestyle</h2>
 <p>The developer's message for the project is "More choices. More space. More lifestyle." In practice that means a wide product mix: compact smart 2 BHK homes, garden residences, larger 3 BHKs and 4.5 BHK duplexes in the same development, so a household can pick the size that fits and stay in one community.</p>
-<h2 id="name">Ceratec Central Park and Greater Kharadi</h2>
-<p>Ceratec Group announced Greater Kharadi with the words "Greater Kharadi is getting bigger" and introduced Ceratec Central Park as part of it. You may see the development listed under either name, and some portals list it as Ceratec Greater. The registration, price and tower details should always be checked against the RERA page and the cost sheet.</p>
+<h2 id="name">Ceratec Central Park Kharadi and Greater Kharadi</h2>
+<p>Ceratec Group announced Greater Kharadi with the words "Greater Kharadi is getting bigger" and introduced Ceratec Central Park Kharadi as part of it. You may see the development listed under either name, and some portals list it as Ceratec Greater. The registration, price and tower details should always be checked against the RERA page and the cost sheet.</p>
 <h2 id="loc">Location in short</h2>
 <p>The project is at Awhalwadi, Kharadi, in east Pune. Kharadi is known as an IT and business hub, with offices such as EON IT Park, World Trade Center Pune and Gera Commerzone. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a> and use the map links to check routes for yourself.</p>
 <h2 id="next">Where to go next</h2>
@@ -236,7 +236,7 @@ g("ceratec-central-park-kharadi-overview", "project",
 # ------------------------------------------------------------------ keyword pages per configuration
 g("2-bhk-flats-in-kharadi-awhalwadi", "project",
   "2 BHK Flats in Kharadi, Awhalwadi: Sizes and Prices",
-  "2 BHK flats at Ceratec Central Park, Awhalwadi Kharadi: 717–787 sq ft from ₹78.99 lakh and 2 BHK Garden 805–1,025 sq ft up to ₹1.25 crore.",
+  "2 BHK flats at Ceratec Central Park Kharadi, Awhalwadi: 717–787 sq ft from ₹78.99 lakh and 2 BHK Garden 805–1,025 sq ft up to ₹1.25 crore.",
   ["2 BHK: 717–787 sq ft carpet, ₹78.99 lakh to ₹91 lakh.",
    "2 BHK Garden: 805–1,025 sq ft carpet, ₹93 lakh to ₹1.25 crore.",
    "Terms and conditions apply and prices are subject to change."],
@@ -244,7 +244,7 @@ g("2-bhk-flats-in-kharadi-awhalwadi", "project",
 
 g("3-bhk-flats-in-kharadi-awhalwadi", "project",
   "3 BHK Flats in Kharadi, Awhalwadi: Sizes and Prices",
-  "3 BHK flats at Ceratec Central Park, Awhalwadi Kharadi: Smart, Garden and 3 BHK homes from 858 sq ft, ₹93.44 lakh to ₹1.49 crore.",
+  "3 BHK flats at Ceratec Central Park Kharadi, Awhalwadi: Smart, Garden and 3 BHK homes from 858 sq ft, ₹93.44 lakh to ₹1.49 crore.",
   ["Four 3 BHK types from 858 sq ft to 1,219 sq ft carpet.",
    "Prices run from ₹93.44 lakh to ₹1.49 crore.",
    "Terms and conditions apply and prices are subject to change."],
@@ -252,7 +252,7 @@ g("3-bhk-flats-in-kharadi-awhalwadi", "project",
 
 g("4-5-bhk-duplex-in-kharadi-awhalwadi", "project",
   "4.5 BHK Duplex in Kharadi, Awhalwadi: Sizes and Prices",
-  "4.5 BHK duplex homes at Ceratec Central Park, Awhalwadi Kharadi: 1,344–1,850 sq ft carpet, priced from ₹1.69 crore to ₹2.29 crore.",
+  "4.5 BHK duplex homes at Ceratec Central Park Kharadi, Awhalwadi: 1,344–1,850 sq ft carpet, priced from ₹1.69 crore to ₹2.29 crore.",
   ["4.5 BHK Duplex: 1,344–1,850 sq ft carpet.",
    "Prices run from ₹1.69 crore to ₹2.29 crore.",
    "Terms and conditions apply and prices are subject to change."],
@@ -267,7 +267,7 @@ g("living-in-awhalwadi-kharadi-pune", "locality",
    "Visit at peak hours before you decide: traffic is the real test of any location."],
   """
 <h2 id="where">Where Awhalwadi and Kharadi are</h2>
-<p>Ceratec Central Park is at Awhalwadi, Kharadi, in east Pune. Kharadi is one of the city's best-known IT and business districts, and Awhalwadi lies along the eastern side of it, towards Wagholi. The project's Google Maps listing is the quickest way to see the exact position. <a href="MAPLINK" rel="noopener">Open Ceratec Central Park in Google Maps</a>.</p>
+<p>Ceratec Central Park Kharadi is at Awhalwadi, Kharadi, in east Pune. Kharadi is one of the city's best-known IT and business districts, and Awhalwadi lies along the eastern side of it, towards Wagholi. The project's Google Maps listing is the quickest way to see the exact position. <a href="MAPLINK" rel="noopener">Open Ceratec Central Park Kharadi in Google Maps</a>.</p>
 <h2 id="why">Why buyers look here</h2>
 <p>Kharadi is home to office campuses such as EON IT Park, World Trade Center Pune and Gera Commerzone, so many buyers want a home within a short commute of work. East Pune also connects towards the airport at Lohegaon and, through Wagholi, towards the Pune–Nagar road. Distances and timings change with traffic, so we do not quote them; use the map links to measure your own route.</p>
 <h2 id="daily">Daily life</h2>
@@ -285,7 +285,7 @@ g("living-in-awhalwadi-kharadi-pune", "locality",
 
 g("getting-around-awhalwadi-kharadi", "locality",
   "Getting Around Awhalwadi and Kharadi: Roads and Commute",
-  "How to check the commute from Ceratec Central Park, Awhalwadi Kharadi: offices, airport, Wagholi and roads, with live map links and a test method.",
+  "How to check the commute from Ceratec Central Park Kharadi, Awhalwadi: offices, airport, Wagholi and roads, with live map links and a test method.",
   ["Kharadi's office parks, Wagholi and the airport are the places buyers usually check.",
    "We give map links, not distances, because timings change with traffic.",
    "Test your own commute at peak hours before you decide."],
@@ -311,13 +311,13 @@ g("getting-around-awhalwadi-kharadi", "locality",
 
 g("schools-and-hospitals-near-awhalwadi-kharadi", "locality",
   "Schools and Hospitals Near Awhalwadi, Kharadi",
-  "How to shortlist schools and hospitals near Ceratec Central Park, Awhalwadi Kharadi, with live map searches and a checklist for each.",
+  "How to shortlist schools and hospitals near Ceratec Central Park Kharadi, Awhalwadi, with live map searches and a checklist for each.",
   ["Use the live map links to see the schools and hospitals closest to the project today.",
    "Compare schools on board, bus route and admissions, and hospitals on emergency care.",
    "We do not list names we cannot verify; always confirm with the institution."],
   """
 <h2 id="schools">Schools</h2>
-<p>Open a live map of <a href="S1" target="_blank" rel="noopener">schools near Ceratec Central Park</a> and shortlist three. For each, check the following.</p>
+<p>Open a live map of <a href="S1" target="_blank" rel="noopener">schools near Ceratec Central Park Kharadi</a> and shortlist three. For each, check the following.</p>
 <ul>
 <li>The board (CBSE, ICSE, IB or state) and whether it runs up to Class 12.</li>
 <li>The bus route to Awhalwadi and the pick-up time.</li>
@@ -325,9 +325,9 @@ g("schools-and-hospitals-near-awhalwadi-kharadi", "locality",
 <li>The fee structure and any one-time admission charges.</li>
 </ul>
 <h2 id="colleges">Colleges</h2>
-<p>Search <a href="S2" target="_blank" rel="noopener">colleges near Ceratec Central Park</a> if you have older children, and check how they are connected by road.</p>
+<p>Search <a href="S2" target="_blank" rel="noopener">colleges near Ceratec Central Park Kharadi</a> if you have older children, and check how they are connected by road.</p>
 <h2 id="hospitals">Hospitals and clinics</h2>
-<p>Open <a href="H1" target="_blank" rel="noopener">hospitals near Ceratec Central Park</a> and note which are closest. Call each to confirm what it offers before you rely on it.</p>
+<p>Open <a href="H1" target="_blank" rel="noopener">hospitals near Ceratec Central Park Kharadi</a> and note which are closest. Call each to confirm what it offers before you rely on it.</p>
 <ul>
 <li>Is there a 24-hour emergency department, and is a doctor on duty at night?</li>
 <li>Are an intensive care unit, a blood bank and a pharmacy on the premises?</li>
@@ -335,15 +335,15 @@ g("schools-and-hospitals-near-awhalwadi-kharadi", "locality",
 <li>How does the road to it behave at peak hours, on a rainy day and late at night?</li>
 </ul>
 <h2 id="daily">Daily needs</h2>
-<p>Search <a href="D1" target="_blank" rel="noopener">supermarkets near Ceratec Central Park</a> and <a href="D2" target="_blank" rel="noopener">pharmacies near Ceratec Central Park</a> to see what is within easy reach today, and check again before you buy because the area is developing.</p>
+<p>Search <a href="D1" target="_blank" rel="noopener">supermarkets near Ceratec Central Park Kharadi</a> and <a href="D2" target="_blank" rel="noopener">pharmacies near Ceratec Central Park Kharadi</a> to see what is within easy reach today, and check again before you buy because the area is developing.</p>
 <p class="note">Map results change over time. Listing a place does not imply any tie-up with the project. Confirm details directly with each institution.</p>
 <p>More on the area: <a href="/blog/locality/living-in-awhalwadi-kharadi-pune/">living in Awhalwadi and Kharadi</a> and <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around</a>.</p>
-""".replace("S1", maps("schools near Ceratec Central Park Awhalwadi Pune")).replace("S2", maps("colleges near Ceratec Central Park Awhalwadi Pune")).replace("H1", maps("hospitals near Ceratec Central Park Awhalwadi Pune")).replace("D1", maps("supermarkets near Ceratec Central Park Awhalwadi Pune")).replace("D2", maps("pharmacies near Ceratec Central Park Awhalwadi Pune")) + CTA)
+""".replace("S1", maps("schools near Ceratec Central Park Kharadi Awhalwadi Pune")).replace("S2", maps("colleges near Ceratec Central Park Kharadi Awhalwadi Pune")).replace("H1", maps("hospitals near Ceratec Central Park Kharadi Awhalwadi Pune")).replace("D1", maps("supermarkets near Ceratec Central Park Kharadi Awhalwadi Pune")).replace("D2", maps("pharmacies near Ceratec Central Park Kharadi Awhalwadi Pune")) + CTA)
 
 # ------------------------------------------------------------------ buying guides
 g("2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "buying",
-  "2 BHK vs 3 BHK vs Duplex at Ceratec Central Park",
-  "Compare 2 BHK, 3 BHK and 4.5 BHK duplex homes at Ceratec Central Park, Kharadi: carpet areas, prices and who each type suits.",
+  "2 BHK vs 3 BHK vs Duplex at Ceratec Central Park Kharadi",
+  "Compare 2 BHK, 3 BHK and 4.5 BHK duplex homes at Ceratec Central Park Kharadi: carpet areas, prices and who each type suits.",
   ["2 BHK from 717 sq ft (₹78.99 lakh), 3 BHK from 858 sq ft (₹93.44 lakh), duplex from 1,344 sq ft (₹1.69 crore).",
    "Choose by how long you plan to stay, not only by today's budget.",
    "Compare the total payable, not just the headline price."],
@@ -377,8 +377,8 @@ g("2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "buying",
 """ + CTA)
 
 g("ceratec-central-park-token-booking-explained", "buying",
-  "Ceratec Central Park Token Booking Explained",
-  "Ceratec Central Park Gold Token (₹51,000) and Platinum Token (₹1.5 lakh): what the benefits are and what to check before you pay a token.",
+  "Ceratec Central Park Kharadi Token Booking Explained",
+  "Ceratec Central Park Kharadi Gold Token (₹51,000) and Platinum Token (₹1.5 lakh): what the benefits are and what to check before you pay a token.",
   ["Gold Token ₹51,000 with total benefits of ₹3.5 lakh; Platinum Token ₹1.5 lakh with ₹4.5 lakh.",
    "Terms and conditions apply; confirm refund terms and the benefit adjustments in writing.",
    "Verify the RERA registration before you pay any token."],
@@ -435,7 +435,7 @@ g("how-to-read-a-flat-cost-sheet", "buying",
 <li>What is the payment schedule and is it linked to construction stages?</li>
 <li>Which launch offers apply, and are they in writing?</li>
 </ol>
-<p>For Ceratec Central Park, start with the <a href="/blog/ceratec-central-park/ceratec-central-park-price-list/">price list</a> and the <a href="/blog/buying-guides/ceratec-central-park-token-booking-explained/">token booking guide</a>. Keep the sheet with your booking form and compare it line by line with the final agreement.</p>
+<p>For Ceratec Central Park Kharadi, start with the <a href="/blog/ceratec-central-park/ceratec-central-park-price-list/">price list</a> and the <a href="/blog/buying-guides/ceratec-central-park-token-booking-explained/">token booking guide</a>. Keep the sheet with your booking form and compare it line by line with the final agreement.</p>
 """ + CTA)
 
 g("newly-launched-flat-buying-checklist", "buying",
@@ -470,7 +470,7 @@ g("newly-launched-flat-buying-checklist", "buying",
 """ + CTA)
 
 CATS = {
-    "project": ("ceratec-central-park", "Project pages", "Price list, home types, RERA details, amenities and overview for Ceratec Central Park, Kharadi."),
+    "project": ("ceratec-central-park", "Project pages", "Price list, home types, RERA details, amenities and overview for Ceratec Central Park Kharadi."),
     "locality": ("locality", "Locality guides", "Living, commute, schools and hospitals around Awhalwadi and Kharadi, Pune."),
     "buying": ("buying-guides", "Buying guides", "Compare home types, understand token booking and read a cost sheet before you buy."),
 }

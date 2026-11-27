@@ -1,4 +1,4 @@
-# Ceratec Central Park, Kharadi (https://ceratecentralpark.com)
+# Ceratec Central Park Kharadi (https://ceratecentralpark.com)
 
 Static HTML/CSS/JS landing site and guide hub for Ceratec Central Park by Ceratec Group, Awhalwadi, Kharadi, Pune. Built from the master checklist in `Realestate-website-checklists`.
 

@@ -62,13 +62,13 @@ def emblem(cls):
     return EMBLEM.replace('class="emblem"', f'class="{cls}"')
 
 
-LOGO_RED = '<img class="brand-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group">'
-LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group">'
+LOGO_RED = '<img class="brand-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group">'
+LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group">'
 
 
 def brand(cls="brand", href="/"):
     logo = LOGO_WHITE if "footer" in cls else LOGO_RED
-    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{logo}<span class="bt"><small>Kharadi, Pune</small><b>Central Park</b></span></a>'
+    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{logo}<span class="bt"><small>Ceratec</small><b>Central Park Kharadi</b></span></a>'
 
 
 # ------------------------------------------------------------------ head
@@ -214,7 +214,7 @@ def modal_block():
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
-    <div class="modal-head"><img class="modal-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park by Ceratec Group"><div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
+    <div class="modal-head"><img class="modal-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group"><div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
     {form("modal", "modalForm", "Get Details")}
   </div>
 </div>
@@ -615,7 +615,7 @@ def sitemap_html():
     path = "/sitemap/"
     sec = "".join(f'<h2>{CATS[c][1]}</h2><ul>' + "".join(f'<li><a href="{guide_path(x)}">{E(x["title"])}</a></li>' for x in GUIDES if x["cat"] == c) + "</ul>" for c in CATS)
     ld = [{"@context": "https://schema.org", "@graph": [org(), crumbs([("Home", "/"), ("Site map", path)])]}]
-    h = head(f"Site Map | {NAME} Kharadi", f"All pages of the {NAME} Kharadi website: home, price list, home types, RERA details, amenities and locality guides.", path, ld, robots="noindex, follow", blog=True)
+    h = head(f"Site Map | {NAME}", f"All pages of the {NAME} website: home, price list, home types, RERA details, amenities and locality guides.", path, ld, robots="noindex, follow", blog=True)
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
@@ -633,8 +633,8 @@ def sitemap_html():
 
 def utility_pages():
     ld = [{"@context": "https://schema.org", "@graph": [org()]}]
-    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME} Kharadi", "Thank you for your enquiry about Ceratec Central Park, Kharadi.", "Thank you", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
-                                     ("/404.html", "404.html", f"Page Not Found | {NAME} Kharadi", "The page you are looking for could not be found.", "Page not found", "This page does not exist or has moved.")):
+    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME}", "Thank you for your enquiry about Ceratec Central Park, Kharadi.", "Thank you", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
+                                     ("/404.html", "404.html", f"Page Not Found | {NAME}", "The page you are looking for could not be found.", "Page not found", "This page does not exist or has moved.")):
         hh = head(t, d, path, ld, robots="noindex, nofollow" if "thank" in path else "noindex, follow", blog=True)
         w(fn, hh + f"""<body class="blog"><div id="rp" aria-hidden="true"></div>{header(True)}
 <main id="main"><section class="bhero"><div class="container"><h1>{h1}</h1><p class="dek">{dek}</p><p><a class="btn btn-gold" href="/">Back to the home page</a> <a class="btn btn-outline-light" href="/blog/">Browse guides</a></p></div></section></main>
@@ -655,9 +655,9 @@ if __name__ == "__main__":
     home()
     for i, g_ in enumerate(GUIDES):
         guide_page(i, g_)
-    listing("/blog/", f"{NAME} Guides | Kharadi, Pune", f"Guides for {NAME}, Kharadi: price list, home types, RERA, amenities, commute, schools, hospitals and buying advice.", f"{NAME} Kharadi guides", "Project pages, locality guides and buying advice for homes at Awhalwadi, Kharadi, Pune. Search or filter by topic.", GUIDES, filt=True)
+    listing("/blog/", f"{NAME} Guides | Pune", f"Guides for {NAME}: price list, home types, RERA, amenities, commute, schools, hospitals and buying advice.", f"{NAME} guides", "Project pages, locality guides and buying advice for homes at Awhalwadi, Kharadi, Pune. Search or filter by topic.", GUIDES, filt=True)
     for c, (slug, name, d) in CATS.items():
-        listing(f"/blog/{slug}/", f"{name} | {NAME} Kharadi", d[:160], f"{name}: {BRAND}", d, [x for x in GUIDES if x["cat"] == c], crumb_name=name, parent=True)
+        listing(f"/blog/{slug}/", f"{name} | {NAME}", d[:160], f"{name}: {BRAND}", d, [x for x in GUIDES if x["cat"] == c], crumb_name=name, parent=True)
     sitemap_html()
     utility_pages()
     print("built; sitemap urls:", static_files())

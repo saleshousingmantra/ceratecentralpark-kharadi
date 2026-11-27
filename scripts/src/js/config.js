@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
   SUPABASE_TABLE: "enquiries",
 
   /* Default project label saved with every enquiry row */
-  PROJECT_NAME: "Ceratec Central Park, Kharadi",
+  PROJECT_NAME: "Ceratec Central Park Kharadi",
 
   /* Default Relationship Manager assigned to every enquiry.
      Change these two values to reassign — index.js fills every
