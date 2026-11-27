@@ -17,6 +17,7 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 | MahaRERA registration number | FAQ, RERA guide and footer text in `content.py` / `build_site.py`; add `identifier` to the schema |
 | Possession date | FAQ |
 | Floor plans, master plan, renders, gallery, brochure PDF | Add images under `images/`, then add a gallery and floor-plan sections; the home page has no project images yet |
+| Gallery images | The six amenity images in `images/gallery/*-placeholder*.webp` are Gateway to Europe renders used as placeholders. Replace them with Ceratec Central Park renders or photos (keep the captions truthful) before launch |
 | Final amenity list (25) | The 25 amenities are copied from the Gateway to Europe project as a placeholder; replace with the real Ceratec list from the brochure (`AMENITIES` and `AMEN_ICONS`) |
 | Whether "26 acres, 26 towers" is the whole Greater Kharadi development or Central Park alone | Overview and FAQ copy |
 | Whether prices are all-inclusive, and what the token benefits mean in practice | Price list and token guides |

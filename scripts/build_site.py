@@ -152,7 +152,7 @@ def header(blog=False):
     if blog:
         items = [("Home", "/"), ("Guides", "/blog/"), ("Pricing", "/#configurations"), ("Offers", "/#offers"), ("Location", "/#location"), ("Contact", "/#contact")]
     else:
-        items = [("Pricing", "#configurations"), ("Offers", "#offers"), ("Overview", "#overview"), ("Amenities", "#amenities"), ("Location", "#location"), ("Guides", "/blog/"), ("Contact", "#contact")]
+        items = [("Pricing", "#configurations"), ("Offers", "#offers"), ("Overview", "#overview"), ("Amenities", "#amenities"), ("Gallery", "#gallery"), ("Location", "#location"), ("Guides", "/blog/"), ("Contact", "#contact")]
     cur = ' aria-current="page"'
     lis = "".join(f'<li><a href="{h}"{cur if (blog and n == "Guides") else ""}>{n}</a></li>' for n, h in items)
     return f"""{SPRITE if blog else ""}<a class="skip-link" href="#main">Skip to content</a>
@@ -418,6 +418,10 @@ def home():
     places = "".join(f'<li><span class="ic-badge">{ic(i)}</span><div><strong><a href="{maps(n)}" target="_blank" rel="noopener">{n}</a></strong><small>Open a live map to check distance and time</small></div><span class="tag">Check route</span></li>' for n, i in PLACES)
     faq = "".join(f'<details><summary>{E(f[0])}{chev}</summary><p>{E(f[1])}' + (f' <a href="{f[2]}">{E(f[3])}</a>' if len(f) > 2 else "") + '</p></details>' for f in FAQ)
     gl = [x for x in GUIDES if x["slug"] in ("living-in-awhalwadi-kharadi-pune", "2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "ceratec-central-park-token-booking-explained")]
+    GAL = [("amenity-open-theatre-placeholder", "Open theatre"), ("amenity-childrens-play-area-placeholder", "Children's play area"), ("amenity-pet-park-placeholder", "Pet park"),
+           ("amenity-basketball-court-placeholder", "Basketball court"), ("amenity-open-chess-placeholder", "Open chess"), ("amenity-fountain-area-placeholder", "Fountain area")]
+    g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/gallery/{f}.webp" data-alt="{E(A(d + " amenity, representative image"), True)}" aria-label="Enlarge {E(d, True)}">'
+                 f'{img(f"/images/gallery/{f}.webp", A(d + " amenity, representative image"), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{d}</span></button>' for f, d in GAL)
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im gl-ph" aria-hidden="true"><em>{CAT_LABEL[x["cat"]]}</em></span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
     promos = [('ceratec-central-park-gold-token-ad', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-ad', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-ad', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
@@ -505,6 +509,12 @@ def home():
   <h2 id="amenTitle" class="section-title rv"><span class="hl">25</span> Amenities at {NAME}</h2>
   <ul class="amenity-grid rv">{amg}</ul>
   <p class="note rv">Amenities shown are indicative. The final list follows the sanctioned plans. See the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+</div></section>
+
+<section class="section band" id="gallery" aria-labelledby="galleryTitle"><div class="container">
+  <h2 id="galleryTitle" class="section-title light rv">Amenities <span class="hl">Gallery</span></h2>
+  <div class="gallery-scroll rv">{g6}</div>
+  <p class="note light rv">Representative images of amenity types, shown as placeholders until the project's own renders are available. Tap any image to enlarge.</p>
 </div></section>
 
 <section class="section alt" id="location" aria-labelledby="locTitle"><div class="container">

@@ -771,3 +771,13 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 @media (max-width: 767px) { .promo-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .promo-row::-webkit-scrollbar { display: none; } .promo-row li { scroll-snap-align: center; } }
 .brand .bt b { text-transform: uppercase; }
 @media (max-width: 430px) { .brand .bt b { font-size: 13px; } }
+
+/* ===== Amenities gallery (placeholders) ===== */
+.gallery-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.gallery-scroll::-webkit-scrollbar { display: none; }
+.g-item { position: relative; scroll-snap-align: center; border-radius: var(--radius, 14px); overflow: hidden; border: 3px solid rgba(255,255,255,.9); background: #000; }
+.g-item img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .4s; }
+.g-item:hover img { transform: scale(1.04); }
+.g-cap { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(110,10,22,.88); color: #fff; font-size: 12.5px; font-weight: 600; }
+@media (min-width: 768px) { .gallery-scroll { grid-auto-columns: 48%; } }
+@media (min-width: 1024px) { .gallery-scroll { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, 1fr); overflow: visible; } }
