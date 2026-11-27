@@ -54,14 +54,14 @@ EXTRA["ceratec-central-park-rera-details"] = """
 
 EXTRA["ceratec-central-park-amenities"] = """
 <h2 id="judge">How to judge an amenity list</h2>
-<p>A long list is only useful if the amenities are built, open and affordable to run. When you read "25+ amenities", ask three things: which are ready on handover, which come in later phases, and who pays to run them. A swimming pool and a gymnasium need staff, cleaning and equipment, and those costs usually return as maintenance charges.</p>
+<p>A long list is only useful if the amenities are built, open and affordable to run. When you read "25 amenities", ask three things: which are ready on handover, which come in later phases, and who pays to run them. A swimming pool and a gymnasium need staff, cleaning and equipment, and those costs usually return as maintenance charges.</p>
 <h2 id="visit">An amenity checklist for your site visit</h2>
 <ul>
 <li>Ask to see where each highlight sits on the master plan, and how far it is from the tower you are considering.</li>
 <li>Check that children's play areas and seating are away from roads and parking.</li>
 <li>For the swimming pool, ask about size, depth, timings and whether it is for residents only.</li>
-<li>For the gymnasium and indoor games, ask about equipment, fees and opening hours.</li>
-<li>For the jogging and cycle track, ask about its length and whether it is lit at night.</li>
+<li>For the gym, mini theatre, sauna and bowling alley, ask about equipment, booking, fees and opening hours.</li>
+<li>For the courts and open spaces, ask about lighting at night and whether any are shared with other towers.</li>
 </ul>
 <h2 id="charges">Maintenance and charges</h2>
 <p>Ask for the expected maintenance charge per sq ft per month, what it covers, and whether a one-time deposit or membership fee applies. A project with many amenities and a large community can spread costs across many homes, but the figure should be stated in writing before you pay a token.</p>

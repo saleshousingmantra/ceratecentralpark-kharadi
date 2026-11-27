@@ -10,7 +10,7 @@ BRAND = "Ceratec Central Park Kharadi"
 SHORT = "Ceratec Central Park Kharadi"
 DEV = "Ceratec Group"
 DEV_URL = "https://www.ceratecgroup.com/"
-VER = "20261128p"
+VER = "20261128q"
 TODAY = "2026-11-28"
 # Map pin of the project's Google Maps listing (Awhalwadi, Kharadi)
 MAPQ = "18.5645751,73.9878551"
@@ -65,7 +65,7 @@ FAQ = [
     ("How many acres and towers does the development have?",
      "Ceratec Group describes Greater Kharadi as a development of 26 acres and 26 towers, and Ceratec Central Park is part of it."),
     ("What amenities does Ceratec Central Park offer?",
-     "The project lists 25+ amenities, including a swimming pool, gymnasium, kids' play areas, indoor games, a jogging and cycle track, a multipurpose hall, a senior citizens' area and a yoga lawn. The final list follows the sanctioned plans.",
+     "The project lists 25 amenities, including a swimming pool and kids' pool, a gym, a mini theatre, an open theatre, sports courts, a pet park, a crèche, a senior zone and a temple. The final list follows the sanctioned plans.",
      "/blog/ceratec-central-park/ceratec-central-park-amenities/", "See the amenity highlights."),
     ("Which home type is right for me?",
      "Choose by household size and budget: 2 BHK homes suit couples and small families, 3 BHK homes suit growing families, and the 4.5 BHK duplex suits large households that want the most space.",
@@ -74,7 +74,7 @@ FAQ = [
      "A possession date has not been confirmed on this site. Ask the sales team for the date declared in the RERA registration once it is published."),
 ]
 
-AMENITIES = ["Swimming pool", "Gymnasium", "Kids' play areas", "Indoor games", "Jogging and cycle track", "Multipurpose hall", "Senior citizens' area", "Yoga lawn"]
+AMENITIES = ["Swimming pool and kids' pool", "Jacuzzi", "Sauna and steam", "Gym with cardio and weight-training zones", "Yoga and Zumba room", "Deck with sunbeds", "Mini theatre", "Open theatre", "Children's play area", "Treehouse play zone", "Pet park", "Crèche", "Senior lounge and senior zone", "Temple", "Multipurpose hall", "Basketball court", "Multipurpose court", "Badminton court", "Table tennis", "Mini bowling alley", "Open chess", "Fountain area", "Seating and pergola area", "Business centre", "Guest suites"]
 
 PLACES = [
     ("EON IT Park, Kharadi", "briefcase"),
@@ -182,20 +182,22 @@ g("ceratec-central-park-rera-details", "project",
 """ + CTA)
 
 g("ceratec-central-park-amenities", "project",
-  "Ceratec Central Park Kharadi Amenities, 25+ Features",
-  "Ceratec Central Park Kharadi amenities at Awhalwadi, Kharadi: 25+ features including a swimming pool, gym, kids' play areas and a jogging and cycle track.",
-  ["The project lists 25+ amenities across the development.",
-   "Highlights include a swimming pool, gymnasium, indoor games and a yoga lawn.",
+  "Ceratec Central Park Kharadi Amenities, 25 Features",
+  "Ceratec Central Park Kharadi amenities at Awhalwadi, Kharadi: 25 features including a swimming pool, gym, mini theatre, sports courts, pet park and senior zone.",
+  ["The project lists 25 amenities across the development.",
+   "Highlights include a swimming pool, gym, mini and open theatres, sports courts and a pet park.",
    "The final amenity list follows the sanctioned plans."],
   """
 <h2 id="overview">Amenities at a glance</h2>
-<p>Ceratec Central Park Kharadi is presented with 25+ amenities, planned around recreation, fitness, relaxation and green open spaces. The highlights listed for the project are the swimming pool, gymnasium, kids' play areas, indoor games, a jogging and cycle track, a multipurpose hall, a senior citizens' area and a yoga lawn.</p>
+<p>Ceratec Central Park Kharadi is presented with 25 amenities, planned around recreation, fitness, relaxation and green open spaces. The list covers a swimming pool and kids' pool, jacuzzi, sauna and steam, a gym, a yoga and Zumba room, a mini theatre, an open theatre, a children's play area, a treehouse play zone, a pet park, a crèche, a senior zone, a temple, a multipurpose hall, basketball, multipurpose and badminton courts, table tennis, a mini bowling alley, open chess, a fountain area, a pergola seating area, a business centre and guest suites.</p>
 <h2 id="groups">By who uses them</h2>
 <ul>
-<li><strong>Children:</strong> kids' play areas.</li>
-<li><strong>Adults and fitness:</strong> the gymnasium, the swimming pool, the yoga lawn and the jogging and cycle track.</li>
-<li><strong>Families:</strong> the multipurpose hall and indoor games.</li>
-<li><strong>Seniors:</strong> the senior citizens' area.</li>
+<li><strong>Children:</strong> the children's play area, the treehouse play zone and the crèche.</li>
+<li><strong>Teenagers and adults:</strong> the basketball, multipurpose and badminton courts, table tennis, the mini bowling alley and open chess.</li>
+<li><strong>Fitness and wellness:</strong> the gym, the swimming pool, jacuzzi, sauna and steam, and the yoga and Zumba room.</li>
+<li><strong>Families:</strong> the mini theatre, the open theatre, the multipurpose hall, the pet park and the pergola seating area.</li>
+<li><strong>Seniors:</strong> the senior lounge and senior zone, the temple and the fountain area.</li>
+<li><strong>Work and guests:</strong> the business centre and guest suites.</li>
 </ul>
 <h2 id="size">What 26 acres and 26 towers imply</h2>
 <p>Ceratec Group describes the Greater Kharadi development as 26 acres with 26 towers. A large community shares its amenities across many homes, so it is worth asking how many homes use each facility, whether amenities are built in phases, and which ones open with the first towers.</p>
@@ -211,7 +213,7 @@ g("ceratec-central-park-amenities", "project",
 
 g("ceratec-central-park-kharadi-overview", "project",
   "Ceratec Central Park Kharadi Project Overview",
-  "Overview of Ceratec Central Park Kharadi by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 25+ amenities.",
+  "Overview of Ceratec Central Park Kharadi by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 25 amenities.",
   ["Ceratec Central Park Kharadi is part of Ceratec Group's Greater Kharadi development at Awhalwadi, Pune.",
    "Seven home types from 717 to 1,850 sq ft, priced from ₹78.99 lakh to ₹2.29 crore.",
    "Smart homes, garden residences and luxury duplexes in one development."],

@@ -229,7 +229,7 @@ def scripts_home():
 
 
 # ------------------------------------------------------------------ HOME
-AMEN_ICONS = {"Swimming pool": "pool", "Gymnasium": "gym", "Kids' play areas": "kids", "Indoor games": "game", "Jogging and cycle track": "run", "Multipurpose hall": "hall", "Senior citizens' area": "senior", "Yoga lawn": "yoga"}
+AMEN_ICONS = {"Swimming pool and kids' pool": "pool", "Jacuzzi": "pool", "Sauna and steam": "sparkle", "Gym with cardio and weight-training zones": "gym", "Yoga and Zumba room": "yoga", "Deck with sunbeds": "pool", "Mini theatre": "hall", "Open theatre": "sparkle", "Children's play area": "kids", "Treehouse play zone": "tree", "Pet park": "tree", "Crèche": "shield", "Senior lounge and senior zone": "senior", "Temple": "building", "Multipurpose hall": "hall", "Basketball court": "run", "Multipurpose court": "run", "Badminton court": "run", "Table tennis": "game", "Mini bowling alley": "game", "Open chess": "game", "Fountain area": "sparkle", "Seating and pergola area": "tree", "Business centre": "briefcase", "Guest suites": "bed"}
 CFG = {c[0]: c for c in CONFIGS}
 CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide"}
 
@@ -277,7 +277,7 @@ def token_table():
 def snapshot_table():
     rows = [("Project", SHORT), ("Developer", DEV), ("Location", "Awhalwadi, Kharadi, Pune"), ("Development", "Greater Kharadi: 26 acres, 26 towers (as described by the developer)"),
             ("Home types", "2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden, 4.5 BHK Duplex"), ("Carpet areas", "717 to 1,850 sq ft"),
-            ("Prices", f"{PRICE_FROM} to {PRICE_TO} (terms and conditions apply)"), ("Amenities", "25+"), ("Booking", "Token booking open (Gold and Platinum)"), ("RERA", "To be published once confirmed by the developer")]
+            ("Prices", f"{PRICE_FROM} to {PRICE_TO} (terms and conditions apply)"), ("Amenities", "25"), ("Booking", "Token booking open (Gold and Platinum)"), ("RERA", "To be published once confirmed by the developer")]
     return '<table class="tbl kv"><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</tbody></table>"
 
 
@@ -363,10 +363,10 @@ def gcard(g_, tag="h3"):
 
 def home():
     title = f"{BRAND} | 2, 3 & 4.5 BHK from ₹78.99 L"
-    desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 25+ amenities."
+    desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 25 amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
-    amen = ["Swimming pool", "Gymnasium", "Kids' play areas", "Indoor games", "Jogging and cycle track", "Multipurpose hall", "Senior citizens' area", "Yoga lawn"]
+    amen = list(AMEN_ICONS)
     apts = []
     prods = []
     for x in GROUPS:
@@ -384,7 +384,7 @@ def home():
         {"@type": ["WebPage", "RealEstateListing"], "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/", "name": title, "isPartOf": {"@id": DOMAIN + "/#website"}, "about": {"@id": proj},
          "primaryImageOfPage": {"@id": DOMAIN + "/#img-hero"}, "inLanguage": "en-IN", "datePosted": TODAY},
         {"@type": ["ApartmentComplex", "Residence"], "@id": proj, "name": SHORT, "alternateName": [NAME, "Ceratec Central Park Awhalwadi", "Ceratec Central Park Pune", "Ceratec Greater Kharadi"],
-         "description": f"{NAME} by {DEV}: a residential development at Awhalwadi, Kharadi, Pune with 2 BHK, 3 BHK and 4.5 BHK duplex homes, smart homes, garden residences and 25+ amenities, part of the 26-acre, 26-tower Greater Kharadi development.",
+         "description": f"{NAME} by {DEV}: a residential development at Awhalwadi, Kharadi, Pune with 2 BHK, 3 BHK and 4.5 BHK duplex homes, smart homes, garden residences and 25 amenities, part of the 26-acre, 26-tower Greater Kharadi development.",
          "url": DOMAIN + "/", "image": [OG],
          "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
          "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Kharadi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
@@ -431,7 +431,7 @@ def home():
       <p class="tagline">at Awhalwadi, part of Greater Kharadi, by {DEV}</p>
       <ul class="hero-points">
         <li>{ic("building")}<span>2, 3 &amp; 4.5 BHK<br>7 Home Types</span></li>
-        <li>{ic("sparkle")}<span>25+ Lifestyle<br>Amenities</span></li>
+        <li>{ic("sparkle")}<span>25 Lifestyle<br>Amenities</span></li>
         <li>{ic("land")}<span>26 Acres<br>26 Towers</span></li>
       </ul>
       <div class="price-box"><small>Starting from</small><strong>₹ 78.99 Lakh*</strong></div>
@@ -461,7 +461,7 @@ def home():
     <li>{ic("land")}<strong data-count>26</strong><span>Acres</span></li>
     <li>{ic("towers")}<strong data-count>26</strong><span>Towers</span></li>
     <li>{ic("building")}<strong data-count>7</strong><span>Home Types</span></li>
-    <li>{ic("sparkle")}<strong data-count>25+</strong><span>Amenities</span></li>
+    <li>{ic("sparkle")}<strong data-count>25</strong><span>Amenities</span></li>
   </ul>
 </div></section>
 
@@ -494,9 +494,9 @@ def home():
 </div></section>
 
 <section class="section" id="amenities" aria-labelledby="amenTitle"><div class="container">
-  <h2 id="amenTitle" class="section-title rv"><span class="hl">25+</span> Amenities at {NAME}</h2>
+  <h2 id="amenTitle" class="section-title rv"><span class="hl">25</span> Amenities at {NAME}</h2>
   <ul class="amenity-grid rv">{amg}</ul>
-  <p class="note rv">Highlights of the amenities listed for the project. The final list follows the sanctioned plans. See the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+  <p class="note rv">Amenities shown are indicative. The final list follows the sanctioned plans. See the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
 </div></section>
 
 <section class="section alt" id="location" aria-labelledby="locTitle"><div class="container">
