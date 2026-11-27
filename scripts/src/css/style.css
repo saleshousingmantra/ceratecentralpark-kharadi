@@ -769,3 +769,5 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .promo-b img { width: 100%; height: auto; display: block; }
 .promo-note { text-align: center; margin: 12px 0 0; }
 @media (max-width: 767px) { .promo-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .promo-row::-webkit-scrollbar { display: none; } .promo-row li { scroll-snap-align: center; } }
+.brand .bt b { text-transform: uppercase; }
+@media (max-width: 430px) { .brand .bt b { font-size: 13px; } }

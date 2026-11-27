@@ -67,8 +67,9 @@ LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp"
 
 
 def brand(cls="brand", href="/"):
-    logo = LOGO_WHITE if "footer" in cls else LOGO_RED
-    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{logo}<span class="bt"><small>Ceratec</small><b>Central Park Kharadi</b></span></a>'
+    if "footer" in cls:
+        return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{LOGO_WHITE}<span class="bt"><small>Ceratec</small><b>Central Park Kharadi</b></span></a>'
+    return f'<a href="{href}" class="{cls}" aria-label="{NAME} home">{LOGO_RED}<span class="bt"><b>Ceratec Central Park</b></span></a>'
 
 
 # ------------------------------------------------------------------ head
