@@ -518,7 +518,7 @@ def home():
       <a class="btn btn-outline btn-sm" href="{MAPLINK}" target="_blank" rel="noopener">{ic("map")}View on Google Maps</a>
     </div>
     <div class="map-wrap rv" id="mapWrap" data-src="https://www.google.com/maps?q={MAPQ}&amp;output=embed">
-      <button class="map-placeholder" type="button" id="loadMap" aria-label="Load interactive map of Awhalwadi, Kharadi"><span class="ic-badge lg">{ic("map")}</span><strong>Awhalwadi, Kharadi</strong><small>Tap to load the map</small></button>
+      <button class="map-placeholder" type="button" id="loadMap"><span class="ic-badge lg">{ic("map")}</span><strong>Awhalwadi, Kharadi</strong><small>Tap to load the map</small></button>
     </div>
   </div>
 </div></section>
