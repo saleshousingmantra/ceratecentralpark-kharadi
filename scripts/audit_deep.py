@@ -11,7 +11,7 @@ for p in glob.glob(ROOT + "/**/index.html", recursive=True) + [ROOT + "/404.html
     if not rel.startswith("scripts"):
         pages["/" + rel.replace("index.html", "")] = open(p, encoding="utf8").read()
 fail, warn = collections.defaultdict(list), collections.defaultdict(list)
-PROJECT = re.compile(r"Ceratec Central Park|Ceratec")   # edit per project
+PROJECT = re.compile(os.environ.get("PROJECT_RE", r"Ceratec Central Park|Ceratec"))   # edit per project
 
 
 def text(h):
@@ -98,7 +98,7 @@ try:
 except Exception as e:
     fail["sitemap xml invalid"].append(str(e))
 # files and policies
-for f, why in (("llms.txt", "llms.txt (AI search summary)"), ("about/index.html", "About page (E-E-A-T)"), ("images/og-image.jpg", "OG image"), ("manifest.webmanifest", "manifest"), ("favicon.ico", "favicon"), ("apple-touch-icon.png", "apple icon")):
+for f, why in (("llms.txt", "llms.txt (AI search summary)"), ("about/index.html", "About page (E-E-A-T)"), ("images/og-image.jpg", "OG image"), (("manifest.webmanifest" if os.path.exists(ROOT + "/manifest.webmanifest") else "site.webmanifest"), "manifest"), ("favicon.ico", "favicon"), ("apple-touch-icon.png", "apple icon")):
     if not os.path.exists(os.path.join(ROOT, f)):
         fail["missing file"].append(why)
 ht = open(ROOT + "/.htaccess").read()

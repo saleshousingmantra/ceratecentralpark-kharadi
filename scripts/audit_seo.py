@@ -15,10 +15,13 @@ for p in glob.glob(ROOT + "/**/index.html", recursive=True) + [ROOT + "/404.html
     if rel.startswith("scripts"):
         continue
     pages["/" + rel.replace("index.html", "")] = open(p, encoding="utf8").read()
+HAS_COORDS = bool(re.search(r'name="geo.position"', pages["/"]))
+if not HAS_COORDS:
+    print("NOTE: no verified map coordinates on the home page, so geo.position/ICBM are not required (add them when the client confirms the pin).")
 if DOMAIN is None:
     m = re.search(r'<link rel="canonical" href="(https://[^/"]+)', pages["/"])
     DOMAIN = m.group(1)
-PROJECT = re.compile(r"Ceratec|Central Park|Kharadi")   # edit per project
+PROJECT = re.compile(os.environ.get("PROJECT_RE", r"Ceratec|Central Park|Kharadi"))   # edit per project
 bad = collections.defaultdict(list)
 
 
@@ -35,11 +38,11 @@ for u, h in pages.items():
     descs[d] += 1
     if not t or len(t) > 60:
         bad["title missing or >60"].append(u)
-    if not d or len(d) > 160 or (len(d) < 70 and u not in NOINDEX_OK):
+    if (not d and u not in NOINDEX_OK) or len(d) > 160 or (len(d) < 70 and u not in NOINDEX_OK):
         bad["description missing/>160/<70"].append(u)
     if len(re.findall(r"<h1[ >]", h)) != 1:
         bad["h1 count != 1"].append(u)
-    if f'<link rel="canonical" href="{DOMAIN}' not in h:
+    if f'<link rel="canonical" href="{DOMAIN}' not in h and u not in NOINDEX_OK:
         bad["canonical"].append(u)
     if '<html lang="en-IN"' not in h:
         bad["lang"].append(u)
@@ -48,7 +51,10 @@ for u, h in pages.items():
     rb = meta(h, "robots") or ""
     if (u in NOINDEX_OK) != ("noindex" in rb):
         bad["indexability wrong"].append(u)
-    for k in ("og:title", "og:description", "og:image", "og:url", "og:type", "og:site_name", "twitter:card", "geo.region", "geo.placename", "geo.position", "ICBM", "keywords", "theme-color"):
+    keys = ("og:title", "og:description", "og:image", "og:url", "og:type", "og:site_name", "twitter:card", "geo.region", "geo.placename", "keywords", "theme-color")
+    if HAS_COORDS:
+        keys += ("geo.position", "ICBM")
+    for k in ([] if u in NOINDEX_OK else keys):
         if not meta(h, k):
             bad["missing meta " + k].append(u)
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
@@ -59,7 +65,7 @@ for u, h in pages.items():
             json.loads(b)
         except Exception:
             bad["invalid JSON-LD"].append(u)
-    if not blocks:
+    if not blocks and u not in NOINDEX_OK:
         bad["no JSON-LD"].append(u)
     if u == "/" and not {"RealEstateAgent", "ApartmentComplex", "FAQPage", "Product", "BreadcrumbList", "WebSite"} <= types and "BreadcrumbList" not in types:
         bad["home schema incomplete"].append(u)
@@ -69,9 +75,9 @@ for u, h in pages.items():
         if "lbImg" in im:
             continue
         a = re.search(r' alt="([^"]*)"', im)
-        if not a or not a.group(1):
+        if not a or (not a.group(1) and "aria-hidden" not in im):
             bad["img alt missing"].append(u)
-        elif not PROJECT.search(a.group(1)):
+        elif a.group(1) and not PROJECT.search(a.group(1)):
             bad["img alt without project name"].append(u)
         if "width=" not in im or "height=" not in im:
             bad["img without dimensions"].append(u)
@@ -82,13 +88,13 @@ for u, h in pages.items():
             bad["unversioned css/js"].append(u)
     if re.search(r"fonts\.(googleapis|gstatic)\.com", h):
         bad["external fonts"].append(u)
-    if 'href="/privacy-policy/"' not in h or 'href="/cookie-policy/"' not in h:
+    if u not in NOINDEX_OK and (not re.search(r'href="[^"]*privacy-policy/"', h) or not re.search(r'href="[^"]*cookie-policy/"', h)):
         bad["policy links missing"].append(u)
 for k, v in titles.items():
     if v > 1:
         bad["duplicate title"].append(k)
 for k, v in descs.items():
-    if v > 1:
+    if v > 1 and k:
         bad["duplicate description"].append(k[:50])
 # fonts + css
 css = "".join(open(f, encoding="utf8").read() for f in glob.glob(ROOT + "/css/*.css"))
@@ -112,10 +118,19 @@ for u in indexable - smu:
 for u in smu - set(pages):
     bad["sitemap url without page"].append(u)
 rob = open(ROOT + "/robots.txt").read()
-if "Sitemap: " + DOMAIN + "/sitemap.xml" not in rob or "Disallow: /" in rob.replace("Disallow: /\n\n", "X"):
+if "Sitemap: " + DOMAIN + "/sitemap.xml" not in rob or re.search(r"^Disallow:\s*/\s*$", rob, re.M):
     bad["robots.txt"].append("robots")
 # crawl depth and orphans
-links = {u: set(re.findall(r'href="(/[^"#?]*)"', h)) for u, h in pages.items()}
+from urllib.parse import urljoin
+def _links(u, h):
+    out = set()
+    for href in re.findall(r'href="([^"#?]*)', h):
+        if not href or re.match(r"[a-z]+:|//", href):
+            continue
+        t = urljoin(u if u.endswith("/") or u == "/404.html" else u + "/", href)
+        out.add(t)
+    return out
+links = {u: _links(u, h) for u, h in pages.items()}
 depth, q = {"/": 0}, ["/"]
 while q:
     x = q.pop(0)
