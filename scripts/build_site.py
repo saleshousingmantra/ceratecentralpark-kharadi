@@ -346,7 +346,7 @@ def render_body(g_):
     if ex:
         i = b.rfind('<p class="soft-cta">')
         b = b[:i] + ex + b[i:] if i >= 0 else b + ex
-    b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
+    b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([c for c in CONFIGS if c[1] != "4.5 BHK Duplex"] if m.group(1) == "ALL_SIMPLEX" else [CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
     b = b.replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))

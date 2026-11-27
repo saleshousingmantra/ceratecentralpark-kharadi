@@ -113,6 +113,7 @@ def other_links(b, pl, places):
     same_type = [f'<li><a href="/blog/{CAT_SLUG}/{page_slug(b, p["key"])}/">{label(b)} in {p["name"]}</a></li>' for p in places if p["key"] != pl["key"]]
     return ('<ul>' + "".join(same_place + same_type) +
             f'<li><a href="/blog/{CAT_SLUG}/flats-in-{pl["key"]}/">All flats in {pl["name"]}</a></li>'
+            f'<li><a href="/blog/{CAT_SLUG}/simplex-flats-in-{pl["key"]}/">Simplex flats in {pl["name"]}</a></li><li><a href="/blog/{CAT_SLUG}/duplex-flats-in-{pl["key"]}/">Duplex flats in {pl["name"]}</a></li>'
             '<li><a href="/blog/ceratec-central-park/ceratec-central-park-price-list/">Full price list</a></li>'
             '<li><a href="/blog/ceratec-central-park/ceratec-central-park-floor-plans/">All home types and carpet areas</a></li></ul>')
 
@@ -190,7 +191,7 @@ def overview_page(pl, places):
     amen = ", ".join(a[0].lower() + a[1:] if not a.startswith(("Gym", "Yoga")) else a for a in C.AMENITIES[:8]) + " and more"
     body = (f"<h2 id=\"overview\">Flats in {place} at Ceratec Central Park</h2>"
             f"<p>Ceratec Central Park Kharadi, by Ceratec Group, offers 2 BHK, 3 BHK and 4.5 BHK duplex homes at Awhalwadi, Kharadi, Pune, priced from {C.PRICE_FROM} to {C.PRICE_TO} (terms and conditions apply). "
-            f"If you are searching for flats in {place}, this is how the home types compare.</p><ul>{types}</ul>"
+            f"If you are searching for flats in {place}, this is how the home types compare. You can also browse <a href=\"/blog/{CAT_SLUG}/simplex-flats-in-{pl['key']}/\">simplex flats in {place}</a> (single-level 2 and 3 BHK) and <a href=\"/blog/{CAT_SLUG}/duplex-flats-in-{pl['key']}/\">duplex flats in {place}</a>.</p><ul>{types}</ul>"
             f"<h2 id=\"place\">About {place}</h2><p>{pl['about']}</p><p>{pl['why']}</p><ul>{maps_links(pl)}</ul>"
             + "".join(f"<h2 id=\"x{i}\">{h}</h2><p>{t}</p>" for i, (h, t) in enumerate(pl["extra"])) +
             f"<h2 id=\"scenario\">{ov_scn[0]}</h2><p>{ov_scn[1]}</p>"
@@ -215,6 +216,75 @@ def unlisted_page(b, pl, places):
                 takeaways=[f"No {lab} is listed.", f"Nearest type: {label(near)}.", "Ask the sales team about current availability."], body=body, noindex=True)
 
 
+# ------------------------------------------------------------------ simplex / duplex pages
+LEVELS = {
+    "duplex": dict(word="Duplex", keys_fn=lambda: [c[0] for c in C.CONFIGS if c[1] == "4.5 BHK Duplex"],
+                   define="A duplex apartment spreads one home over two connected levels with an internal staircase, usually with living areas on one level and bedrooms on the other.",
+                   suits="A duplex suits a large household that wants privacy between day and night areas, a feeling of a house inside an apartment, and the most carpet area in the project. It is less convenient for anyone who finds stairs difficult, so think about the oldest and youngest members of the family.",
+                   check=["Where do the stairs sit, how wide are they and how much carpet area do they use?", "What is the ceiling height on each level, and is there a double-height space?", "Is there a bedroom and a bathroom on the entry level, useful for parents or guests?", "Is the quoted price all-inclusive, and how many parking spaces come with it?", "How is the staircase finished and is there a railing safe for children?"],
+                   faq_extra="The launch material lists the 4.5 BHK duplex in a separate row from the single-level 2 BHK and 3 BHK homes."),
+    "simplex": dict(word="Simplex", keys_fn=lambda: [c[0] for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"],
+                    define="A simplex apartment is an ordinary single-level flat: every room is on one floor, with no internal stairs.",
+                    suits="A simplex suits most households. It is easier to furnish, easier for children and older family members, and usually cheaper per sq ft to buy and to maintain than a duplex. Because the launch material lists the duplex separately, the 2 BHK and 3 BHK variants at Ceratec Central Park are the single-level, simplex homes.",
+                    check=["Do all rooms get a window and a usable wall for furniture?", "Is the layout open, or does passage area eat into the carpet area?", "Which way do the balconies face and what do they overlook?", "Is there a separate utility area and a dry balcony?", "What exactly do the Smart and Garden variants add, and is it in the quoted price?"],
+                    faq_extra="The 2 BHK and 3 BHK homes are single-level apartments, so they are the project's simplex options."),
+}
+
+
+def level_page(kind, pl, places):
+    L = LEVELS[kind]
+    keys = L["keys_fn"]()
+    cfgs = [c for c in C.CONFIGS if c[0] in keys]
+    lo = min(c[7] for c in cfgs)
+    hi = max(c[8] for c in cfgs)
+    a_lo = min(c[5] for c in cfgs)
+    a_hi = max(c[6] for c in cfgs)
+    place = pl["name"]
+    where = place if pl["kind"] == "city" else f"{place}, Pune"
+    word = L["word"]
+    names = ", ".join(c[2] for c in cfgs)
+    pps_lo = round(min(c[7] / c[5] for c in cfgs), -1)
+    pps_hi = round(max(c[8] / c[6] for c in cfgs), -1)
+    title = f"{word} Flats in {where} from {inr(lo)}"
+    desc = (f"{word} apartments at Ceratec Central Park, {where}: {a_lo:,}–{a_hi:,} sq ft carpet, {inr(lo)} to {inr(hi)}, with a price table, EMI examples and a buyer checklist.")[:160]
+    G = dict(keys=keys, low=lo, high=hi)
+    sc = scenario("2", pl, G, lo, hi, f"{word.lower()}")
+    other = "duplex" if kind == "simplex" else "simplex"
+    oc = [c for c in C.CONFIGS if c[0] in LEVELS[other]["keys_fn"]()]
+    o_lo, o_hi = min(c[7] for c in oc), max(c[8] for c in oc)
+    o_a = (min(c[5] for c in oc), max(c[6] for c in oc))
+    compare = ('<table class="tbl"><thead><tr><th>Level type</th><th>Carpet area</th><th>Price*</th></tr></thead><tbody>'
+               f'<tr><td>Simplex (2 and 3 BHK)</td><td>{min(c[5] for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"):,}–{max(c[6] for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"):,} sq ft</td><td>{inr(min(c[7] for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"))} – {inr(max(c[8] for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"))}</td></tr>'
+               f'<tr><td>Duplex (4.5 BHK)</td><td>{min(c[5] for c in C.CONFIGS if c[1] == "4.5 BHK Duplex"):,}–{max(c[6] for c in C.CONFIGS if c[1] == "4.5 BHK Duplex"):,} sq ft</td><td>{inr(min(c[7] for c in C.CONFIGS if c[1] == "4.5 BHK Duplex"))} – {inr(max(c[8] for c in C.CONFIGS if c[1] == "4.5 BHK Duplex"))}</td></tr></tbody></table>')
+    ex_secs = "".join(f"<h2 id=\"x{i}\">{h}</h2><p>{t}</p>" for i, (h, t) in enumerate(pl["extra"]))
+    loan = int(lo * 0.8)
+    body = (f"<h2 id=\"overview\">{word} flats and apartments at Ceratec Central Park</h2>"
+            f"<p>{L['define']} Ceratec Central Park Kharadi by Ceratec Group offers {word.lower()} homes at Awhalwadi, Kharadi, Pune: {names}. "
+            f"Carpet areas run {a_lo:,}–{a_hi:,} sq ft and prices run from {inr(lo)} to {inr(hi)} (terms and conditions apply), or roughly ₹{pps_lo:,.0f} to ₹{pps_hi:,.0f} per sq ft of carpet area on our own arithmetic.</p>"
+            f"@@SIZETABLE:{'4.5 BHK Duplex' if kind == 'duplex' else 'ALL_SIMPLEX'}@@"
+            "<p class=\"note\">*Prices and carpet areas as given in the developer's launch material; prices are subject to change, so ask for the current cost sheet.</p>"
+            f"<h2 id=\"who\">Who a {word.lower()} suits</h2><p>{L['suits']}</p>"
+            f"<h2 id=\"compare\">Simplex and duplex side by side</h2><p>{L['faq_extra']}</p>{compare}"
+            f"<h2 id=\"place\">Looking for a {word.lower()} in {place}</h2><p>{pl['about']}</p><p>{pl['why']}</p><ul>{maps_links(pl)}</ul>{ex_secs}"
+            f"<h2 id=\"cost\">What it costs per month</h2><p>As an illustration only, borrowing 80% of the lowest listed {word.lower()} price ({inr(lo)}) means a loan of about {inr(loan)}. "
+            f"Over 20 years that is about ₹{emi(loan, 8, 20):,} a month at 8%, ₹{emi(loan, 9, 20):,} at 9% and ₹{emi(loan, 10, 20):,} at 10%. Maintenance and parking are extra.</p>@@EMITABLE@@"
+            f"<h2 id=\"scenario\">{sc[0]}</h2><p>{sc[1]}</p>"
+            f"<h2 id=\"check\">What to check in a {word.lower()} apartment</h2><ul>" + "".join(f"<li>{x}</li>" for x in L["check"]) + "</ul>"
+            f"<h2 id=\"more\">More in {place}</h2><ul>"
+            f'<li><a href="/blog/{CAT_SLUG}/{kind_slug(other, pl["key"])}/">{LEVELS[other]["word"]} flats in {place}</a></li>'
+            + "".join(f'<li><a href="/blog/{CAT_SLUG}/{page_slug(b, pl["key"])}/">{label(b)} in {place}</a></li>' for b in LISTED) +
+            f'<li><a href="/blog/{CAT_SLUG}/flats-in-{pl["key"]}/">All flats in {place}</a></li>'
+            '<li><a href="/blog/buying-guides/2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park/">2 BHK, 3 BHK or duplex: how to choose</a></li>'
+            '<li><a href="/blog/ceratec-central-park/ceratec-central-park-price-list/">Full price list</a></li></ul>' + C.CTA)
+    return dict(slug=kind_slug(kind, pl["key"]), cat=CAT, title=title, desc=desc,
+                takeaways=[f"{word} homes at Ceratec Central Park: {a_lo:,}–{a_hi:,} sq ft carpet, {inr(lo)} to {inr(hi)}.",
+                           f"{L['define']}", f"The project is at Awhalwadi, Kharadi: check your {place} route on the live map."], body=body)
+
+
+def kind_slug(kind, pk):
+    return f"{kind}-flats-in-{pk}"
+
+
 def build():
     places = [p for p in PLACES_SEO if p["enabled"]]
     out = []
@@ -224,6 +294,8 @@ def build():
                 out.append(bhk_page(b, pl, places))
             elif UNLISTED == "noindex":
                 out.append(unlisted_page(b, pl, places))
+        out.append(level_page("simplex", pl, places))
+        out.append(level_page("duplex", pl, places))
         out.append(overview_page(pl, places))
     return out
 
