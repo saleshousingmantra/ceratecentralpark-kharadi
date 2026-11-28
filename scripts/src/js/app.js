@@ -128,6 +128,35 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!overlay.classList.contains('open') && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) openModal();
   }, autoSecs * 1000);
 
+
+  /* Category tabs (distances): arrow keys, Home/End; all panels stay visible without JS */
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panels[k]) panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, k = i;
+        if (e.key === 'ArrowRight') k = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') k = (i + n - 1) % n;
+        else if (e.key === 'Home') k = 0;
+        else if (e.key === 'End') k = n - 1;
+        else return;
+        e.preventDefault(); show(k, true);
+      });
+    });
+    show(0);
+  });
+
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 });

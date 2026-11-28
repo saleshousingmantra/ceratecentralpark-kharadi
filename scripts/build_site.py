@@ -266,6 +266,16 @@ def distances_table():
             "<p class=\"note\">Distances are approximate figures from the developer, not measured by us. Check the route and time on a live map for your own hour of travel.</p>")
 
 
+def distance_tabs():
+    tabs = "".join(f'<button type="button" role="tab" id="dt-tab-{i}" aria-controls="dt-panel-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" class="dt-tab">{g}</button>' for i, (g, _) in enumerate(DISTANCES))
+    panels = "".join(
+        f'<div class="dt-panel" role="tabpanel" id="dt-panel-{i}" aria-labelledby="dt-tab-{i}" tabindex="0"><ul class="dt-rows">'
+        + "".join(f"<li><span>{n}</span><b>{d} km</b></li>" for n, d in rows) + "</ul></div>"
+        for i, (g, rows) in enumerate(DISTANCES))
+    return (f'<div class="dtabs rv" data-tabs><div class="dt-list" role="tablist" aria-label="Distance categories">{tabs}</div>{panels}'
+            "<p class=\"note\">Approximate distances as listed by the developer, not measured by us. Use the live map links above for travel time at your own hour.</p></div>")
+
+
 def amen_list():
     return "".join(f"<h3>{g}</h3><ul>" + "".join(f"<li>{a}</li>" for a in items) + "</ul>" for g, items in AMEN_GROUPS)
 
@@ -613,20 +623,21 @@ def home():
 </div></section>
 
 <section class="section alt" id="location" aria-labelledby="locTitle"><div class="container">
-  <h2 id="locTitle" class="section-title rv">Location: <span class="hl">Awhalwadi, Kharadi</span></h2>
+  <h2 id="locTitle" class="section-title rv">Location &amp; <span class="hl">Connectivity</span></h2>
   <div class="loc-grid">
     <div class="rv">
       <p class="loc-head">{ic("pin")}Awhalwadi, Kharadi, Pune</p>
       <address class="loc-addr">East Pune, close to Kharadi's IT and business district and to Wagholi</address>
       <ul class="connect-list">{places}</ul>
-      <p class="note">Distances below are the developer's approximate figures; use the live map links for current travel times. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
+      <p class="note">Category-wise distances are below, as the developer lists them. Use the live map links for current travel times. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
       <a class="btn btn-outline btn-sm" href="{MAPLINK}" target="_blank" rel="noopener">{ic("map")}View on Google Maps</a>
     </div>
     <div class="map-wrap rv" id="mapWrap" data-src="https://www.google.com/maps?q={MAPQ}&amp;output=embed">
       <button class="map-placeholder" type="button" id="loadMap"><span class="ic-badge lg">{ic("map")}</span><strong>Awhalwadi, Kharadi</strong><small>Tap to load the map</small></button>
     </div>
   </div>
-  <details class="dist-box rv"><summary>Distances as listed by the developer (approximate)</summary>{distances_table()}</details>
+  <h3 class="dt-title rv">Distances from {NAME}</h3>
+  {distance_tabs()}
   {locmap_html}
 </div></section>
 
