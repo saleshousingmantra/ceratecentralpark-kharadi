@@ -273,7 +273,7 @@ def distance_tabs():
         + "".join(f"<li><span>{n}</span><b>{d} km</b></li>" for n, d in rows) + "</ul></div>"
         for i, (g, rows) in enumerate(DISTANCES))
     return (f'<div class="dtabs rv" data-tabs><div class="dt-list" role="tablist" aria-label="Distance categories">{tabs}</div>{panels}'
-            "<p class=\"note\">Approximate distances as listed by the developer, not measured by us. Use the live map links above for travel time at your own hour.</p></div>")
+            "<p class=\"note\">Approximate distances as listed by the developer, not measured by us. Use Google Maps for travel time at your own hour.</p></div>")
 
 
 def amen_list():
@@ -504,7 +504,6 @@ def home():
 <p class="offer-tot"><span>Total benefits</span><strong>{t["total"]}</strong></p><button type="button" class="btn btn-gold btn-block" data-open-modal>Enquire about {t["name"]}{ic("arrow")}</button></article>""" for t in TOKENS)
 
     amg = "".join(f'<li>{ic(AMEN_ICONS[a])}{a}</li>' for a in AMEN_ICONS)
-    places = "".join(f'<li><span class="ic-badge">{ic(i)}</span><div><strong><a href="{maps(n)}" target="_blank" rel="noopener">{n}</a></strong><small>Open a live map to check distance and time</small></div><span class="tag">Check route</span></li>' for n, i in PLACES)
     faq = "".join(f'<details><summary>{E(f[0])}{chev}</summary><p>{E(f[1])}' + (f' <a href="{f[2]}">{E(f[3])}</a>' if len(f) > 2 else "") + '</p></details>' for f in FAQ)
     gl = [x for x in GUIDES if x["slug"] in ("living-in-awhalwadi-kharadi-pune", "2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "ceratec-central-park-token-booking-explained")]
     g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/project/ceratec-central-park-{f}.webp" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
@@ -628,8 +627,7 @@ def home():
     <div class="rv">
       <p class="loc-head">{ic("pin")}Awhalwadi, Kharadi, Pune</p>
       <address class="loc-addr">East Pune, close to Kharadi's IT and business district and to Wagholi</address>
-      <ul class="connect-list">{places}</ul>
-      <p class="note">Category-wise distances are below, as the developer lists them. Use the live map links for current travel times. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
+      <p class="note">Category-wise distances are below, as the developer lists them. Use Google Maps for current travel times. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
       <a class="btn btn-outline btn-sm" href="{MAPLINK}" target="_blank" rel="noopener">{ic("map")}View on Google Maps</a>
     </div>
     <div class="map-wrap rv" id="mapWrap" data-src="https://www.google.com/maps?q={MAPQ}&amp;output=embed">
