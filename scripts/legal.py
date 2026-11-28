@@ -3,7 +3,7 @@
 Update when analytics, ad pixels or chat widgets are added. Have it reviewed by a lawyer before launch."""
 PRIVACY = ("Privacy Policy", "How this website collects, uses and protects the details you share when you enquire about Ceratec Central Park, Kharadi, Pune.", """
 <h2 id="who">Who runs this website</h2>
-<p>This is the marketing website of an authorised channel partner for Ceratec Central Park Kharadi, a project by Ceratec Group. It is not the developer's official website. This policy explains what we collect when you use it.</p>
+<p>This website presents Ceratec Central Park Kharadi, a residential project by Ceratec Group at Awhalwadi, Kharadi, Pune. It is a marketing website that collects enquiries for the project's sales team. This policy explains what we collect when you use it.</p>
 <h2 id="collect">What we collect</h2>
 <ul><li><strong>Details you give us:</strong> your name, mobile number, email address and the home type you are interested in, when you submit an enquiry form.</li>
 <li><strong>Where you came from:</strong> the page or campaign that brought you here (for example a search result or an advertisement), kept for the visit so that we know which enquiry came from where.</li>
@@ -44,9 +44,7 @@ COOKIE = ("Cookie Policy", "What cookies and similar storage this website uses, 
 
 ABOUT = ("About This Website", "Who runs this website, where its information comes from, how we keep it accurate and how to reach us.", """
 <h2 id="who">Who we are</h2>
-<p>This is the marketing website of an authorised channel partner for Ceratec Central Park Kharadi, a residential project by Ceratec Group at Awhalwadi, Kharadi, Pune. We help buyers get the price list, cost sheet, floor plans and site visits. We are not the developer, and this is not the developer's official website. The developer's own site is <a href="https://www.ceratecgroup.com/" target="_blank" rel="noopener">ceratecgroup.com</a>.</p>
-<h2 id="independence">What that means for you</h2>
-<p>Channel partners are typically paid by the developer, so treat this site as a sales channel and not as an independent review. We try to be useful and honest, and we say plainly when something is not confirmed.</p>
+<p>This website presents Ceratec Central Park Kharadi, a residential project by Ceratec Group at Awhalwadi, Kharadi, Pune. It is a marketing website that collects enquiries for the project's sales team, who help buyers with the price list, cost sheet, floor plans and site visits. The developer's own site is <a href="https://www.ceratecgroup.com/" target="_blank" rel="noopener">ceratecgroup.com</a>.</p>
 <h2 id="sources">Where the information comes from</h2>
 <ul><li>Prices, carpet areas, home types and token offers come from the developer's launch material shared with the sales team.</li>
 <li>Calculations, such as price per sq ft and EMI examples, are our own arithmetic on those figures and are labelled as illustrations.</li>
