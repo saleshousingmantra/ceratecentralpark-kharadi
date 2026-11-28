@@ -459,7 +459,7 @@ def gcard(g_, tag="h3"):
 
 
 def home():
-    title = f"{BRAND} | 2, 3 & 4.5 BHK from ₹78.99 L"
+    title = "Ceratec Central Park Awhalwadi Kharadi | 2, 3 & 4.5 BHK"
     desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
