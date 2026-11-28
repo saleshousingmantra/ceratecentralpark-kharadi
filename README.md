@@ -31,7 +31,7 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 3. Search Console: add the Domain property (DNS TXT), submit `sitemap.xml`, request indexing for the home page and the project pages.
 
 ## Note on the launch advertisements
-`images/promo/` holds the developer's three launch ads (pricing, Gold Token, Platinum Token), shown under the hero. The artwork itself contains spelling slips ("ACERS", "BENIFIT"); ask the developer for corrected files and replace the images (same file names) when they arrive.
+`images/promo/` holds the developer's three launch ads (pricing, Gold Token, Platinum Token), shown under the hero. The artwork itself contains spelling slips ("ACERS", "BENIFIT"); ask the developer for corrected files and replace the images (same file names) when they arrive. The "www.ceratecgroup.com" line at the bottom of each ad was edited out of the images (inpainted), and the files were renamed to `*-offer.webp` so cached copies are not served.
 
 ## Audit and policies
 - Run `python3 scripts/audit_seo.py` after every build; it must print `AUDIT PASSED: 0 problems`.
