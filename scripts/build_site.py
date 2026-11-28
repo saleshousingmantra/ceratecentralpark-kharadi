@@ -160,7 +160,6 @@ def header(blog=False):
   <div class="container header-inner">
     {brand("brand", "/" if blog else "#top")}
     <nav class="main-nav" id="mainNav" aria-label="Primary"><ul>{lis}</ul></nav>
-    <a href="{TEL}" data-config-phone data-open-modal data-intent="call" class="call-btn" aria-label="Call now">{ic("phone")}<span>Call Now</span></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
   </div>
 </header>"""
