@@ -14,11 +14,13 @@ BOLD = next(p for p in ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "
 MED = next(p for p in ("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", "/usr/share/fonts/opentype/inter/Inter-Medium.otf") if os.path.exists(p))
 LOGO = Image.open(os.path.join(ROOT, "images/logo/ceratec-logo-full-white.webp")).convert("RGBA")
 W, H = 1200, 630
-CAT_NAME = {"project": "Project guide", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home types by area", "budget": "Flats by budget", "topic": "Kharadi flat guide", "tool": "Free calculator"}
+CAT_NAME = {"project": "Project guide", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home types by area", "budget": "Flats by budget", "topic": "Kharadi flat guide", "tool": "Free calculator", "plans": "Floor plans", "amen": "Amenity guide"}
 
 
 def stat(g):
     s = g["slug"]
+    if g.get("stat"):
+        return g["stat"]
     grp = {x["g"]: x for x in C.GROUPS}
     cf = [c for c in C.CONFIGS if c[1] != "4.5 BHK Duplex"]
     if s.startswith("2-bhk"):

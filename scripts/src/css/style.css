@@ -786,3 +786,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .dist-box summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
 .dist .grp th { text-align: left; background: rgba(0,0,0,.05); }
 .loc-grid + .dist-box { margin-top: 20px; }
+
+.plan-one { max-width: 520px; margin: 14px auto; }
+.plan-one .zoom { background: #fff; }
+.plan-one img { max-height: 640px; width: auto; max-width: 100%; margin: 0 auto; }

@@ -276,7 +276,7 @@ def master_plan_fig(cls="mp"):
     return (f'<figure class="{cls}"><button type="button" class="zoom" data-zoom="{f}" data-alt="{E(alt, True)}" aria-label="Enlarge the master plan">'
             f'{img(f, alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Master plan and amenity list supplied by the developer. Tap to enlarge.</figcaption></figure>')
 CFG = {c[0]: c for c in CONFIGS}
-CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide", "budget": "Budget guide", "topic": "Kharadi flat guide", "tool": "Calculator"}
+CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide", "budget": "Budget guide", "topic": "Kharadi flat guide", "tool": "Calculator", "plans": "Floor plan guide", "amen": "Amenity guide"}
 
 
 def guide_path(g_):
@@ -382,6 +382,29 @@ def ppsf_line():
     return (f"The lowest rate per sq ft on the list works out to about ₹{round(lows[0][0], -1):,.0f} for the {lows[0][1]}, and the highest to about ₹{round(highs[-1][0], -1):,.0f} for the {highs[-1][1]}.")
 
 
+def plan_fig(f):
+    t, d = next((t, d) for k, t, d in PLAN_IMGS if k == f)
+    src = f"/images/plans/ceratec-central-park-plan-{f}.webp"
+    return (f'<figure class="mp plan-one"><button type="button" class="zoom" data-zoom="{src}" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
+            f'{img(src, A(d), sizes="(min-width: 768px) 420px, 86vw")}</button><figcaption>{t}. Plan drawing supplied by the developer; tap to enlarge.</figcaption></figure>')
+
+
+def plan_card(f):
+    t, d = next((t, d) for k, t, d in PLAN_IMGS if k == f)
+    src = f"/images/plans/ceratec-central-park-plan-{f}.webp"
+    return (f'<figure class="plan"><button type="button" class="zoom" data-zoom="{src}" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
+            f'{img(src, A(d), sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 46vw")}</button><figcaption>{t}</figcaption></figure>')
+
+
+def project_fig(name):
+    hit = next(((t, d) for k, t, d in PROJ if k == name), None)
+    t, d = hit if hit else ("Master plan", "master plan showing the central podium, Lifestyle Deck, Leisure Deck, Play Courts and numbered amenity list")
+    src = f"/images/project/ceratec-central-park-{name}.webp"
+    return (f'<figure class="mp"><button type="button" class="zoom" data-zoom="{src}" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
+            f'{img(src, A(d), sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>{t}. Images are supplied by the developer. The final design may differ.</figcaption></figure>')
+
+
+
 def render_body(g_):
     b = g_["body"]
     m = re.match(r"@@SIZE:(.+)@@$", b)
@@ -392,6 +415,9 @@ def render_body(g_):
         i = b.rfind('<p class="soft-cta">')
         b = b[:i] + ex + b[i:] if i >= 0 else b + ex
     b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([c for c in CONFIGS if c[1] != "4.5 BHK Duplex"] if m.group(1) == "ALL_SIMPLEX" else [CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
+    b = re.sub(r"@@PLAN:(.+?)@@", lambda m: plan_fig(m.group(1)), b)
+    b = re.sub(r"@@PLANCARD:(.+?)@@", lambda m: plan_card(m.group(1)), b)
+    b = re.sub(r"@@IMG:(.+?)@@", lambda m: project_fig(m.group(1)), b)
     b = b.replace("@@MASTERPLAN@@", master_plan_fig()).replace("@@AMENLIST@@", amen_list()).replace("@@DISTANCES@@", distances_table()).replace("@@AMENGALLERY@@", amen_gallery()).replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))
@@ -715,7 +741,7 @@ def listing(path, title, desc, h1, dek, items, filt=False, crumb_name="Guides", 
     chips = ""
     if filt:
         chips = ('<div class="chips2" role="group" aria-label="Filter guides"><button type="button" class="on" data-cat="all">All guides</button><button type="button" data-cat="project">Project pages</button>'
-                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button><button type="button" data-cat="bhk">Home types by area</button><button type="button" data-cat="budget">By budget</button><button type="button" data-cat="topic">Kharadi flat guides</button><button type="button" data-cat="tool">Calculators</button></div><p class="count" aria-live="polite"></p>')
+                 '<button type="button" data-cat="locality">Locality guides</button><button type="button" data-cat="buying">Buying guides</button><button type="button" data-cat="bhk">Home types by area</button><button type="button" data-cat="budget">By budget</button><button type="button" data-cat="topic">Kharadi flat guides</button><button type="button" data-cat="plans">Floor plans</button><button type="button" data-cat="amen">Amenity guides</button><button type="button" data-cat="tool">Calculators</button></div><p class="count" aria-live="polite"></p>')
     search = '<label class="search"><span class="sr-only">Search guides</span><input id="q" type="search" placeholder="Search guides, e.g. price, schools, metro" autocomplete="off"></label>' if filt else ""
     h = head(title, desc, path, ld, blog=True)
     crumbs_html = '<p class="crumbs"><a href="/">Home</a>' + (' &rsaquo; <a href="/blog/">Guides</a>' if parent else "") + f' &rsaquo; {crumb_name}</p>'

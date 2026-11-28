@@ -18,7 +18,8 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 | Possession date | FAQ |
 | Brochure PDF | Not available publicly; the site links to the brochure guide only |
 | Permission to use the "Codename Greater Kharadi" presenter | Images in `images/project/`, `images/plans/`, `images/map/` and the amenity list, distances and project facts come from a 16-page presenter marked "INTERNAL TRAINING PURPOSES ONLY". Get the developer's written permission before the site goes live; otherwise remove those images and facts |
-| Plan names and areas | The presenter labels the 858 sq ft plan "2.5 BHK" while the launch ads call it "3 BHK Smart"; its smaller duplex is 1,358 sq ft against 1,344 sq ft in the config. Captions avoid the conflicting labels; confirm with the developer |
+| Plan names and areas | The presenter labels the 858 sq ft plan "2.5 BHK" while the launch ads call it "3 BHK Smart"; its smaller duplex is 1,358 sq ft, inside the 1,344 to 1,850 range in the config. Captions avoid the conflicting labels; confirm with the developer |
+| Plan figures that do not add up | The 3 BHK Garden plan (1,219 sq ft) prints a flat carpet of 87.27 sq m, but 87.27 + 10.42 balcony + 15.10 terrace is 112.79 sq m, not the printed 113.23 (87.71 would add up, as in the 1,056 sq ft plan). Pages show the printed figures and do not add them; ask the developer for a corrected drawing |
 | Distances and project facts | `DISTANCES`, `AMEN_GROUPS` and the overview facts (3,122 residences, 2.5 lakh sq ft podium, 7 clubhouses, 24 m road frontage, school within the project, retail avenue, water treatment plant) are the developer's figures, labelled "approximate" or "as described by the developer" |
 | Whether prices are all-inclusive, and what the token benefits mean in practice | Price list and token guides |
 | Street address, pincode, verified map pin | Schema and location block (the map pin comes from the project's Google Maps listing) |
