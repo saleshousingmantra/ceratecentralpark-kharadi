@@ -76,7 +76,7 @@ FAQ = [
     ("How many acres and towers does the development have?",
      "Ceratec Group describes Greater Kharadi as a development of 26 acres and 26 towers, and Ceratec Central Park is part of it."),
     ("What amenities does Ceratec Central Park offer?",
-     "The developer's presenter lists 50+ lifestyle amenities, including a family swimming pool, a baby pool with a slide, a jacuzzi, a jogging and cycling track, an open gymnasium, a gym, a mini theatre, an amphitheatre, a rock climbing wall, sports courts, theme gardens, a dog park and a senior citizen sit-out. The final list follows the sanctioned plans.",
+     "The developer lists 50+ lifestyle amenities, including a family swimming pool, a baby pool with a slide, a jacuzzi, a jogging and cycling track, an open gymnasium, a gym, a mini theatre, an amphitheatre, a rock climbing wall, sports courts, theme gardens, a dog park and a senior citizen sit-out. The final list follows the sanctioned plans.",
      "/blog/ceratec-central-park/ceratec-central-park-amenities/", "See the amenity highlights."),
     ("Which home type is right for me?",
      "Choose by household size and budget: 2 BHK homes suit couples and small families, 3 BHK homes suit growing families, and the 4.5 BHK duplex suits large households that want the most space.",
@@ -210,7 +210,7 @@ g("ceratec-central-park-amenities", "project",
    "The final amenity list follows the sanctioned plans."],
   """
 <h2 id="overview">Amenities at a glance</h2>
-<p>Ceratec Central Park Kharadi is presented with 50+ lifestyle amenities, planned around the central podium, a "Lifestyle Deck", a "Leisure Deck" and a set of "Play Courts". The developer's presenter groups them as sport, children's play, water, health and wellness, party and entertainment, theme gardens, indoor and clubhouse, and community amenities. The full list is below.</p>
+<p>Ceratec Central Park Kharadi is presented with 50+ lifestyle amenities, planned around the central podium, a "Lifestyle Deck", a "Leisure Deck" and a set of "Play Courts". The developer groups them as sport, children's play, water, health and wellness, party and entertainment, theme gardens, indoor and clubhouse, and community amenities. The full list is below.</p>
 <h2 id="gallery">Amenity images</h2>
 @@AMENGALLERY@@
 <h2 id="decks">Lifestyle Deck, Leisure Deck and Play Courts</h2>

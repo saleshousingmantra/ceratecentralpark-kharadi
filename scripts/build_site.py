@@ -49,7 +49,7 @@ def img(src, alt, cls="", sizes="100vw", eager=False, extra=""):
 
 
 def A(desc):
-    return f"{SHORT}: {desc}"
+    return f"{SHORT}, Pune: {desc}"
 
 
 def ic(n, cls="ic"):
@@ -195,7 +195,7 @@ def footer(blog=False):
         cta = f'''<div class="footer-cta"><a href="{TEL}" data-config-phone data-open-modal data-intent="call" class="btn btn-gold btn-sm">{ic("phone")}Call Now</a>
 <button type="button" class="btn btn-outline-light btn-sm" data-open-modal data-intent="whatsapp">{ic("whatsapp")}WhatsApp</button>
 <button type="button" class="btn btn-outline-light btn-sm" data-open-modal>{ic("file")}Brochure</button></div>'''
-    disc = ("Images, where shown, are artist's impressions and are for representation only. Plans, specifications, amenities and prices are indicative and subject to change as per approvals. "
+    disc = ("Images are for representation only. Plans, specifications, amenities and prices are indicative and subject to change as per approvals. "
             "Map links, distances and travel times are approximate. This website is marketing material for the project." if not blog else
             "Information in these guides is indicative and for general guidance only. Plans, specifications, amenities and prices are subject to change as per approvals. Map links and distances are approximate.")
     return f"""<footer class="site-footer"><div class="container footer-inner">
@@ -263,7 +263,7 @@ DISTANCES = [("Education", [("Sanskriti School", "3.3"), ("Lexicon International
 def distances_table():
     cols = "".join(f'<tr class="grp"><th colspan="2">{g}</th></tr>' + "".join(f"<tr><td>{n}</td><td>{d} km</td></tr>" for n, d in rows) for g, rows in DISTANCES)
     return (f'<div class="tw"><table class="tbl dist"><thead><tr><th>Place</th><th>Approx. distance</th></tr></thead><tbody>{cols}</tbody></table></div>'
-            "<p class=\"note\">Distances are approximate figures from the developer&#39;s presenter, not measured by us. Check the route and time on a live map for your own hour of travel.</p>")
+            "<p class=\"note\">Distances are approximate figures from the developer, not measured by us. Check the route and time on a live map for your own hour of travel.</p>")
 
 
 def amen_list():
@@ -272,9 +272,9 @@ def amen_list():
 
 def master_plan_fig(cls="mp"):
     f = "/images/project/ceratec-central-park-master-plan-and-amenities.webp"
-    alt = A("master plan showing the central podium, Lifestyle Deck, Leisure Deck, Play Courts and numbered amenity list, artist's impression")
+    alt = A("master plan showing the central podium, Lifestyle Deck, Leisure Deck, Play Courts and numbered amenity list")
     return (f'<figure class="{cls}"><button type="button" class="zoom" data-zoom="{f}" data-alt="{E(alt, True)}" aria-label="Enlarge the master plan">'
-            f'{img(f, alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Master plan and amenity list from the developer&#39;s presenter. Tap to enlarge.</figcaption></figure>')
+            f'{img(f, alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Master plan and amenity list supplied by the developer. Tap to enlarge.</figcaption></figure>')
 CFG = {c[0]: c for c in CONFIGS}
 CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide", "budget": "Budget guide", "topic": "Kharadi flat guide", "tool": "Calculator"}
 
@@ -414,7 +414,7 @@ def blog_img(g_, sizes, eager=False):
 def amen_gallery():
     items = [PROJ[3], PROJ[4], PROJ[0]]
     figs = "".join(f'<figure>{img(f"/images/project/ceratec-central-park-{f}.webp", A(d), sizes="(min-width: 1024px) 240px, 33vw")}<figcaption>{t}</figcaption></figure>' for f, t, d in items)
-    return f'<div class="agal">{figs}</div><p class="note">Artist\'s impressions from the developer\'s presenter. The final design may differ.</p>'
+    return f'<div class="agal">{figs}</div><p class="note">Images are supplied by the developer. The final design may differ.</p>'
 
 
 def gcard(g_, tag="h3"):
@@ -471,14 +471,14 @@ def home():
     places = "".join(f'<li><span class="ic-badge">{ic(i)}</span><div><strong><a href="{maps(n)}" target="_blank" rel="noopener">{n}</a></strong><small>Open a live map to check distance and time</small></div><span class="tag">Check route</span></li>' for n, i in PLACES)
     faq = "".join(f'<details><summary>{E(f[0])}{chev}</summary><p>{E(f[1])}' + (f' <a href="{f[2]}">{E(f[3])}</a>' if len(f) > 2 else "") + '</p></details>' for f in FAQ)
     gl = [x for x in GUIDES if x["slug"] in ("living-in-awhalwadi-kharadi-pune", "2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "ceratec-central-park-token-booking-explained")]
-    g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/project/ceratec-central-park-{f}.webp" data-alt="{E(A(d + ", artist\'s impression"), True)}" aria-label="Enlarge {E(t, True)}">'
-                 f'{img(f"/images/project/ceratec-central-park-{f}.webp", A(d + ", artist\'s impression"), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{t}</span></button>' for f, t, d in PROJ)
+    g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/project/ceratec-central-park-{f}.webp" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
+                 f'{img(f"/images/project/ceratec-central-park-{f}.webp", A(d), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{t}</span></button>' for f, t, d in PROJ)
     plans_html = "".join(f'<figure class="plan"><button type="button" class="zoom" data-zoom="/images/plans/ceratec-central-park-plan-{f}.webp" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
                          f'{img(f"/images/plans/ceratec-central-park-plan-{f}.webp", A(d), sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 46vw")}</button><figcaption>{t}</figcaption></figure>' for f, t, d in PLAN_IMGS)
     locmap = "/images/map/ceratec-central-park-location-map.webp"
-    locmap_alt = A("location map and connectivity, artist's drawing from the developer's presenter")
+    locmap_alt = A("location map and connectivity")
     locmap_html = (f'<figure class="mp"><button type="button" class="zoom" data-zoom="{locmap}" data-alt="{E(locmap_alt, True)}" aria-label="Enlarge the location map">'
-                   f'{img(locmap, locmap_alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Location map from the developer\'s presenter. Tap to enlarge.</figcaption></figure>')
+                   f'{img(locmap, locmap_alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Location map supplied by the developer. Tap to enlarge.</figcaption></figure>')
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
     promos = [('ceratec-central-park-gold-token-ad', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-ad', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-ad', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
@@ -566,7 +566,7 @@ def home():
 <section class="section" id="plans" aria-labelledby="plansTitle"><div class="container">
   <h2 id="plansTitle" class="section-title rv">Floor <span class="hl">Plans</span></h2>
   <div class="plan-grid rv">{plans_html}</div>
-  <p class="note rv">Plan drawings are from the developer's presenter. Names and carpet areas can change in the final approved plans, so ask the sales team for the plan of the exact unit. See <a href="/blog/ceratec-central-park/ceratec-central-park-floor-plans/">home types and carpet areas</a>.</p>
+  <p class="note rv">Plan drawings are supplied by the developer. Names and carpet areas can change in the final approved plans, so ask the sales team for the plan of the exact unit. See <a href="/blog/ceratec-central-park/ceratec-central-park-floor-plans/">home types and carpet areas</a>.</p>
 </div></section>
 
 <section class="section alt" id="masterplan" aria-labelledby="mpTitle"><div class="container">
@@ -583,7 +583,7 @@ def home():
 <section class="section band" id="gallery" aria-labelledby="galleryTitle"><div class="container">
   <h2 id="galleryTitle" class="section-title light rv">Amenities <span class="hl">Gallery</span></h2>
   <div class="gallery-scroll rv">{g6}</div>
-  <p class="note light rv">Artist's impressions from the developer's presenter. The final design may differ. Tap any image to enlarge.</p>
+  <p class="note light rv">Images are supplied by the developer. The final design may differ. Tap any image to enlarge.</p>
 </div></section>
 
 <section class="section alt" id="location" aria-labelledby="locTitle"><div class="container">
@@ -600,7 +600,7 @@ def home():
       <button class="map-placeholder" type="button" id="loadMap"><span class="ic-badge lg">{ic("map")}</span><strong>Awhalwadi, Kharadi</strong><small>Tap to load the map</small></button>
     </div>
   </div>
-  <details class="dist-box rv"><summary>Distances from the developer's presenter (approximate)</summary>{distances_table()}</details>
+  <details class="dist-box rv"><summary>Distances as listed by the developer (approximate)</summary>{distances_table()}</details>
   {locmap_html}
 </div></section>
 
@@ -608,7 +608,7 @@ def home():
   <h2 id="devTitle" class="section-title rv">About the <span class="hl">Developer</span></h2>
   <div class="dev-card rv">
     <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
-    <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations", with 3M+ sq ft delivered, 13+ projects and 5,000+ happy families, as stated in its presenter. Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
+    <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations", with 3M+ sq ft delivered, 13+ projects and 5,000+ happy families, as stated by the developer. Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
     <p class="dev-rera">{ic("shield")}<span><small>MahaRERA Reg. No.</small><strong>To be published once confirmed</strong></span><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">Verify{ic("arrow")}</a></p>
   </div>
 </div></section>
