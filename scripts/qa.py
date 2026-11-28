@@ -1,32 +1,37 @@
 import os,re,json,glob,sys
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BRAND=sys.argv[1] if len(sys.argv)>1 else 'Ceratec|Kharadi'   # brand regex: python3 scripts/qa.py "Name|Locality"
 files=[f for f in glob.glob(ROOT+'/**/*.html',recursive=True) if '/scripts/' not in f]
 bad=[];titles={};descs={}
+CUR=['/index.html']
 def exists(u):
     u=u.split('#')[0].split('?')[0]
     if not u or u.startswith(('http','mailto','tel','data')):return True
+    if not u.startswith('/'):u=urljoin(CUR[0],u)       # relative links (UA, Serenia) resolve against the page
     p=os.path.join(ROOT,u.lstrip('/'))
     return os.path.exists(p) or os.path.exists(os.path.join(p,'index.html'))
 for f in sorted(files):
-    rel=f[len(ROOT):];s=BeautifulSoup(open(f,encoding='utf8').read(),'html.parser')
-    t=s.title.string;d=s.find('meta',{'name':'description'})['content']
+    rel=f[len(ROOT):];CUR[0]=rel;s=BeautifulSoup(open(f,encoding='utf8').read(),'html.parser')
+    t=s.title.string;_m=s.find('meta',{'name':'description'});d=_m['content'] if _m else ''
+    if not _m and rel not in('/404.html','/thank-you/index.html'):bad.append((rel,'no description'))
     if len(t)>60:bad.append((rel,'title>60',len(t)))
     if len(d)>160:bad.append((rel,'desc>160',len(d)))
     titles.setdefault(t,[]).append(rel);descs.setdefault(d,[]).append(rel)
     h1=s.find_all('h1')
     if len(h1)!=1:bad.append((rel,'h1 count',len(h1)))
-    elif not re.search(r'Ceratec|Kharadi',h1[0].get_text()) :bad.append((rel,'h1 brand',h1[0].get_text()))
+    elif not re.search(BRAND,h1[0].get_text()) :bad.append((rel,'h1 brand',h1[0].get_text()))
     if not s.find('link',{'rel':'canonical'}):bad.append((rel,'canonical'))
     if s.html.get('lang')!='en-IN':bad.append((rel,'lang'))
     for im in s.find_all('img'):
         a=im.get('alt')
         if a is None:bad.append((rel,'img no alt',im.get('src')))
-        elif a and 'Ceratec Central Park' not in a and im.get('id')!='lbImg':bad.append((rel,'alt lacks name',a))
+        elif a and not re.search(BRAND,a) and im.get('id')!='lbImg':bad.append((rel,'alt lacks name',a))
         if im.get('id')!='lbImg' and not (im.get('width') and im.get('height')):bad.append((rel,'img no dims',im.get('src')))
         if im.get('src') and not exists(im['src']):bad.append((rel,'img missing',im['src']))
     for el in s.select('[data-alt]'):
-        if 'Ceratec Central Park' not in el['data-alt']:bad.append((rel,'data-alt',el['data-alt']))
+        if not re.search(BRAND,el['data-alt']):bad.append((rel,'data-alt',el['data-alt']))
     for a in s.find_all(['a','link','script','source']):
         u=a.get('href') or a.get('src')
         if u and not exists(u):bad.append((rel,'broken',u))
