@@ -240,7 +240,7 @@ AMEN_ICONS = {a: _AI[a] for a in AMENITIES}
 
 PROJ = [("towers-podium-garden-view", "Towers and podium garden", "towers rising above the podium garden and sky walk"),
         ("towers-garden-sunset-view", "Towers at sunset", "towers and landscaped podium garden at sunset"),
-        ("tower-facade-view", "Tower facade", "tower facade, artist's impression"),
+        ("tower-facade-view", "Tower facade", "tower facade"),
         ("podium-jogging-track", "Jogging track", "jogging track along the podium"),
         ("central-park-aerial-night", "Central park at night", "aerial night view of the central park and pool")]
 PLAN_IMGS = [("2bhk-717-sqft", "2 BHK, 717 sq ft", "2 BHK floor plan of 717 sq ft carpet area"),
