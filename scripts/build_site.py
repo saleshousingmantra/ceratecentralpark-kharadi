@@ -197,7 +197,7 @@ def footer(blog=False):
 <button type="button" class="btn btn-outline-light btn-sm" data-open-modal data-intent="whatsapp">{ic("whatsapp")}WhatsApp</button>
 <button type="button" class="btn btn-outline-light btn-sm" data-open-modal>{ic("file")}Brochure</button></div>'''
     disc = ("Images, where shown, are artist's impressions and are for representation only. Plans, specifications, amenities and prices are indicative and subject to change as per approvals. "
-            "Map links, distances and travel times are approximate. This is the marketing website of an authorised channel partner and not the developer's official site." if not blog else
+            "Map links, distances and travel times are approximate. This website is marketing material for the project." if not blog else
             "Information in these guides is indicative and for general guidance only. Plans, specifications, amenities and prices are subject to change as per approvals. Map links and distances are approximate.")
     return f"""<footer class="site-footer"><div class="container footer-inner">
 {brand("footer-brand")}
