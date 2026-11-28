@@ -16,10 +16,10 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 | Relationship manager email (name Ravindra Kagade and phone 9022062585 are set) | `scripts/src/js/config.js` |
 | MahaRERA registration number | FAQ, RERA guide and footer text in `content.py` / `build_site.py`; add `identifier` to the schema |
 | Possession date | FAQ |
-| Floor plans, master plan, renders, gallery, brochure PDF | Add images under `images/`, then add a gallery and floor-plan sections; the home page has no project images yet |
-| Gallery images | The six amenity images in `images/gallery/*-placeholder*.webp` are Gateway to Europe renders used as placeholders. Replace them with Ceratec Central Park renders or photos (keep the captions truthful) before launch |
-| Final amenity list (25) | The 25 amenities are copied from the Gateway to Europe project as a placeholder; replace with the real Ceratec list from the brochure (`AMENITIES` and `AMEN_ICONS`) |
-| Whether "26 acres, 26 towers" is the whole Greater Kharadi development or Central Park alone | Overview and FAQ copy |
+| Brochure PDF | Not available publicly; the site links to the brochure guide only |
+| Permission to use the "Codename Greater Kharadi" presenter | Images in `images/project/`, `images/plans/`, `images/map/` and the amenity list, distances and project facts come from a 16-page presenter marked "INTERNAL TRAINING PURPOSES ONLY". Get the developer's written permission before the site goes live; otherwise remove those images and facts |
+| Plan names and areas | The presenter labels the 858 sq ft plan "2.5 BHK" while the launch ads call it "3 BHK Smart"; its smaller duplex is 1,358 sq ft against 1,344 sq ft in the config. Captions avoid the conflicting labels; confirm with the developer |
+| Distances and project facts | `DISTANCES`, `AMEN_GROUPS` and the overview facts (3,122 residences, 2.5 lakh sq ft podium, 7 clubhouses, 24 m road frontage, school within the project, retail avenue, water treatment plant) are the developer's figures, labelled "approximate" or "as described by the developer" |
 | Whether prices are all-inclusive, and what the token benefits mean in practice | Price list and token guides |
 | Street address, pincode, verified map pin | Schema and location block (the map pin comes from the project's Google Maps listing) |
 | Permission to publish the developer's launch material and prices | Developer |

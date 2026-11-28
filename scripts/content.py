@@ -76,7 +76,7 @@ FAQ = [
     ("How many acres and towers does the development have?",
      "Ceratec Group describes Greater Kharadi as a development of 26 acres and 26 towers, and Ceratec Central Park is part of it."),
     ("What amenities does Ceratec Central Park offer?",
-     "The project lists 25 amenities, including a swimming pool and kids' pool, a gym, a mini theatre, an open theatre, sports courts, a pet park, a crèche, a senior zone and a temple. The final list follows the sanctioned plans.",
+     "The developer's presenter lists 50+ lifestyle amenities, including a family swimming pool, a baby pool with a slide, a jacuzzi, a jogging and cycling track, an open gymnasium, a gym, a mini theatre, an amphitheatre, a rock climbing wall, sports courts, theme gardens, a dog park and a senior citizen sit-out. The final list follows the sanctioned plans.",
      "/blog/ceratec-central-park/ceratec-central-park-amenities/", "See the amenity highlights."),
     ("Which home type is right for me?",
      "Choose by household size and budget: 2 BHK homes suit couples and small families, 3 BHK homes suit growing families, and the 4.5 BHK duplex suits large households that want the most space.",
@@ -85,7 +85,17 @@ FAQ = [
      "A possession date has not been confirmed on this site. Ask the sales team for the date declared in the RERA registration once it is published."),
 ]
 
-AMENITIES = ["Swimming pool and kids' pool", "Jacuzzi", "Sauna and steam", "Gym with cardio and weight-training zones", "Yoga and Zumba room", "Deck with sunbeds", "Mini theatre", "Open theatre", "Children's play area", "Treehouse play zone", "Pet park", "Crèche", "Senior lounge and senior zone", "Temple", "Multipurpose hall", "Basketball court", "Multipurpose court", "Badminton court", "Table tennis", "Mini bowling alley", "Open chess", "Fountain area", "Seating and pergola area", "Business centre", "Guest suites"]
+AMENITIES = ["Jogging and cycling tracks", "Family swimming pool", "Baby pool with slide", "Jacuzzi", "Poolside party area", "Gym and open gymnasium", "Yoga, Zumba and dance studio", "Spa and massage room", "Mini theatre", "Amphitheatre", "Multipurpose hall", "Library and study area", "Rock climbing wall", "Basketball, pickleball and badminton courts", "Box cricket and football", "Putting green and mini golf", "Table tennis and board games", "Children's and toddler's play areas", "Natural play area and sand pit", "Theme gardens", "Sky walk and forest walk", "Dog park", "Senior citizen sit-out and temple", "Day care centre", "Guest room", "Party lawn and barbecue deck", "Working cubicles"]
+AMEN_GROUPS = [
+    ("Sport", ["Activity wall (rock climbing)", "Basketball court", "Box cricket ground", "Football with pavilion seating", "Putting green / mini golf", "Pickleball", "Outdoor badminton court", "Outdoor board games (chess, snakes and ladders)"]),
+    ("Children", ["Toddler's play area", "Children's play area", "Natural play area", "Sand pit", "Hopscotch area"]),
+    ("Water", ["Baby pool / play pool with slide", "Jacuzzi (covered / open)", "Family swimming pool", "Poolside party area"]),
+    ("Health and wellness", ["Jogging track", "Cycling track", "Open gymnasium", "Meditation area", "Acupressure track / foot massage track", "Barefoot walk"]),
+    ("Party and entertainment", ["Buffet area", "Party lawn", "Gazebo sit-out", "Barbecue deck", "Stage", "Amphitheatre performing area", "Fireplace", "Selfie point / photo wall", "Multipurpose hall", "Festival celebration area"]),
+    ("Theme gardens and green spaces", ["Flower garden", "Fragrant garden", "Mound garden", "Palm grove area", "Bougainvillea arbor", "Herbal plantation", "Nakshatra garden", "Labyrinth garden", "Trellis / pergola / arbour", "Sky walk", "Forest walk", "Music garden"]),
+    ("Indoor and clubhouse", ["Gym", "Mini theatre", "Yoga, Zumba and dance studio", "Spa / massage room", "Library / study / reading area", "Table tennis (indoor / outdoor)", "Guest room", "Day care centre", "Parlour and saloon", "Working cubicles"]),
+    ("Community and seniors", ["Senior citizen sit-out area", "Temple with senior citizen sit-out", "Dog park / pet area", "Fruit and vegetable market", "School bus bay", "Flag hoisting area", "Elegant entrance gate"]),
+]
 
 PLACES = [
     ("EON IT Park, Kharadi", "briefcase"),
@@ -193,27 +203,33 @@ g("ceratec-central-park-rera-details", "project",
 """ + CTA)
 
 g("ceratec-central-park-amenities", "project",
-  "Ceratec Central Park Kharadi Amenities, 25 Features",
-  "Ceratec Central Park Kharadi amenities at Awhalwadi, Kharadi: 25 features including a swimming pool, gym, mini theatre, sports courts, pet park and senior zone.",
-  ["The project lists 25 amenities across the development.",
-   "Highlights include a swimming pool, gym, mini and open theatres, sports courts and a pet park.",
+  "Ceratec Central Park Kharadi Amenities: 50+ Features",
+  "Ceratec Central Park Kharadi amenities: 50+ features including a family pool, jacuzzi, jogging track, gym, mini theatre, sports courts and theme gardens.",
+  ["The developer lists 50+ lifestyle amenities across the development.",
+   "Highlights include a family pool, jacuzzi, jogging and cycling tracks, gym, mini theatre, amphitheatre, sports courts and theme gardens.",
    "The final amenity list follows the sanctioned plans."],
   """
 <h2 id="overview">Amenities at a glance</h2>
-<p>Ceratec Central Park Kharadi is presented with 25 amenities, planned around recreation, fitness, relaxation and green open spaces. The list covers a swimming pool and kids' pool, jacuzzi, sauna and steam, a gym, a yoga and Zumba room, a mini theatre, an open theatre, a children's play area, a treehouse play zone, a pet park, a crèche, a senior zone, a temple, a multipurpose hall, basketball, multipurpose and badminton courts, table tennis, a mini bowling alley, open chess, a fountain area, a pergola seating area, a business centre and guest suites.</p>
+<p>Ceratec Central Park Kharadi is presented with 50+ lifestyle amenities, planned around the central podium, a "Lifestyle Deck", a "Leisure Deck" and a set of "Play Courts". The developer's presenter groups them as sport, children's play, water, health and wellness, party and entertainment, theme gardens, indoor and clubhouse, and community amenities. The full list is below.</p>
 <h2 id="gallery">Amenity images</h2>
 @@AMENGALLERY@@
+<h2 id="decks">Lifestyle Deck, Leisure Deck and Play Courts</h2>
+<p>The master plan highlights three clusters. The <strong>Lifestyle Deck</strong> has a jogging track, a cycling track, an open gymnasium, a meditation area and theme gardens. The <strong>Leisure Deck</strong> has the family swimming pool, a jacuzzi, a party lawn, an amphitheatre and a mini theatre. The <strong>Play Courts</strong> cover basketball, box cricket, football, pickleball, outdoor badminton, a putting green or mini golf, a rock climbing wall, children's and toddler's play areas and table tennis.</p>
+<h2 id="masterplan">Master plan</h2>
+@@MASTERPLAN@@
+<h2 id="list">The full amenity list</h2>
+@@AMENLIST@@
 <h2 id="groups">By who uses them</h2>
 <ul>
-<li><strong>Children:</strong> the children's play area, the treehouse play zone and the crèche.</li>
-<li><strong>Teenagers and adults:</strong> the basketball, multipurpose and badminton courts, table tennis, the mini bowling alley and open chess.</li>
-<li><strong>Fitness and wellness:</strong> the gym, the swimming pool, jacuzzi, sauna and steam, and the yoga and Zumba room.</li>
-<li><strong>Families:</strong> the mini theatre, the open theatre, the multipurpose hall, the pet park and the pergola seating area.</li>
-<li><strong>Seniors:</strong> the senior lounge and senior zone, the temple and the fountain area.</li>
-<li><strong>Work and guests:</strong> the business centre and guest suites.</li>
+<li><strong>Children:</strong> the toddler's and children's play areas, the natural play area, the sand pit, the baby pool with a slide and the day care centre.</li>
+<li><strong>Teenagers and adults:</strong> the basketball, pickleball and badminton courts, box cricket, football, table tennis, the rock climbing wall and the putting green.</li>
+<li><strong>Fitness and wellness:</strong> the jogging and cycling tracks, the gym, the open gymnasium, the family swimming pool, the jacuzzi, the yoga, Zumba and dance studio and the spa and massage room.</li>
+<li><strong>Families and groups:</strong> the mini theatre, the amphitheatre, the multipurpose hall, the party lawn, the barbecue deck and the dog park.</li>
+<li><strong>Seniors:</strong> the senior citizen sit-out areas, the temple, the meditation area and the foot-massage track.</li>
+<li><strong>Work and guests:</strong> the working cubicles, the library and study area and the guest room.</li>
 </ul>
 <h2 id="size">What 26 acres and 26 towers imply</h2>
-<p>Ceratec Group describes the Greater Kharadi development as 26 acres with 26 towers. A large community shares its amenities across many homes, so it is worth asking how many homes use each facility, whether amenities are built in phases, and which ones open with the first towers.</p>
+<p>Ceratec Group describes Greater Kharadi as a 26-acre development with 26 residential towers and 3,122 single and duplex residences, with a 2.5 lakh sq ft central podium and 7 clubhouses. A large community shares its amenities across many homes, so it is worth asking how many homes use each facility, whether amenities are built in phases, and which ones open with the first towers.</p>
 <h2 id="ask">Questions to ask before you book</h2>
 <ul>
 <li>Which amenities will be ready when the first towers are handed over?</li>
@@ -226,7 +242,7 @@ g("ceratec-central-park-amenities", "project",
 
 g("ceratec-central-park-kharadi-overview", "project",
   "Ceratec Central Park Kharadi Project Overview",
-  "Overview of Ceratec Central Park Kharadi by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 25 amenities.",
+  "Overview of Ceratec Central Park Kharadi by Ceratec Group: Awhalwadi, Kharadi, seven home types from ₹78.99 lakh, 26 acres, 26 towers and 50+ amenities.",
   ["Ceratec Central Park Kharadi is part of Ceratec Group's Greater Kharadi development at Awhalwadi, Pune.",
    "Seven home types from 717 to 1,850 sq ft, priced from ₹78.99 lakh to ₹2.29 crore.",
    "Smart homes, garden residences and luxury duplexes in one development."],
@@ -302,11 +318,11 @@ g("getting-around-awhalwadi-kharadi", "locality",
   "Getting Around Awhalwadi and Kharadi: Roads and Commute",
   "How to check the commute from Ceratec Central Park Kharadi, Awhalwadi: offices, airport, Wagholi and roads, with live map links and a test method.",
   ["Kharadi's office parks, Wagholi and the airport are the places buyers usually check.",
-   "We give map links, not distances, because timings change with traffic.",
+   "We give live map links, and the developer's approximate distances, because timings change with traffic.",
    "Test your own commute at peak hours before you decide."],
   """
 <h2 id="places">Places to check on the map</h2>
-<p>These are the places buyers most often ask about. Each link opens a live Google Maps search so you can measure distance and travel time for your own route and hour.</p>
+<p>These are the places buyers most often ask about. The table below gives the developer's approximate distances. Each link opens a live Google Maps search so you can measure distance and travel time for your own route and hour.</p>
 <ul>
 <li><a href="PL1" target="_blank" rel="noopener">EON IT Park, Kharadi</a></li>
 <li><a href="PL2" target="_blank" rel="noopener">World Trade Center Pune, Kharadi</a></li>
@@ -315,6 +331,8 @@ g("getting-around-awhalwadi-kharadi", "locality",
 <li><a href="PL5" target="_blank" rel="noopener">Pune International Airport, Lohegaon</a></li>
 <li><a href="PL6" target="_blank" rel="noopener">Awhalwadi Road</a></li>
 </ul>
+<h2 id="distances">Distances listed by the developer</h2>
+@@DISTANCES@@
 <h2 id="test">Test your own commute</h2>
 <p>Before you decide, drive from the project to your workplace at the hour you would normally travel, on a weekday and again on a weekend, and note the time. Repeat after rain, because Pune's roads slow down sharply. If you plan to rely on a metro line, a new road or a bridge, check its current status on an official source first.</p>
 <h2 id="transport">Public transport and last mile</h2>
@@ -486,35 +504,35 @@ g("newly-launched-flat-buying-checklist", "buying",
 
 g("ceratec-central-park-amenities-buyers-guide", "buying",
   "Ceratec Central Park Amenities: Which Will You Use?",
-  "Which of the 25 Ceratec Central Park Kharadi amenities will you use? A guide for families, fitness fans, seniors and remote workers, plus running costs.",
+  "Which of the 50+ Ceratec Central Park Kharadi amenities will you use? A guide for families, fitness fans, seniors and remote workers, plus running costs.",
   ["A long list only helps if you will use it: match the amenities to your household.",
    "Pools, theatres and courts add running costs that return as maintenance charges.",
    "Ask where each amenity sits, when it opens and how it is booked."],
   """
 <h2 id="overview">Why an amenity list needs a second look</h2>
-<p>Ceratec Central Park Kharadi lists 25 amenities, from a swimming pool and kids' pool to a mini bowling alley and guest suites. Few households use all of them. The useful question is not how long the list is, but how many items your own household will use in a normal week, and what you will pay to keep them running. This guide walks through the list by lifestyle so you can judge it against your own routine. For the plain list, see the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+<p>Ceratec Central Park Kharadi lists 50+ amenities, from a family swimming pool and a baby pool with a slide to a rock climbing wall and a guest room. Few households use all of them. The useful question is not how long the list is, but how many items your own household will use in a normal week, and what you will pay to keep them running. This guide walks through the list by lifestyle so you can judge it against your own routine. For the plain list, see the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
 <h2 id="gallery">Amenity images</h2>
 @@AMENGALLERY@@
 <h2 id="families">If you have young children</h2>
-<p>Look at the children's play area, the treehouse play zone and the crèche first. Ask how far they are from the tower you are considering, whether they are visible from the podium or garden where parents sit, and whether play areas are kept away from roads and parking. The kids' pool is only as useful as its timings and lifeguard arrangements, so ask about both. The pergola seating area and the fountain area matter more than they look, because they are where parents actually wait.</p>
+<p>Look at the toddler's and children's play areas, the natural play area and the day care centre first. Ask how far they are from the tower you are considering, whether they are visible from the podium or garden where parents sit, and whether play areas are kept away from roads and parking. The baby pool is only as useful as its timings and lifeguard arrangements, so ask about both. The seating and gazebo sit-out areas matter more than they look, because they are where parents actually wait.</p>
 <h2 id="fitness">If fitness is part of your routine</h2>
-<p>The gym with cardio and weight-training zones, the yoga and Zumba room, the swimming pool, the jacuzzi and the sauna and steam rooms make up the wellness group. Ask about equipment, trainer availability, opening hours and whether the sauna and steam rooms are included in the standard maintenance charge or sold as a paid membership. Wellness facilities with heating and filtration are among the costliest to run, so a clear answer on charges is worth getting in writing.</p>
+<p>The jogging and cycling tracks, the open gymnasium, the gym, the yoga, Zumba and dance studio, the family swimming pool, the jacuzzi and the spa and massage room make up the wellness group. Ask about equipment, trainer availability, opening hours and whether the spa, jacuzzi and gym are included in the standard maintenance charge or sold as a paid membership. Wellness facilities with heating and filtration are among the costliest to run, so a clear answer on charges is worth getting in writing.</p>
 <h2 id="sports">If you or your teenagers play sports</h2>
-<p>The basketball court, the multipurpose court, the badminton court, table tennis, open chess and the mini bowling alley cover most indoor and outdoor play. Ask whether the courts are lit for evening use, whether they can be booked, and whether they sit close to homes where noise could be a problem. A court next to a bedroom window is a different experience from one on the far side of the garden.</p>
+<p>The basketball, pickleball and badminton courts, box cricket, football, table tennis, outdoor board games, the putting green and the rock climbing wall cover most indoor and outdoor play. Ask whether the courts are lit for evening use, whether they can be booked, and whether they sit close to homes where noise could be a problem. A court next to a bedroom window is a different experience from one on the far side of the garden.</p>
 <h2 id="leisure">If you like to entertain or unwind</h2>
-<p>The mini theatre, the open theatre, the multipurpose hall, the deck with sunbeds and the pet park serve families and groups. Ask how the hall and theatre are booked, whether there is a charge for private events, and what the rules are for noise and timings. Pet owners should ask about rules for pets in lifts and common areas, not only the pet park itself.</p>
+<p>The mini theatre, the amphitheatre, the multipurpose hall, the party lawn, the poolside party area and the dog park serve families and groups. Ask how the hall and theatre are booked, whether there is a charge for private events, and what the rules are for noise and timings. Pet owners should ask about rules for pets in lifts and common areas, not only the dog park itself.</p>
 <h2 id="seniors">If you are buying for parents</h2>
-<p>The senior lounge and senior zone, the temple and the fountain area are the quiet group. Check how far they are from the lifts and the tower, whether the paths are level and well lit, and whether there is seating along the way. For older residents, a short, flat walk matters more than a long list.</p>
+<p>The senior citizen sit-out areas, the temple with its sit-out, the meditation area and the foot-massage track are the quiet group. Check how far they are from the lifts and the tower, whether the paths are level and well lit, and whether there is seating along the way. For older residents, a short, flat walk matters more than a long list.</p>
 <h2 id="work">If you work from home or host guests</h2>
-<p>The business centre and the guest suites are practical amenities that are easy to overlook. Ask whether the business centre has bookable rooms and reliable connectivity, and how guest suites are priced and booked. Compare that with simply hiring a hotel room for visiting relatives a few times a year.</p>
+<p>The working cubicles, the library and study area and the guest room are practical amenities that are easy to overlook. Ask whether the cubicles are bookable and have reliable connectivity, and how the guest room is priced and booked. Compare that with simply hiring a hotel room for visiting relatives a few times a year.</p>
 <h2 id="costs">The cost question</h2>
-<p>Amenities are paid for through maintenance. A community with a heated pool, a theatre, a bowling alley and a sauna will have higher running costs than one with a garden and a gym. Ask for the proposed maintenance per square foot, what it covers, and who will run the clubhouse after handover. Ask also whether the facilities open together or in phases, because an amenity that opens two years after possession does little for you in year one.</p>
+<p>Amenities are paid for through maintenance. A community with pools, a jacuzzi, a theatre, a spa and a large gym will have higher running costs than one with a garden and a gym. Ask for the proposed maintenance per square foot, what it covers, and who will run the clubhouse after handover. Ask also whether the facilities open together or in phases, because an amenity that opens two years after possession does little for you in year one.</p>
 <h2 id="checklist">Checklist for your site visit</h2>
 <ul>
 <li>Ask which amenities will be ready at handover and which come later.</li>
 <li>Ask to see each amenity you care about on the master plan and its distance from your tower.</li>
 <li>Ask for maintenance charges, in writing, with a list of what they include.</li>
-<li>Ask about booking, timings and any membership fees for the pool, theatre, hall and guest suites.</li>
+<li>Ask about booking, timings and any membership fees for the pool, theatre, hall and guest room.</li>
 <li>Ask who will operate and staff the facilities and what happens after the first years.</li>
 </ul>
 <p>The amenity list is indicative and follows the sanctioned plans. Compare it with the <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a> and the <a href="/blog/buying-guides/how-to-read-a-flat-cost-sheet/">cost sheet guide</a> before you decide.</p>

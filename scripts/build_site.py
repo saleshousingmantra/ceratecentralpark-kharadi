@@ -236,7 +236,46 @@ def scripts_home():
 
 
 # ------------------------------------------------------------------ HOME
-AMEN_ICONS = {"Swimming pool and kids' pool": "pool", "Jacuzzi": "pool", "Sauna and steam": "sparkle", "Gym with cardio and weight-training zones": "gym", "Yoga and Zumba room": "yoga", "Deck with sunbeds": "pool", "Mini theatre": "hall", "Open theatre": "sparkle", "Children's play area": "kids", "Treehouse play zone": "tree", "Pet park": "tree", "Crèche": "shield", "Senior lounge and senior zone": "senior", "Temple": "building", "Multipurpose hall": "hall", "Basketball court": "run", "Multipurpose court": "run", "Badminton court": "run", "Table tennis": "game", "Mini bowling alley": "game", "Open chess": "game", "Fountain area": "sparkle", "Seating and pergola area": "tree", "Business centre": "briefcase", "Guest suites": "bed"}
+_AI = {"Jogging and cycling tracks": "run", "Family swimming pool": "pool", "Baby pool with slide": "pool", "Jacuzzi": "pool", "Poolside party area": "pool", "Gym and open gymnasium": "gym", "Yoga, Zumba and dance studio": "yoga", "Spa and massage room": "sparkle", "Mini theatre": "hall", "Amphitheatre": "sparkle", "Multipurpose hall": "hall", "Library and study area": "hall", "Rock climbing wall": "run", "Basketball, pickleball and badminton courts": "run", "Box cricket and football": "run", "Putting green and mini golf": "game", "Table tennis and board games": "game", "Children's and toddler's play areas": "kids", "Natural play area and sand pit": "tree", "Theme gardens": "tree", "Sky walk and forest walk": "tree", "Dog park": "tree", "Senior citizen sit-out and temple": "senior", "Day care centre": "shield", "Guest room": "bed", "Party lawn and barbecue deck": "sparkle", "Working cubicles": "briefcase"}
+AMEN_ICONS = {a: _AI[a] for a in AMENITIES}
+
+PROJ = [("towers-podium-garden-view", "Towers and podium garden", "towers rising above the podium garden and sky walk"),
+        ("towers-garden-sunset-view", "Towers at sunset", "towers and landscaped podium garden at sunset"),
+        ("tower-facade-view", "Tower facade", "tower facade, artist's impression"),
+        ("podium-jogging-track", "Jogging track", "jogging track along the podium"),
+        ("central-park-aerial-night", "Central park at night", "aerial night view of the central park and pool")]
+PLAN_IMGS = [("2bhk-717-sqft", "2 BHK, 717 sq ft", "2 BHK floor plan of 717 sq ft carpet area"),
+             ("2bhk-787-sqft", "2 BHK, 787 sq ft", "2 BHK floor plan of 787 sq ft carpet area"),
+             ("2bhk-garden-884-sqft", "2 BHK Garden, 884 sq ft", "2 BHK Garden floor plan of 884 sq ft carpet area"),
+             ("2-5bhk-858-sqft", "858 sq ft home", "858 sq ft floor plan"),
+             ("3bhk-997-sqft", "3 BHK, 997 sq ft", "3 BHK floor plan of 997 sq ft carpet area"),
+             ("3bhk-1056-sqft", "3 BHK, 1,056 sq ft", "3 BHK floor plan of 1,056 sq ft carpet area"),
+             ("3bhk-garden-1219-sqft", "3 BHK Garden, 1,219 sq ft", "3 BHK Garden floor plan of 1,219 sq ft carpet area"),
+             ("duplex-small-1358-sqft", "Duplex, smaller plan", "4.5 BHK duplex floor plan, smaller type"),
+             ("duplex-large-1850-sqft", "Duplex, 1,850 sq ft", "4.5 BHK duplex floor plan of 1,850 sq ft carpet area")]
+DISTANCES = [("Education", [("Sanskriti School", "3.3"), ("Lexicon International School", "4.1"), ("Podar International School", "6.1"), ("Vivero International School", "6.5"), ("Kothari International School", "7.3"), ("Victorious Kidss Educares", "7.5"), ("Orchid International School", "8.6"), ("The Bishop's School, Kalyani Nagar", "11.4")]),
+             ("IT hubs", [("EON IT Park", "5.6"), ("WTC", "6.8"), ("Zensar", "6.8"), ("Panchshil Tech Park", "10.9"), ("Gigaspace", "11.2"), ("Magarpatta Cybercity", "11.5"), ("Commerzone", "15.5")]),
+             ("Shopping", [("Reliance Mart", "7.1"), ("Amanora Mall", "10"), ("Seasons Mall", "10"), ("Phoenix Marketcity", "10.3")]),
+             ("Healthcare", [("Lifeline Hospital", "4"), ("Motherhood Hospital", "7.5"), ("Manipal Hospital", "8.3"), ("Noble Hospital", "12.8")]),
+             ("Hotels", [("Hyatt Regency", "11"), ("Marriott Suites", "11.7"), ("Westin", "12.6"), ("The Ritz-Carlton", "13.4")]),
+             ("Connectivity", [("EON Helipad", "4.8"), ("Pune-Solapur Highway", "2.1"), ("Pune-Nagar Highway", "8.4"), ("Pune International Airport", "12.7"), ("Hadapsar Industrial Estate", "13.5")])]
+
+
+def distances_table():
+    cols = "".join(f'<tr class="grp"><th colspan="2">{g}</th></tr>' + "".join(f"<tr><td>{n}</td><td>{d} km</td></tr>" for n, d in rows) for g, rows in DISTANCES)
+    return (f'<div class="tw"><table class="tbl dist"><thead><tr><th>Place</th><th>Approx. distance</th></tr></thead><tbody>{cols}</tbody></table></div>'
+            "<p class=\"note\">Distances are approximate figures from the developer&#39;s presenter, not measured by us. Check the route and time on a live map for your own hour of travel.</p>")
+
+
+def amen_list():
+    return "".join(f"<h3>{g}</h3><ul>" + "".join(f"<li>{a}</li>" for a in items) + "</ul>" for g, items in AMEN_GROUPS)
+
+
+def master_plan_fig(cls="mp"):
+    f = "/images/project/ceratec-central-park-master-plan-and-amenities.webp"
+    alt = A("master plan showing the central podium, Lifestyle Deck, Leisure Deck, Play Courts and numbered amenity list, artist's impression")
+    return (f'<figure class="{cls}"><button type="button" class="zoom" data-zoom="{f}" data-alt="{E(alt, True)}" aria-label="Enlarge the master plan">'
+            f'{img(f, alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Master plan and amenity list from the developer&#39;s presenter. Tap to enlarge.</figcaption></figure>')
 CFG = {c[0]: c for c in CONFIGS}
 CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide", "bhk": "Home type guide", "budget": "Budget guide", "topic": "Kharadi flat guide", "tool": "Calculator"}
 
@@ -282,9 +321,9 @@ def token_table():
 
 
 def snapshot_table():
-    rows = [("Project", SHORT), ("Developer", DEV), ("Location", "Awhalwadi, Kharadi, Pune"), ("Development", "Greater Kharadi: 26 acres, 26 towers (as described by the developer)"),
+    rows = [("Project", SHORT), ("Developer", DEV), ("Location", "Awhalwadi, Kharadi, Pune"), ("Development", "Greater Kharadi: 26 acres, 26 residential towers, 3,122 residences (as described by the developer)"),
             ("Home types", "2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden, 4.5 BHK Duplex"), ("Carpet areas", "717 to 1,850 sq ft"),
-            ("Prices", f"{PRICE_FROM} to {PRICE_TO} (terms and conditions apply)"), ("Amenities", "25"), ("Booking", "Token booking open (Gold and Platinum)"), ("RERA", "To be published once confirmed by the developer")]
+            ("Prices", f"{PRICE_FROM} to {PRICE_TO} (terms and conditions apply)"), ("Amenities", "50+ (as described by the developer)"), ("Booking", "Token booking open (Gold and Platinum)"), ("RERA", "To be published once confirmed by the developer")]
     return '<table class="tbl kv"><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</tbody></table>"
 
 
@@ -354,7 +393,7 @@ def render_body(g_):
         i = b.rfind('<p class="soft-cta">')
         b = b[:i] + ex + b[i:] if i >= 0 else b + ex
     b = re.sub(r"@@SIZETABLE:(.+?)@@", lambda m: price_table([c for c in CONFIGS if c[1] != "4.5 BHK Duplex"] if m.group(1) == "ALL_SIMPLEX" else [CFG[k] for k in next(x for x in GROUPS if x["g"] == m.group(1))["keys"]]), b)
-    b = b.replace("@@AMENGALLERY@@", amen_gallery()).replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
+    b = b.replace("@@MASTERPLAN@@", master_plan_fig()).replace("@@AMENLIST@@", amen_list()).replace("@@DISTANCES@@", distances_table()).replace("@@AMENGALLERY@@", amen_gallery()).replace("@@EMITABLE@@", emi_table()).replace("@@PPSFLINE@@", ppsf_line())
     b = (b.replace("@@PRICETABLE@@", price_table()).replace("@@AREATABLE@@", area_table()).replace("@@SNAPSHOT@@", snapshot_table())
           .replace("@@GROUPTABLE@@", group_table()).replace("@@TOKENTABLE@@", token_table()))
     return tables(b)
@@ -374,9 +413,9 @@ def blog_img(g_, sizes, eager=False):
 
 
 def amen_gallery():
-    items = [("amenity-open-theatre-placeholder", "Open theatre"), ("amenity-childrens-play-area-placeholder", "Children's play area"), ("amenity-pet-park-placeholder", "Pet park")]
-    figs = "".join(f'<figure>{img(f"/images/gallery/{f}.webp", f"{SHORT}: {d} amenity, representative image", sizes="(min-width: 1024px) 240px, 33vw")}<figcaption>{d}</figcaption></figure>' for f, d in items)
-    return f'<div class="agal">{figs}</div><p class="note">Representative images of amenity types, shown as placeholders until the project\'s own renders are available.</p>'
+    items = [PROJ[3], PROJ[4], PROJ[0]]
+    figs = "".join(f'<figure>{img(f"/images/project/ceratec-central-park-{f}.webp", A(d), sizes="(min-width: 1024px) 240px, 33vw")}<figcaption>{t}</figcaption></figure>' for f, t, d in items)
+    return f'<div class="agal">{figs}</div><p class="note">Artist\'s impressions from the developer\'s presenter. The final design may differ.</p>'
 
 
 def gcard(g_, tag="h3"):
@@ -386,7 +425,7 @@ def gcard(g_, tag="h3"):
 
 def home():
     title = f"{BRAND} | 2, 3 & 4.5 BHK from ₹78.99 L"
-    desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 25 amenities."
+    desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
     amen = list(AMEN_ICONS)
@@ -407,7 +446,7 @@ def home():
         {"@type": ["WebPage", "RealEstateListing"], "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/", "name": title, "isPartOf": {"@id": DOMAIN + "/#website"}, "about": {"@id": proj},
          "primaryImageOfPage": {"@id": DOMAIN + "/#img-hero"}, "inLanguage": "en-IN", "datePosted": TODAY},
         {"@type": ["ApartmentComplex", "Residence"], "@id": proj, "name": SHORT, "alternateName": [NAME, "Ceratec Central Park Awhalwadi", "Ceratec Central Park Pune", "Ceratec Greater Kharadi"],
-         "description": f"{NAME} by {DEV}: a residential development at Awhalwadi, Kharadi, Pune with 2 BHK, 3 BHK and 4.5 BHK duplex homes, smart homes, garden residences and 25 amenities, part of the 26-acre, 26-tower Greater Kharadi development.",
+         "description": f"{NAME} by {DEV}: a residential development at Awhalwadi, Kharadi, Pune with 2 BHK, 3 BHK and 4.5 BHK duplex homes, smart homes, garden residences and 50+ amenities, part of the 26-acre, 26-tower Greater Kharadi development.",
          "url": DOMAIN + "/", "image": [OG],
          "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
          "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Kharadi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
@@ -433,10 +472,14 @@ def home():
     places = "".join(f'<li><span class="ic-badge">{ic(i)}</span><div><strong><a href="{maps(n)}" target="_blank" rel="noopener">{n}</a></strong><small>Open a live map to check distance and time</small></div><span class="tag">Check route</span></li>' for n, i in PLACES)
     faq = "".join(f'<details><summary>{E(f[0])}{chev}</summary><p>{E(f[1])}' + (f' <a href="{f[2]}">{E(f[3])}</a>' if len(f) > 2 else "") + '</p></details>' for f in FAQ)
     gl = [x for x in GUIDES if x["slug"] in ("living-in-awhalwadi-kharadi-pune", "2-bhk-vs-3-bhk-vs-duplex-at-ceratec-central-park", "ceratec-central-park-token-booking-explained")]
-    GAL = [("amenity-open-theatre-placeholder", "Open theatre"), ("amenity-childrens-play-area-placeholder", "Children's play area"), ("amenity-pet-park-placeholder", "Pet park"),
-           ("amenity-basketball-court-placeholder", "Basketball court"), ("amenity-open-chess-placeholder", "Open chess"), ("amenity-fountain-area-placeholder", "Fountain area")]
-    g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/gallery/{f}.webp" data-alt="{E(A(d + " amenity, representative image"), True)}" aria-label="Enlarge {E(d, True)}">'
-                 f'{img(f"/images/gallery/{f}.webp", A(d + " amenity, representative image"), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{d}</span></button>' for f, d in GAL)
+    g6 = "".join(f'<button type="button" class="g-item zoom" data-zoom="/images/project/ceratec-central-park-{f}.webp" data-alt="{E(A(d + ", artist\'s impression"), True)}" aria-label="Enlarge {E(t, True)}">'
+                 f'{img(f"/images/project/ceratec-central-park-{f}.webp", A(d + ", artist\'s impression"), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 86vw")}<span class="g-cap">{t}</span></button>' for f, t, d in PROJ)
+    plans_html = "".join(f'<figure class="plan"><button type="button" class="zoom" data-zoom="/images/plans/ceratec-central-park-plan-{f}.webp" data-alt="{E(A(d), True)}" aria-label="Enlarge {E(t, True)}">'
+                         f'{img(f"/images/plans/ceratec-central-park-plan-{f}.webp", A(d), sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 46vw")}</button><figcaption>{t}</figcaption></figure>' for f, t, d in PLAN_IMGS)
+    locmap = "/images/map/ceratec-central-park-location-map.webp"
+    locmap_alt = A("location map and connectivity, artist's drawing from the developer's presenter")
+    locmap_html = (f'<figure class="mp"><button type="button" class="zoom" data-zoom="{locmap}" data-alt="{E(locmap_alt, True)}" aria-label="Enlarge the location map">'
+                   f'{img(locmap, locmap_alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Location map from the developer\'s presenter. Tap to enlarge.</figcaption></figure>')
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
     promos = [('ceratec-central-park-gold-token-ad', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-ad', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-ad', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
@@ -458,7 +501,7 @@ def home():
       <p class="tagline">at Awhalwadi, part of Greater Kharadi, by {DEV}</p>
       <ul class="hero-points">
         <li>{ic("building")}<span>2, 3 &amp; 4.5 BHK<br>7 Home Types</span></li>
-        <li>{ic("sparkle")}<span>25 Lifestyle<br>Amenities</span></li>
+        <li>{ic("sparkle")}<span>50+ Lifestyle<br>Amenities</span></li>
         <li>{ic("land")}<span>26 Acres<br>26 Towers</span></li>
       </ul>
       <div class="price-box"><small>Starting from</small><strong>₹ 78.99 Lakh*</strong></div>
@@ -488,7 +531,7 @@ def home():
     <li>{ic("land")}<strong data-count>26</strong><span>Acres</span></li>
     <li>{ic("towers")}<strong data-count>26</strong><span>Towers</span></li>
     <li>{ic("building")}<strong data-count>7</strong><span>Home Types</span></li>
-    <li>{ic("sparkle")}<strong data-count>25</strong><span>Amenities</span></li>
+    <li>{ic("sparkle")}<strong data-count>50+</strong><span>Amenities</span></li>
   </ul>
 </div></section>
 
@@ -509,7 +552,8 @@ def home():
 <section class="section alt" id="overview" aria-labelledby="overviewTitle"><div class="container">
   <h2 id="overviewTitle" class="section-title rv">{NAME} <span class="hl">Project Overview</span></h2>
   <div class="overview single rv"><div class="ov-text">
-    <p>{NAME} by <strong>{DEV}</strong> is at <strong>Awhalwadi, Kharadi, Pune</strong> and is part of the Greater Kharadi development, which the developer describes as 26 acres with 26 towers and a 26-year legacy.</p>
+    <p>{NAME} by <strong>{DEV}</strong> is at <strong>Awhalwadi, Kharadi, Pune</strong> and is part of the Greater Kharadi development, which the developer describes as a 26-acre development with 26 residential towers (B+G+P+21+ recreational storeys), 3,122 single and duplex residences, a 2.5 lakh sq ft central podium and 7 clubhouses.</p>
+    <p>The developer also lists a school within the project, a grand retail avenue, dedicated senior living spaces, a water treatment plant, a 24-metre proposed road frontage and circular master planning for better light and ventilation. It describes the site as approximately 15 minutes from EON IT Park.</p>
     <p>The message is "More choices. More space. More lifestyle." The mix runs from compact smart 2 BHK homes to garden residences and 4.5 BHK luxury duplexes, so one community covers many household sizes. Read the full <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a>.</p>
   </div></div>
   <ul class="feature-row rv">
@@ -520,16 +564,27 @@ def home():
   </ul>
 </div></section>
 
+<section class="section" id="plans" aria-labelledby="plansTitle"><div class="container">
+  <h2 id="plansTitle" class="section-title rv">Floor <span class="hl">Plans</span></h2>
+  <div class="plan-grid rv">{plans_html}</div>
+  <p class="note rv">Plan drawings are from the developer's presenter. Names and carpet areas can change in the final approved plans, so ask the sales team for the plan of the exact unit. See <a href="/blog/ceratec-central-park/ceratec-central-park-floor-plans/">home types and carpet areas</a>.</p>
+</div></section>
+
+<section class="section alt" id="masterplan" aria-labelledby="mpTitle"><div class="container">
+  <h2 id="mpTitle" class="section-title rv">Master <span class="hl">Plan</span></h2>
+  {master_plan_fig()}
+</div></section>
+
 <section class="section" id="amenities" aria-labelledby="amenTitle"><div class="container">
-  <h2 id="amenTitle" class="section-title rv"><span class="hl">25</span> Amenities at {NAME}</h2>
+  <h2 id="amenTitle" class="section-title rv"><span class="hl">50+</span> Amenities at {NAME}</h2>
   <ul class="amenity-grid rv">{amg}</ul>
-  <p class="note rv">Amenities shown are indicative. The final list follows the sanctioned plans. See the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
+  <p class="note rv">The developer lists 50+ amenities; these are highlights. The final list follows the sanctioned plans. See the full list on the <a href="/blog/ceratec-central-park/ceratec-central-park-amenities/">amenities page</a>.</p>
 </div></section>
 
 <section class="section band" id="gallery" aria-labelledby="galleryTitle"><div class="container">
   <h2 id="galleryTitle" class="section-title light rv">Amenities <span class="hl">Gallery</span></h2>
   <div class="gallery-scroll rv">{g6}</div>
-  <p class="note light rv">Representative images of amenity types, shown as placeholders until the project's own renders are available. Tap any image to enlarge.</p>
+  <p class="note light rv">Artist's impressions from the developer's presenter. The final design may differ. Tap any image to enlarge.</p>
 </div></section>
 
 <section class="section alt" id="location" aria-labelledby="locTitle"><div class="container">
@@ -539,20 +594,22 @@ def home():
       <p class="loc-head">{ic("pin")}Awhalwadi, Kharadi, Pune</p>
       <address class="loc-addr">East Pune, close to Kharadi's IT and business district and to Wagholi</address>
       <ul class="connect-list">{places}</ul>
-      <p class="note">We show live map links, not distances, because travel times change with traffic. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
+      <p class="note">Distances below are the developer's approximate figures; use the live map links for current travel times. Read <a href="/blog/locality/getting-around-awhalwadi-kharadi/">getting around Awhalwadi and Kharadi</a>.</p>
       <a class="btn btn-outline btn-sm" href="{MAPLINK}" target="_blank" rel="noopener">{ic("map")}View on Google Maps</a>
     </div>
     <div class="map-wrap rv" id="mapWrap" data-src="https://www.google.com/maps?q={MAPQ}&amp;output=embed">
       <button class="map-placeholder" type="button" id="loadMap"><span class="ic-badge lg">{ic("map")}</span><strong>Awhalwadi, Kharadi</strong><small>Tap to load the map</small></button>
     </div>
   </div>
+  <details class="dist-box rv"><summary>Distances from the developer's presenter (approximate)</summary>{distances_table()}</details>
+  {locmap_html}
 </div></section>
 
 <section class="section tight" id="rera" aria-labelledby="devTitle"><div class="container">
   <h2 id="devTitle" class="section-title rv">About the <span class="hl">Developer</span></h2>
   <div class="dev-card rv">
     <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
-    <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations". Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
+    <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations", with 3M+ sq ft delivered, 13+ projects and 5,000+ happy families, as stated in its presenter. Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
     <p class="dev-rera">{ic("shield")}<span><small>MahaRERA Reg. No.</small><strong>To be published once confirmed</strong></span><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">Verify{ic("arrow")}</a></p>
   </div>
 </div></section>

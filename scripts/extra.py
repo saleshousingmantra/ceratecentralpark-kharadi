@@ -54,13 +54,13 @@ EXTRA["ceratec-central-park-rera-details"] = """
 
 EXTRA["ceratec-central-park-amenities"] = """
 <h2 id="judge">How to judge an amenity list</h2>
-<p>A long list is only useful if the amenities are built, open and affordable to run. When you read "25 amenities", ask three things: which are ready on handover, which come in later phases, and who pays to run them. A swimming pool and a gymnasium need staff, cleaning and equipment, and those costs usually return as maintenance charges.</p>
+<p>A long list is only useful if the amenities are built, open and affordable to run. When you read "50+ amenities", ask three things: which are ready on handover, which come in later phases, and who pays to run them. A swimming pool and a gymnasium need staff, cleaning and equipment, and those costs usually return as maintenance charges.</p>
 <h2 id="visit">An amenity checklist for your site visit</h2>
 <ul>
 <li>Ask to see where each highlight sits on the master plan, and how far it is from the tower you are considering.</li>
 <li>Check that children's play areas and seating are away from roads and parking.</li>
 <li>For the swimming pool, ask about size, depth, timings and whether it is for residents only.</li>
-<li>For the gym, mini theatre, sauna and bowling alley, ask about equipment, booking, fees and opening hours.</li>
+<li>For the gym, mini theatre, spa and jacuzzi, ask about equipment, booking, fees and opening hours.</li>
 <li>For the courts and open spaces, ask about lighting at night and whether any are shared with other towers.</li>
 </ul>
 <h2 id="charges">Maintenance and charges</h2>
@@ -265,7 +265,7 @@ EXTRA["schools-and-hospitals-near-awhalwadi-kharadi"] += """
 """
 EXTRA["ceratec-central-park-amenities"] += """
 <h2 id="phases">Ask about phasing</h2>
-<p>In a development of 26 towers, amenities are often delivered in stages that follow the towers. Ask which towers are in the first phase, which amenities serve them from day one, and whether any facilities depend on later towers being completed.</p>
+<p>In a development of 26 towers with seven clubhouses, amenities are often delivered in stages that follow the towers. Ask which towers are in the first phase, which amenities serve them from day one, and whether any facilities depend on later towers being completed.</p>
 """
 EXTRA["living-in-awhalwadi-kharadi-pune"] += """
 <h2 id="neighbours">Talk to the neighbours</h2>

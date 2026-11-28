@@ -188,11 +188,11 @@ def overview_page(pl, places):
     title = f"Flats in {where}: 2, 3 & 4.5 BHK from {C.PRICE_FROM}"
     if len(title) > 60:
         title = f"Flats in {where}: 2, 3 & 4.5 BHK Homes"
-    desc = (f"New flats in {place}, Pune at Ceratec Central Park Kharadi: 2, 3 and 4.5 BHK from {C.PRICE_FROM} to {C.PRICE_TO}, 25 amenities and token booking offers.")[:160]
+    desc = (f"New flats in {place}, Pune at Ceratec Central Park Kharadi: 2, 3 and 4.5 BHK from {C.PRICE_FROM} to {C.PRICE_TO}, 50+ amenities and token booking offers.")[:160]
     types = "".join(f'<li><a href="/blog/{CAT_SLUG}/{page_slug(b, pl["key"])}/">{label(b)} flats in {place}</a>: {grp(b)["range"]} carpet, from {grp(b)["from"]}</li>' for b in LISTED)
     G2 = grp("2")
     ov_scn = scenario("2", pl, G2, G2["low"], G2["high"], "2 BHK")
-    amen = ", ".join(a[0].lower() + a[1:] if not a.startswith(("Gym", "Yoga")) else a for a in C.AMENITIES[:8]) + " and more"
+    amen = ", ".join(a[0].lower() + a[1:] if not a.startswith(("Yoga",)) else a for a in C.AMENITIES[:8]) + " and more"
     body = (f"<h2 id=\"overview\">Flats in {place} at Ceratec Central Park</h2>"
             f"<p>Ceratec Central Park Kharadi, by Ceratec Group, offers 2 BHK, 3 BHK and 4.5 BHK duplex homes at Awhalwadi, Kharadi, Pune, priced from {C.PRICE_FROM} to {C.PRICE_TO} (terms and conditions apply). "
             f"If you are searching for flats in {place}, this is how the home types compare. You can also browse <a href=\"/blog/{CAT_SLUG}/simplex-flats-in-{pl['key']}/\">simplex flats in {place}</a> (single-level 2 and 3 BHK) and <a href=\"/blog/{CAT_SLUG}/duplex-flats-in-{pl['key']}/\">duplex flats in {place}</a>.</p><ul>{types}</ul>"
@@ -201,11 +201,11 @@ def overview_page(pl, places):
             f"<h2 id=\"scenario\">{ov_scn[0]}</h2><p>{ov_scn[1]}</p>"
             f"<h2 id=\"price\">Prices by home type</h2><p>The table lists every variant with its carpet area and price. Our per sq ft figure is arithmetic on the listed price and carpet area.</p>@@PRICETABLE@@"
             f"<h2 id=\"offers\">Token booking offers</h2><p>The launch material lists two token offers. Terms and conditions apply.</p>@@TOKENTABLE@@"
-            f"<h2 id=\"amenities\">25 amenities</h2><p>Highlights include {amen}. The amenity list is indicative and follows the sanctioned plans. See the <a href=\"/blog/buying-guides/ceratec-central-park-amenities-buyers-guide/\">guide to which amenities you will use</a>.</p>"
+            f"<h2 id=\"amenities\">50+ amenities</h2><p>Highlights include {amen}. The amenity list is indicative and follows the sanctioned plans. See the <a href=\"/blog/buying-guides/ceratec-central-park-amenities-buyers-guide/\">guide to which amenities you will use</a>.</p>"
             "<h2 id=\"next\">Before you decide</h2><p>Verify the RERA registration on MahaRERA, ask for the current cost sheet and visit the site. Read <a href=\"/blog/buying-guides/ceratec-central-park-token-booking-explained/\">token booking explained</a> before you pay anything.</p>"
             + C.CTA)
     return dict(slug=f"flats-in-{pl['key']}", cat=CAT, title=title, desc=desc,
-                takeaways=[f"2, 3 and 4.5 BHK homes from {C.PRICE_FROM} to {C.PRICE_TO}.", f"Located at Awhalwadi, Kharadi: check your {place} route on the live map.", "25 amenities and Gold and Platinum token offers."], body=body)
+                takeaways=[f"2, 3 and 4.5 BHK homes from {C.PRICE_FROM} to {C.PRICE_TO}.", f"Located at Awhalwadi, Kharadi: check your {place} route on the live map.", "50+ amenities and Gold and Platinum token offers."], body=body)
 
 
 def unlisted_page(b, pl, places):
