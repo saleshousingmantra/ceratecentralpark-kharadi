@@ -430,7 +430,7 @@ def read_min(g_):
 
 def blog_alt(g_):
     t = g_["title"]
-    return f"{t} (guide illustration)" if "Ceratec Central Park" in t else f"{SHORT}: {t} (guide illustration)"
+    return f"{t} (guide illustration)" if ("Ceratec Central Park" in t and "Kharadi" in t) else f"{SHORT}, Pune: {t} (guide illustration)"
 
 
 def blog_img(g_, sizes, eager=False):
@@ -633,7 +633,7 @@ def home():
 <section class="section tight" id="rera" aria-labelledby="devTitle"><div class="container">
   <h2 id="devTitle" class="section-title rv">About the <span class="hl">Developer</span></h2>
   <div class="dev-card rv">
-    <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
+    <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park, Kharadi, Pune developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
     <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations", with 3M+ sq ft delivered, 13+ projects and 5,000+ happy families, as stated by the developer. Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
     <p class="dev-rera">{ic("shield")}<span><small>MahaRERA Reg. No.</small><strong>To be published once confirmed</strong></span><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">Verify{ic("arrow")}</a></p>
   </div>
