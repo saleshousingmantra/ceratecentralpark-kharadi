@@ -271,3 +271,9 @@ EXTRA["living-in-awhalwadi-kharadi-pune"] += """
 <h2 id="neighbours">Talk to the neighbours</h2>
 <p>People who already live near the site can tell you about water supply, power cuts, noise and the daily rhythm of the street. Ask two or three of them what they like and what frustrates them, and weigh those answers alongside the project's own material.</p>
 """
+
+
+# merge the later additions (scripts/extra2.py): appended after any existing text for the same guide
+from extra2 import E2
+for _k, _v in E2.items():
+    EXTRA[_k] = EXTRA.get(_k, "") + _v

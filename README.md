@@ -44,3 +44,6 @@ To release the day's guides: `bash scripts/build_all.sh` (needs `npm i esbuild p
 - Images are cached for a year: when you replace an image, give it a new file name.
 - Also run `python3 scripts/audit_deep.py`. Add `public/` verification tags (Google Search Console TXT in DNS, Bing) after deploy.
 - Speed check: Lighthouse against a gzip-enabled server; do not animate above-the-fold content.
+
+## Guide depth (scripts/extra2.py)
+`scripts/extra2.py` holds the later additions that bring every guide to 500+ words of article text; `extra.py` merges them into `EXTRA`, and `build_site.py` places them before each guide's closing call to action. Facts come only from the developer's launch material already on the site; the rest is buyer guidance and arithmetic on listed prices. With every scheduled guide released (`BLOG_DATE=2026-12-08`) the 84 guides range from 502 to about 1,100 words (average about 613).
