@@ -548,3 +548,5 @@ CATS = {
 import pseo  # noqa: E402,F401  (appends the generated home-type pages to GUIDES)
 import seo_pages  # noqa: E402,F401  (budget, topic and calculator pages)
 import plan_pages  # noqa: E402,F401  (floor-plan and amenity keyword pages)
+import blog_schedule  # noqa: E402  (removes guides that are not due yet; see blog_schedule.json)
+blog_schedule.apply(__import__("sys").modules[__name__])

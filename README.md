@@ -25,6 +25,10 @@ Facts and copy live in `scripts/content.py`; layout in `scripts/build_site.py`; 
 | Street address, pincode, verified map pin | Schema and location block (the map pin comes from the project's Google Maps listing) |
 | Permission to publish the developer's launch material and prices | Developer |
 
+## Scheduled release of guides
+`scripts/blog_schedule.json` lists the guides that go live on a future date (UTC). Guides not listed are live from the start. Until its date a guide has no page, no hub card, no sitemap entry and no card image, and every link to it is dropped or unwrapped by `build_site.py`. The 33 core guides are live now; 13 more go live on each of 2026-12-05, 06 and 07 and the last 12 on 2026-12-08.
+To release the day's guides: `bash scripts/build_all.sh` (needs `npm i esbuild purgecss` in `TOOLS`, default `/tmp/axe`), run `python3 scripts/audit_seo.py`, commit and push to `main` (Hostinger deploys on push). Dry run for another date: `BLOG_DATE=2026-12-08 bash scripts/build_all.sh`, then rebuild without it. To change the plan, edit the JSON and rebuild.
+
 ## Deploy
 1. Create a GitHub repo, push `main`, connect it to the Hostinger website for ceratecentralpark.com (auto-deploy), or upload a zip of the site without `.git`, `scripts/` and `*.md`.
 2. Check `/`, `/blog/`, `/sitemap.xml`, `/robots.txt` return 200 and the live title matches.

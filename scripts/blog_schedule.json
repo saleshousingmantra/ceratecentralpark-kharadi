@@ -1,0 +1,64 @@
+{
+ "note": "Guides listed under a date go live on that date (UTC). Guides not listed are live from the start. Run the normal build daily (bash scripts/build_all.sh), then commit and push.",
+ "release": {
+  "2026-12-05": [
+   "717-sq-ft-flat-in-kharadi",
+   "787-sq-ft-flat-in-kharadi",
+   "884-sq-ft-flat-in-kharadi",
+   "997-sq-ft-flat-in-kharadi",
+   "1056-sq-ft-flat-in-kharadi",
+   "1219-sq-ft-flat-in-kharadi",
+   "1358-sq-ft-duplex-in-kharadi",
+   "1850-sq-ft-duplex-in-kharadi",
+   "flat-carpet-vs-balcony-area-ceratec-floor-plans",
+   "ceratec-central-park-floor-plan-pdf",
+   "sports-courts-at-ceratec-central-park",
+   "kids-play-areas-at-ceratec-central-park",
+   "senior-citizen-amenities-at-ceratec-central-park"
+  ],
+  "2026-12-06": [
+   "theme-gardens-and-central-park-kharadi",
+   "party-lawn-amphitheatre-and-mini-theatre",
+   "school-and-retail-within-ceratec-central-park",
+   "lifestyle-deck-leisure-deck-and-play-courts",
+   "flats-near-eon-it-park-kharadi",
+   "flats-near-world-trade-center-kharadi",
+   "flats-near-gera-commerzone-kharadi",
+   "flats-near-pune-airport-kharadi",
+   "new-launch-flats-in-kharadi",
+   "premium-flats-in-kharadi-pune",
+   "flats-for-it-professionals-in-kharadi",
+   "first-home-2-bhk-in-kharadi",
+   "family-3-bhk-in-kharadi"
+  ],
+  "2026-12-07": [
+   "invest-in-kharadi-flat-checklist",
+   "ceratec-central-park-site-visit-guide",
+   "carpet-area-vs-built-up-area-vs-super-built-up",
+   "home-loan-checklist-for-new-flat",
+   "flats-under-90-lakh-in-kharadi",
+   "flats-under-1-25-crore-in-kharadi",
+   "flats-under-1-5-crore-in-kharadi",
+   "flats-under-2-crore-in-kharadi",
+   "2-bhk-flats-in-kharadi",
+   "3-bhk-flats-in-kharadi",
+   "4-5-bhk-duplex-in-kharadi",
+   "simplex-flats-in-kharadi",
+   "duplex-flats-in-kharadi"
+  ],
+  "2026-12-08": [
+   "2-bhk-flats-in-awhalwadi",
+   "3-bhk-flats-in-awhalwadi",
+   "4-5-bhk-duplex-in-awhalwadi",
+   "simplex-flats-in-awhalwadi",
+   "duplex-flats-in-awhalwadi",
+   "flats-in-awhalwadi",
+   "2-bhk-flats-in-pune",
+   "3-bhk-flats-in-pune",
+   "4-5-bhk-duplex-in-pune",
+   "simplex-flats-in-pune",
+   "duplex-flats-in-pune",
+   "flats-in-pune"
+  ]
+ }
+}

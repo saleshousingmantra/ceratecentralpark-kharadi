@@ -25,9 +25,23 @@ def slim(text):
     return re.sub(r"\n{2,}", "\n", text)
 
 
+def drop_unpublished(text):
+    """Guides that are not due yet have no page: drop their cards and list items and unwrap links to them."""
+    for g in UNPUBLISHED:
+        q = re.escape(f"/blog/{CATS[g['cat']][0]}/{g['slug']}/")
+        href = r'href="%s(?:#[^"]*)?"' % q
+        text = re.sub(r'<li class="gl-card">\s*<a [^>]*%s(?:(?!</li>).)*</li>' % href, "", text, flags=re.S)
+        text = re.sub(r'<a class="gcard[^"]*"[^>]*%s.*?</a>' % href, "", text, flags=re.S)
+        text = re.sub(r'<li>\s*<a %s>(?:(?!</li>).)*</li>' % href, "", text, flags=re.S)
+        text = re.sub(r'<a [^>]*%s[^>]*>(.*?)</a>' % href, r"\1", text, flags=re.S)
+    return text
+
+
 def w(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    if path.endswith(".html") and UNPUBLISHED:
+        text = drop_unpublished(text)
     open(full, "w", encoding="utf-8").write(slim(text) if path.endswith(".html") else text)
 
 
@@ -519,7 +533,7 @@ def home():
     promos = [('ceratec-central-park-gold-token-offer', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-offer', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-offer', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
     promo = "".join(f'<li><button type="button" class="promo-b zoom" data-zoom="/images/promo/{f}.webp" data-alt="{E(a, True)}" aria-label="Enlarge advertisement">{img("/images/promo/" + f + ".webp", a, sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 72vw")}</button></li>' for f, a in promos)
     gs = {x["slug"]: x for x in GUIDES}
-    quick = "".join(f'<a href="{guide_path(gs[s])}">{n}</a>' for n, s in [("Price list", "ceratec-central-park-price-list"), ("Home types", "ceratec-central-park-floor-plans"), ("RERA details", "ceratec-central-park-rera-details"), ("2 BHK", "2-bhk-flats-in-kharadi-awhalwadi"), ("3 BHK", "3-bhk-flats-in-kharadi-awhalwadi"), ("Duplex", "4-5-bhk-duplex-in-kharadi-awhalwadi"), ("Amenities", "ceratec-central-park-amenities-buyers-guide"), ("EMI calculator", "home-loan-emi-calculator"), ("Under ₹1 Cr", "flats-under-1-crore-in-kharadi"), ("Brochure", "ceratec-central-park-brochure")])
+    quick = "".join(f'<a href="{guide_path(gs[s])}">{n}</a>' for n, s in [x for x in [("Price list", "ceratec-central-park-price-list"), ("Home types", "ceratec-central-park-floor-plans"), ("RERA details", "ceratec-central-park-rera-details"), ("2 BHK", "2-bhk-flats-in-kharadi-awhalwadi"), ("3 BHK", "3-bhk-flats-in-kharadi-awhalwadi"), ("Duplex", "4-5-bhk-duplex-in-kharadi-awhalwadi"), ("Amenities", "ceratec-central-park-amenities-buyers-guide"), ("EMI calculator", "home-loan-emi-calculator"), ("Under ₹1 Cr", "flats-under-1-crore-in-kharadi"), ("Brochure", "ceratec-central-park-brochure")] if x[1] in gs])
 
     body = f"""<body>
 {SPRITE}
@@ -867,4 +881,9 @@ if __name__ == "__main__":
     sitemap_html()
     utility_pages()
     legal_pages()
-    print("built; sitemap urls:", static_files())
+    import shutil
+    for g_ in UNPUBLISHED:      # a guide that is not due yet has no page, even if an earlier build wrote one
+        d = os.path.join(ROOT, "blog", CATS[g_["cat"]][0], g_["slug"])
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+    print("built; sitemap urls:", static_files(), "| scheduled, not yet live:", len(UNPUBLISHED))
