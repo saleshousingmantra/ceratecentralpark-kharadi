@@ -848,7 +848,7 @@ def static_files():
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{lm[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     ks = [("Home", "/"), ("Price list", "/blog/ceratec-central-park/ceratec-central-park-price-list/"), ("Home types and carpet areas", "/blog/ceratec-central-park/ceratec-central-park-floor-plans/"),
           ("RERA details", "/blog/ceratec-central-park/ceratec-central-park-rera-details/"), ("Amenities", "/blog/ceratec-central-park/ceratec-central-park-amenities/"),
-          ("All guides", "/blog/"), ("Flats by budget", "/blog/flats-by-budget/"), ("Calculators", "/blog/calculators/"), ("About this site", "/about/")]
+          ("All guides", "/blog/"), ("Floor plans by type and area", "/blog/floor-plans/"), ("Amenity guides", "/blog/amenity-guides/"), ("Flats by budget", "/blog/flats-by-budget/"), ("Home types by area", "/blog/home-types-by-area/"), ("Kharadi flat guides", "/blog/kharadi-flat-guides/"), ("Calculators", "/blog/calculators/"), ("About this site", "/about/")]
     w("llms.txt", f"# {NAME}\n\n> {NAME} by {DEV}: 2, 3 and 4.5 BHK homes at Awhalwadi, Kharadi, Pune, from {PRICE_FROM} to {PRICE_TO}. Prices, areas and offers come from the developer's launch material and are subject to change; verify RERA on MahaRERA.\n\n## Key pages\n\n" + "\n".join(f"- [{n}]({DOMAIN}{p})" for n, p in ks) + "\n")
     w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     w("manifest.webmanifest", json.dumps({"name": SHORT, "short_name": NAME, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#8e0f1c",

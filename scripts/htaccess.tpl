@@ -25,7 +25,7 @@ ExpiresByType image/x-icon "access plus 1 month"
 ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 # Do not serve repo and build files
-<FilesMatch "^(README\.md|package\.json|\.gitignore)$">
+<FilesMatch "^(README\.md|QA-REPORT\.md|package\.json|\.gitignore|\.cards\.json)$">
 Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/scripts/
