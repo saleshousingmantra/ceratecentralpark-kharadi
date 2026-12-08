@@ -8,8 +8,8 @@
 "hash": "8dc5c0542d7b6657ff8ad1d0edc6fedf"
 },
 "/blog/": {
-"date": "2026-12-07",
-"hash": "adcdfd78efbf59336e3935e0e5db6caa"
+"date": "2026-12-08",
+"hash": "620c432c1f2ca63812f500acce5b8d40"
 },
 "/blog/amenity-guides/": {
 "date": "2026-12-06",
@@ -148,8 +148,8 @@
 "hash": "9b7c3cac6ce47479b10101709cb8803e"
 },
 "/blog/flats-by-budget/flats-under-90-lakh-in-kharadi/": {
-"date": "2026-12-07",
-"hash": "8a21340b0b41c1bae2f02bb07d7635b4"
+"date": "2026-12-08",
+"hash": "e484b015fa48939914634eaf646871cd"
 },
 "/blog/floor-plans/": {
 "date": "2026-12-05",
@@ -220,32 +220,80 @@
 "hash": "6e9cd88a24cdff1128130b2fe8224e6b"
 },
 "/blog/home-types-by-area/": {
-"date": "2026-12-07",
-"hash": "4623061907a24dc1ba9efd0fc366a436"
+"date": "2026-12-08",
+"hash": "17407f4d4e07fa005d700abbb0803f83"
+},
+"/blog/home-types-by-area/2-bhk-flats-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "1bb5d272cba6791c4521c7dcf7bef5ab"
 },
 "/blog/home-types-by-area/2-bhk-flats-in-kharadi/": {
-"date": "2026-12-07",
-"hash": "a03c4caf303296e7228ba2050bcf508e"
+"date": "2026-12-08",
+"hash": "88f1440280f10b114169fff381891928"
+},
+"/blog/home-types-by-area/2-bhk-flats-in-pune/": {
+"date": "2026-12-08",
+"hash": "5c720f5a692e1f7c769d2171f4df55c3"
+},
+"/blog/home-types-by-area/3-bhk-flats-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "532527659225fedd96082d7d6f7f93cc"
 },
 "/blog/home-types-by-area/3-bhk-flats-in-kharadi/": {
-"date": "2026-12-07",
-"hash": "a96533f068091a3a1f7f19d46dde3372"
+"date": "2026-12-08",
+"hash": "6e7bbdc736c5e8967b16319e0f9238d8"
+},
+"/blog/home-types-by-area/3-bhk-flats-in-pune/": {
+"date": "2026-12-08",
+"hash": "262b0537875eb6ced541245976f43c6a"
+},
+"/blog/home-types-by-area/4-5-bhk-duplex-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "033aff08332e198e8cc4c299c7713196"
 },
 "/blog/home-types-by-area/4-5-bhk-duplex-in-kharadi/": {
-"date": "2026-12-07",
-"hash": "0ff4a5c6db98fcc466ec2f3acf9775e8"
+"date": "2026-12-08",
+"hash": "cad9c13f1d7fd92b4b6f8dffd9f10148"
+},
+"/blog/home-types-by-area/4-5-bhk-duplex-in-pune/": {
+"date": "2026-12-08",
+"hash": "7d4d48d2853707bd465375ed99417ba2"
+},
+"/blog/home-types-by-area/duplex-flats-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "201054cd2709567e92b8396a370b5202"
 },
 "/blog/home-types-by-area/duplex-flats-in-kharadi/": {
 "date": "2026-12-07",
 "hash": "e0f46d6ddeeb872c01f0a0cefb17bacd"
 },
+"/blog/home-types-by-area/duplex-flats-in-pune/": {
+"date": "2026-12-08",
+"hash": "93d4a6806af27c21418ea3c20c075acc"
+},
+"/blog/home-types-by-area/flats-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "750283088c224b60b7a0c815920e8b4e"
+},
 "/blog/home-types-by-area/flats-in-kharadi/": {
-"date": "2026-12-07",
-"hash": "f5ba0b374f0360775ae6df3d88dae4c6"
+"date": "2026-12-08",
+"hash": "1cb0967aac05ee1e28961af231a79450"
+},
+"/blog/home-types-by-area/flats-in-pune/": {
+"date": "2026-12-08",
+"hash": "89f43669cd49a51f7b579f638db7e1c4"
+},
+"/blog/home-types-by-area/simplex-flats-in-awhalwadi/": {
+"date": "2026-12-08",
+"hash": "5c285c19700a3de978b926b6352a9142"
 },
 "/blog/home-types-by-area/simplex-flats-in-kharadi/": {
 "date": "2026-12-07",
 "hash": "71eae2a952b44f9aafe92160cb9f6b1b"
+},
+"/blog/home-types-by-area/simplex-flats-in-pune/": {
+"date": "2026-12-08",
+"hash": "1225e2f114650f2be90d832e0a6739c5"
 },
 "/blog/kharadi-flat-guides/": {
 "date": "2026-12-07",
@@ -344,7 +392,7 @@
 "hash": "731642c40815d566396cecb96b846f6d"
 },
 "/sitemap/": {
-"date": "2026-12-07",
-"hash": "d54199df38c55993c60270f45c95135a"
+"date": "2026-12-08",
+"hash": "07c69fddcba39330dc43c3b9dfacf1ad"
 }
 }
