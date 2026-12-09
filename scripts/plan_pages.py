@@ -286,21 +286,21 @@ def amen(slug, title, desc, takeaways, lead, img, body, stat):
           f'<h2 id="overview">{title.split(":")[0]}</h2><p>{lead}</p>@@IMG:{img}@@' + body + '<h2 id="ask">What to ask the sales team</h2>' + li(ASK) + MP, stat=stat)
 
 
-amen("swimming-pool-and-jacuzzi-at-ceratec-central-park", "Swimming Pool and Jacuzzi at Ceratec Central Park Greater Kharadi",
+amen("swimming-pool-and-jacuzzi-at-ceratec-central-park", "Pool and Jacuzzi at Ceratec Central Park Greater Kharadi",
      "Swimming pool, baby pool with slide, jacuzzi and poolside party area at Ceratec Central Park Greater Kharadi: what the developer lists and what to ask.",
      ["The developer lists a family swimming pool, a baby pool with a slide and a jacuzzi.", "A poolside party area is also listed.", "Ask about size, depth, timings and heating."],
      "The developer's amenity list for Ceratec Central Park includes a family swimming pool, a baby pool or play pool with a slide, a covered or open jacuzzi and a poolside party area. The pools sit in the central park and podium area shown on the master plan.",
      "central-park-aerial-night",
      f'<h2 id="list">What is listed</h2>{li(items("Water"))}<h2 id="check">What to check</h2>{li(["The pool size, depth and whether it is for residents only.", "Whether the pool and jacuzzi are heated, and whether that adds to the maintenance charge.", "Lifeguard, safety railings and a separate area for small children.", "Timings, and whether the poolside party area can be booked for private events."])}',
      "Water amenities  ·  pools and jacuzzi")
-amen("jogging-and-cycling-track-kharadi", "Jogging and Cycling Track at Ceratec Central Park Greater Kharadi",
+amen("jogging-and-cycling-track-kharadi", "Jogging Track at Ceratec Central Park Greater Kharadi",
      "Jogging track, cycling track, sky walk, forest walk and open gymnasium at Ceratec Central Park Greater Kharadi: the developer's listed fitness amenities.",
      ["The master plan lists a jogging track, a cycling track and an open gymnasium.", "A sky walk and a forest walk are also listed.", "Ask for track length, surface and lighting."],
      "A track you can use every morning matters more than a clubhouse you visit twice a year. The developer's master plan lists a jogging track and a cycling track on the Lifestyle Deck, an open gymnasium, an acupressure or foot-massage track, a sky walk and a forest walk.",
      "podium-jogging-track",
      f'<h2 id="list">What is listed</h2>{li(items("Health and wellness") + ["Sky walk", "Forest walk"])}<h2 id="check">What to check</h2>{li(["The length of the jogging and cycling tracks and whether they are continuous or broken by roads.", "The surface and lighting, especially for early mornings and evenings.", "Whether the tracks are on the podium or at ground level, and how you reach them from your tower.", "Whether cycling and jogging share one track at busy hours."])}',
      "Fitness  ·  jogging and cycling tracks")
-amen("clubhouse-gym-and-spa-at-ceratec-central-park", "Clubhouse, Gym and Spa at Ceratec Central Park Greater Kharadi",
+amen("clubhouse-gym-and-spa-at-ceratec-central-park", "Clubhouse and Gym at Ceratec Central Park Greater Kharadi",
      "Gym, spa, yoga and dance studio, mini theatre, library and working cubicles in the Ceratec Central Park Greater Kharadi clubhouses: what is listed.",
      ["The developer lists seven grand clubhouses.", "Indoor amenities include a gym, a spa, a mini theatre and a library.", "Ask which clubhouse serves your tower."],
      "The developer describes seven grand clubhouses at Ceratec Central Park. The indoor amenities it lists include a gym, a mini theatre, a yoga, Zumba and dance studio, a spa and massage room, a library and study area, a guest room, a parlour and saloon, a day care centre and working cubicles.",
@@ -321,7 +321,7 @@ amen("kids-play-areas-at-ceratec-central-park", "Kids' Play Areas at Ceratec Cen
      "towers-podium-garden-view",
      f'<h2 id="list">What is listed</h2>{li(items("Children"))}<h2 id="check">What to check</h2>{li(["Whether play areas are visible from where parents sit and away from roads and parking.", "The surface under swings and slides, and shade for hot afternoons.", "Which school operates within the project, its board, fees and admission rules, since the developer\'s material does not say.", "The hours, staffing and charges of the day care centre."])}',
      "Children  ·  play areas and day care")
-amen("senior-citizen-amenities-at-ceratec-central-park", "Senior Citizen Amenities at Ceratec Central Park Greater Kharadi",
+amen("senior-citizen-amenities-at-ceratec-central-park", "Senior Zone at Ceratec Central Park Greater Kharadi",
      "Senior sit-out areas, temple, meditation area and foot-massage track at Ceratec Central Park Greater Kharadi: the developer's senior living spaces.",
      ["The developer lists dedicated senior living spaces.", "Senior citizen sit-outs, a temple and a meditation area are listed.", "Check distances, level paths and seating."],
      "The developer describes dedicated senior living spaces at Ceratec Central Park. The master plan lists senior citizen sit-out areas, a temple with a senior citizen sit-out, a meditation area and an acupressure or foot-massage track.",
@@ -343,7 +343,7 @@ amen("party-lawn-amphitheatre-and-mini-theatre", "Party Lawn, Amphitheatre and T
      f'<h2 id="list">What is listed</h2>{li(items("Party and entertainment"))}<h2 id="check">What to check</h2>{li(["How events are booked and whether there is a fee for private use.", "Noise rules and closing times, since the lawn and the amphitheatre are close to homes.", "Whether the multipurpose hall and the mini theatre are indoors with air-conditioning.", "Who manages the festival celebration area and how events are coordinated."])}',
      "Entertainment  ·  lawn, amphitheatre, theatre")
 amen("school-and-retail-within-ceratec-central-park", "School, Retail Avenue and Water Plant: Ceratec Central Park",
-     "The school within the project, the grand retail avenue, school bus bay and water treatment plant at Ceratec Central Park Greater Kharadi: what the developer states.",
+     "The school, retail avenue, school bus bay and water treatment plant at Ceratec Central Park Greater Kharadi: what the developer states.",
      ["The developer states a school within the project.", "A grand retail avenue and a school bus bay are listed.", "A water treatment plant and 24-metre road frontage are stated."],
      "Beyond leisure amenities, the developer lists infrastructure that affects daily life: a school within the project, the Grand Retail Avenue, a school bus bay, a water treatment plant and a 24-metre proposed road frontage. The master plan also marks the school playground.",
      "master-plan-and-amenities",
