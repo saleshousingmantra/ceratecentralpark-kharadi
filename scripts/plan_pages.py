@@ -314,7 +314,7 @@ amen("sports-courts-at-ceratec-central-park", "Sports Courts at Ceratec Central 
      "towers-garden-sunset-view",
      f'<h2 id="list">What is listed</h2>{li(items("Sport"))}<h2 id="check">What to check</h2>{li(["Whether the courts are lit for evening use and whether lighting is included in maintenance.", "Booking rules for the courts and the cricket and football grounds.", "How close the courts are to homes, because noise carries at night.", "Safety fencing and surfacing, and whether coaching is available."])}',
      "Sport  ·  courts and grounds")
-amen("kids-play-areas-at-ceratec-central-park", "Kids' Play Areas at Ceratec Central Park Greater Kharadi",
+amen("kids-play-areas-at-ceratec-central-park", "Kids Play Areas at Ceratec Central Park Greater Kharadi",
      "Toddler's and children's play areas, natural play area, sand pit, baby pool and day care at Ceratec Central Park Greater Kharadi: what is listed.",
      ["Separate toddler's and children's play areas are listed.", "A natural play area, sand pit and baby pool are also listed.", "A school and a day care centre are listed within the project."],
      "Families with young children usually weigh the play spaces first. The developer lists a toddler's play area, a children's play area, a natural play area, a sand pit, a hopscotch area, a baby pool with a slide and a day care centre, and describes a school within the project.",
