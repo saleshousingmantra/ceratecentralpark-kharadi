@@ -46,7 +46,7 @@ EXTRA["ceratec-central-park-rera-details"] = """
 <p>The RERA page may also show progress updates and any complaints filed against the project. A project that updates its page regularly and answers complaints is easier to trust than one that does not. Check the page again before each major payment, because the construction status should match what you see on the site.</p>
 <h2 id="ask">What to ask the sales team</h2>
 <ul>
-<li>Which registered project name and number covers Ceratec Central Park Kharadi, and which phase is it?</li>
+<li>Which registered project name and number covers Ceratec Central Park Greater Kharadi, and which phase is it?</li>
 <li>What completion date is declared, and what happens if it is delayed?</li>
 <li>Which bank account is named for collections, and will every payment go only to it?</li>
 </ul>

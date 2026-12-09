@@ -149,7 +149,7 @@ def bhk_page(b, pl, places):
     desc = (f"{lab} homes at Ceratec Central Park, {where} (Awhalwadi, Kharadi): {area} carpet, {inr(lo)} to {inr(hi)}, with price table and EMI examples.")[:160]
     pre = "in" if pl["kind"] != "city" else "in"
     intro = (f"<h2 id=\"overview\">{lab} homes at Ceratec Central Park</h2>"
-             f"<p>If you are looking for a {lab} {pre} {place}, Ceratec Central Park Kharadi by Ceratec Group offers {n_var} {lab} "
+             f"<p>If you are looking for a {lab} {pre} {place}, Ceratec Central Park Greater Kharadi by Ceratec Group offers {n_var} {lab} "
              f"{'variant' if n_var == 1 else 'variants'} at Awhalwadi, Kharadi, Pune. Carpet areas run {area}, and prices run from {inr(lo)} to {inr(hi)} (terms and conditions apply). "
              f"That works out to about {pps} per sq ft of carpet area on our own arithmetic.</p>"
              f"@@SIZETABLE:{G['g']}@@"
@@ -188,13 +188,13 @@ def overview_page(pl, places):
     title = f"Flats in {where}: 2, 3 & 4.5 BHK from {C.PRICE_FROM}"
     if len(title) > 60:
         title = f"Flats in {where}: 2, 3 & 4.5 BHK Homes"
-    desc = (f"New flats in {place}, Pune at Ceratec Central Park Kharadi: 2, 3 and 4.5 BHK from {C.PRICE_FROM} to {C.PRICE_TO}, 50+ amenities and token booking offers.")[:160]
+    desc = (f"New flats in {place}, Pune at Ceratec Central Park Greater Kharadi: 2, 3 and 4.5 BHK from {C.PRICE_FROM} to {C.PRICE_TO}, 50+ amenities and token booking offers.")[:160]
     types = "".join(f'<li><a href="/blog/{CAT_SLUG}/{page_slug(b, pl["key"])}/">{label(b)} flats in {place}</a>: {grp(b)["range"]} carpet, from {grp(b)["from"]}</li>' for b in LISTED)
     G2 = grp("2")
     ov_scn = scenario("2", pl, G2, G2["low"], G2["high"], "2 BHK")
     amen = ", ".join(a[0].lower() + a[1:] if not a.startswith(("Yoga",)) else a for a in C.AMENITIES[:8]) + " and more"
     body = (f"<h2 id=\"overview\">Flats in {place} at Ceratec Central Park</h2>"
-            f"<p>Ceratec Central Park Kharadi, by Ceratec Group, offers 2 BHK, 3 BHK and 4.5 BHK duplex homes at Awhalwadi, Kharadi, Pune, priced from {C.PRICE_FROM} to {C.PRICE_TO} (terms and conditions apply). "
+            f"<p>Ceratec Central Park Greater Kharadi, by Ceratec Group, offers 2 BHK, 3 BHK and 4.5 BHK duplex homes at Awhalwadi, Kharadi, Pune, priced from {C.PRICE_FROM} to {C.PRICE_TO} (terms and conditions apply). "
             f"If you are searching for flats in {place}, this is how the home types compare. You can also browse <a href=\"/blog/{CAT_SLUG}/simplex-flats-in-{pl['key']}/\">simplex flats in {place}</a> (single-level 2 and 3 BHK) and <a href=\"/blog/{CAT_SLUG}/duplex-flats-in-{pl['key']}/\">duplex flats in {place}</a>.</p><ul>{types}</ul>"
             f"<h2 id=\"place\">About {place}</h2><p>{pl['about']}</p><p>{pl['why']}</p><ul>{maps_links(pl)}</ul>"
             + "".join(f"<h2 id=\"x{i}\">{h}</h2><p>{t}</p>" for i, (h, t) in enumerate(pl["extra"])) +
@@ -213,7 +213,7 @@ def unlisted_page(b, pl, places):
     lab = label(b)
     place = pl["name"]
     title = f"{b} BHK Flats in {place}, Pune: What Ceratec Offers"
-    body = (f"<h2 id=\"overview\">{lab} homes</h2><p>Ceratec Central Park Kharadi does not list a {lab} home. The nearest type it sells is the {label(near)}, "
+    body = (f"<h2 id=\"overview\">{lab} homes</h2><p>Ceratec Central Park Greater Kharadi does not list a {lab} home. The nearest type it sells is the {label(near)}, "
             f"with {grp(near)['range']} carpet from {grp(near)['from']}.</p>"
             f"<p>See <a href=\"/blog/{CAT_SLUG}/{page_slug(near, pl['key'])}/\">{label(near)} flats in {place}</a> or <a href=\"/blog/{CAT_SLUG}/flats-in-{pl['key']}/\">all flats in {place}</a>.</p>" + C.CTA)
     return dict(slug=page_slug(b, pl["key"]), cat=CAT, title=title, desc=f"Ceratec Central Park does not list a {lab}. See the nearest option in {place}, Pune."[:160],
@@ -263,7 +263,7 @@ def level_page(kind, pl, places):
     ex_secs = "".join(f"<h2 id=\"x{i}\">{h}</h2><p>{t}</p>" for i, (h, t) in enumerate(pl["extra"]))
     loan = int(lo * 0.8)
     body = (f"<h2 id=\"overview\">{word} flats and apartments at Ceratec Central Park</h2>"
-            f"<p>{L['define']} Ceratec Central Park Kharadi by Ceratec Group offers {word.lower()} homes at Awhalwadi, Kharadi, Pune: {names}. "
+            f"<p>{L['define']} Ceratec Central Park Greater Kharadi by Ceratec Group offers {word.lower()} homes at Awhalwadi, Kharadi, Pune: {names}. "
             f"Carpet areas run {a_lo:,}–{a_hi:,} sq ft and prices run from {inr(lo)} to {inr(hi)} (terms and conditions apply), or roughly ₹{pps_lo:,.0f} to ₹{pps_hi:,.0f} per sq ft of carpet area on our own arithmetic.</p>"
             f"@@SIZETABLE:{'4.5 BHK Duplex' if kind == 'duplex' else 'ALL_SIMPLEX'}@@"
             "<p class=\"note\">*Prices and carpet areas as given in the developer's launch material; prices are subject to change, so ask for the current cost sheet.</p>"

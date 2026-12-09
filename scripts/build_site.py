@@ -78,8 +78,8 @@ def emblem(cls):
     return EMBLEM.replace('class="emblem"', f'class="{cls}"')
 
 
-LOGO_RED = '<img class="brand-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group">'
-LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group">'
+LOGO_RED = '<img class="brand-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park Greater Kharadi by Ceratec Group">'
+LOGO_WHITE = '<img class="brand-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Greater Kharadi by Ceratec Group">'
 
 
 def brand(cls="brand", href="/"):
@@ -96,7 +96,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
     assert len(desc) <= 160, (len(desc), desc)
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>' for j in jsonld)
     cssfile = "blog" if blog else "style"
-    kw = keywords or ", ".join([re.sub(r"\s*\|.*$", "", title), "Ceratec Central Park Kharadi", "Ceratec Central Park", "flats in Kharadi Pune", "Ceratec Group", "Awhalwadi Kharadi"])
+    kw = keywords or ", ".join([re.sub(r"\s*\|.*$", "", title), "Ceratec Central Park Greater Kharadi", "Ceratec Central Park", "flats in Kharadi Pune", "Ceratec Group", "Awhalwadi Kharadi"])
     lat, lon = MAPQ.split(",")
     place_tags = f'<meta property="place:location:latitude" content="{lat}">\n<meta property="place:location:longitude" content="{lon}">\n' if path == "/" else ""
     return f"""<!DOCTYPE html>
@@ -236,7 +236,7 @@ def modal_block():
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
-    <div class="modal-head"><img class="modal-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Kharadi by Ceratec Group"><div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
+    <div class="modal-head"><img class="modal-logo" src="/images/logo/ceratec-logo-white.webp" width="219" height="120" alt="Ceratec Central Park Greater Kharadi by Ceratec Group"><div><p class="eyebrow">Token booking open</p><p class="ct" id="modalTitle">Get Price &amp; Brochure</p></div></div>
     {form("modal", "modalForm", "Get Details")}
   </div>
 </div>
@@ -473,8 +473,8 @@ def gcard(g_, tag="h3"):
 
 
 def home():
-    title = "Ceratec Central Park Awhalwadi Kharadi | 2, 3 & 4.5 BHK"
-    desc = "Ceratec Central Park at Awhalwadi, Kharadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 50+ amenities."
+    title = "Ceratec Central Park Greater Kharadi | 2, 3 & 4.5 BHK"
+    desc = "Ceratec Central Park Greater Kharadi, Awhalwadi, Pune by Ceratec Group: 2, 3 & 4.5 BHK from ₹78.99 Lakh, 717–1,850 sq ft carpet, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
     amen = list(AMEN_ICONS)
@@ -499,7 +499,7 @@ def home():
          "url": DOMAIN + "/", "image": [OG],
          "address": {"@type": "PostalAddress", "streetAddress": "Awhalwadi, Kharadi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
          "geo": {"@type": "GeoCoordinates", "latitude": float(MAPQ.split(",")[0]), "longitude": float(MAPQ.split(",")[1])}, "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Kharadi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
-         "keywords": "Ceratec Central Park, Ceratec Central Park Kharadi, Ceratec Central Park Awhalwadi, Ceratec Greater Kharadi, flats in Kharadi, 2 BHK Kharadi, 3 BHK Kharadi, 4.5 BHK duplex Kharadi, Ceratec Group Pune",
+         "keywords": "Ceratec Central Park, Ceratec Central Park Greater Kharadi, Ceratec Central Park Awhalwadi, Ceratec Greater Kharadi, flats in Kharadi, 2 BHK Kharadi, 3 BHK Kharadi, 4.5 BHK duplex Kharadi, Ceratec Group Pune",
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen],
          "containsPlace": [{"@id": a["@id"]} for a in apts], "brand": {"@type": "Brand", "name": NAME}},
         *apts, *prods,
@@ -530,7 +530,7 @@ def home():
                    f'{img(locmap, locmap_alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Location map supplied by the developer. Tap to enlarge.</figcaption></figure>')
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
-    promos = [('ceratec-central-park-gold-token-offer', 'Ceratec Central Park, Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-offer', 'Ceratec Central Park, Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-offer', 'Ceratec Central Park, Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
+    promos = [('ceratec-central-park-gold-token-offer', 'Ceratec Central Park Greater Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-offer', 'Ceratec Central Park Greater Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-offer', 'Ceratec Central Park Greater Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
     promo = "".join(f'<li><button type="button" class="promo-b zoom" data-zoom="/images/promo/{f}.webp" data-alt="{E(a, True)}" aria-label="Enlarge advertisement">{img("/images/promo/" + f + ".webp", a, sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 72vw")}</button></li>' for f, a in promos)
     gs = {x["slug"]: x for x in GUIDES}
     quick = "".join(f'<a href="{guide_path(gs[s])}">{n}</a>' for n, s in [x for x in [("Price list", "ceratec-central-park-price-list"), ("Home types", "ceratec-central-park-floor-plans"), ("RERA details", "ceratec-central-park-rera-details"), ("2 BHK", "2-bhk-flats-in-kharadi-awhalwadi"), ("3 BHK", "3-bhk-flats-in-kharadi-awhalwadi"), ("Duplex", "4-5-bhk-duplex-in-kharadi-awhalwadi"), ("Amenities", "ceratec-central-park-amenities-buyers-guide"), ("EMI calculator", "home-loan-emi-calculator"), ("Under ₹1 Cr", "flats-under-1-crore-in-kharadi"), ("Brochure", "ceratec-central-park-brochure")] if x[1] in gs])
@@ -656,7 +656,7 @@ def home():
 <section class="section tight" id="rera" aria-labelledby="devTitle"><div class="container">
   <h2 id="devTitle" class="section-title rv">About the <span class="hl">Developer</span></h2>
   <div class="dev-card rv">
-    <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park, Kharadi, Pune developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
+    <div class="dev-brand"><img class="dev-logo" src="/images/logo/ceratec-logo-red.webp" width="219" height="120" alt="Ceratec Central Park Greater Kharadi, Pune developer: Ceratec Group logo" loading="lazy"><strong>{DEV}</strong></div>
     <p>{NAME} is developed by <a href="{DEV_URL}" target="_blank" rel="noopener">{DEV}</a>, which describes 26 years of trusted legacy in Pune real estate under the line "Exceeding Expectations", with 3M+ sq ft delivered, 13+ projects and 5,000+ happy families, as stated by the developer. Please ask the sales team for the project's RERA registration number in writing and verify it on the MahaRERA website before paying any token.</p>
     <p class="dev-rera">{ic("shield")}<span><small>MahaRERA Reg. No.</small><strong>To be published once confirmed</strong></span><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">Verify{ic("arrow")}</a></p>
   </div>
@@ -808,7 +808,7 @@ def sitemap_html():
 
 def utility_pages():
     ld = [{"@context": "https://schema.org", "@graph": [org()]}]
-    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME}", "Thank you for your enquiry about Ceratec Central Park, Kharadi.", "Thank you", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
+    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME}", "Thank you for your enquiry about Ceratec Central Park Greater Kharadi.", "Thank you", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
                                      ("/404.html", "404.html", f"Page Not Found | {NAME}", "The page you are looking for could not be found.", "Page not found", "This page does not exist or has moved.")):
         hh = head(t, d, path, ld, robots="noindex, nofollow" if "thank" in path else "noindex, follow", blog=True)
         w(fn, hh + f"""<body class="blog"><div id="rp" aria-hidden="true"></div>{header(True)}

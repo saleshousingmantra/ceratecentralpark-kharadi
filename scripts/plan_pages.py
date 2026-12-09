@@ -163,7 +163,7 @@ LINKS = ('<p>See also the <a href="/blog/ceratec-central-park/ceratec-central-pa
 
 # ------------------------------------------------------------------ type pages
 topic("2-bhk-floor-plan-kharadi", "plans", "2 BHK Floor Plan in Kharadi: 717 and 787 sq ft",
-      "2 BHK floor plans at Ceratec Central Park, Kharadi: the 717 and 787 sq ft plans with room sizes, balcony areas and what to check before you choose.",
+      "2 BHK floor plans at Ceratec Central Park Greater Kharadi: the 717 and 787 sq ft plans with room sizes, balcony areas and what to check before you choose.",
       ["Two 2 BHK plans: 717 and 787 sq ft, each with two toilets.", "The headline area includes the open balcony.", "The 787 sq ft plan has a longer living and dining space."],
       f'<h2 id="plans">The two 2 BHK plans</h2><p>Ceratec Central Park at Awhalwadi, Kharadi has two standard 2 BHK plans, of 717 and 787 sq ft. Both have two bedrooms, two toilets, a kitchen with an enclosed dry balcony and a living balcony.</p>{fig("717")}{fig("787")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["717", "787"])}<p>{breakdown("717")}</p>'
@@ -172,9 +172,9 @@ topic("2-bhk-floor-plan-kharadi", "plans", "2 BHK Floor Plan in Kharadi: 717 and
       f'<h2 id="ask">Questions before you choose</h2>{li(["Which towers and floors have each plan, and which way do they face?", "Is the quoted area the flat carpet or the total including the balcony?", "Are the two bedroom windows and the living balcony on the same side, and what do they face?", "What is the total payable, including all charges?"])}' + LINKS,
       stat="2 BHK  ·  717 and 787 sq ft plans")
 topic("2-bhk-garden-floor-plan-kharadi", "plans", "2 BHK Garden Floor Plan in Kharadi: 884 sq ft",
-      "2 BHK Garden floor plan at Ceratec Central Park, Kharadi: the 884 sq ft plan with its formed terrace, room sizes and what to ask about the garden area.",
+      "2 BHK Garden floor plan at Ceratec Central Park Greater Kharadi: the 884 sq ft plan with its formed terrace, room sizes and what to ask about the garden area.",
       ["The 2 BHK Garden shown is 884 sq ft total carpet area.", "It adds a formed terrace to the 2 BHK layout.", "The terrace is counted at 33% in the plan table."],
-      f'<h2 id="plan">The 2 BHK Garden plan</h2><p>The 2 BHK Garden at Ceratec Central Park, Kharadi uses a 2 BHK layout and adds a formed terrace, which is what makes it a "garden flat". The developer\'s launch material lists the type with carpet areas of 805 to 1,025 sq ft; the plan drawing below is the 884 sq ft one.</p>{fig("884")}'
+      f'<h2 id="plan">The 2 BHK Garden plan</h2><p>The 2 BHK Garden at Ceratec Central Park Greater Kharadi uses a 2 BHK layout and adds a formed terrace, which is what makes it a "garden flat". The developer\'s launch material lists the type with carpet areas of 805 to 1,025 sq ft; the plan drawing below is the 884 sq ft one.</p>{fig("884")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["884"])}<p>{breakdown("884")}</p>'
       f'<h2 id="rooms">Rooms</h2>{room_table("884")}'
       f'<h2 id="terrace">The terrace, in practice</h2>{li(PLANS["884"]["notes"])}'
@@ -182,18 +182,18 @@ topic("2-bhk-garden-floor-plan-kharadi", "plans", "2 BHK Garden Floor Plan in Kh
       f'<h2 id="suits">Who it suits</h2><p>The Garden type is for buyers who want private outdoor space in a 2 BHK and accept a higher price for it. {price_para("2 BHK")}</p>' + LINKS,
       stat="2 BHK Garden  ·  884 sq ft plan")
 topic("3-bhk-floor-plan-kharadi", "plans", "3 BHK Floor Plan in Kharadi: 997 and 1,056 sq ft",
-      "3 BHK floor plans at Ceratec Central Park, Kharadi: the 997 and 1,056 sq ft plans with room sizes, toilets, balconies and a side-by-side comparison.",
+      "3 BHK floor plans at Ceratec Central Park Greater Kharadi: the 997 and 1,056 sq ft plans with room sizes, toilets, balconies and a side-by-side comparison.",
       ["Two standard 3 BHK plans: 997 and 1,056 sq ft.", "The larger plan has bigger bedrooms and balconies.", "Both include the open balcony in the headline area."],
-      f'<h2 id="plans">The two 3 BHK plans</h2><p>The standard 3 BHK at Ceratec Central Park, Kharadi comes in two plans, of 997 and 1,056 sq ft total carpet area. Both have three bedrooms, three toilets, a kitchen with an enclosed dry balcony, and a living balcony.</p>{fig("997")}{fig("1056")}'
+      f'<h2 id="plans">The two 3 BHK plans</h2><p>The standard 3 BHK at Ceratec Central Park Greater Kharadi comes in two plans, of 997 and 1,056 sq ft total carpet area. Both have three bedrooms, three toilets, a kitchen with an enclosed dry balcony, and a living balcony.</p>{fig("997")}{fig("1056")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["997", "1056"])}<p>{breakdown("997")}</p>'
       f'<h2 id="compare">Room by room</h2>{li(["Largest bedroom: 13\'3\" x 11\'0\" in the 997 sq ft plan, 11\'0\" x 13\'0\" in the 1,056 sq ft plan.", "Smallest bedroom: 10\'0\" x 10\'0\" against 10\'3\" x 11\'0\".", "Living room: 10\'0\" x 16\'0\" against 10\'6\" x 18\'0\".", "Living balcony: 10\'0\" x 4\'0\" against 10\'6\" x 5\'0\"."])}'
       f'<h2 id="suits">Who a 3 BHK suits</h2><p>A 3 BHK suits a growing family, a household with parents or children, or someone who wants a work-from-home room. The 997 sq ft plan has one bedroom clearly larger than the other two; the 1,056 sq ft plan has three more even bedrooms. {price_para("3 BHK")}</p>'
       f'<h2 id="ask">Questions before you choose</h2>{li(["Which towers and floors have each plan?", "Which bedroom is the master, and does it have an attached toilet?", "Is the quoted area the flat carpet or the total with the balcony?", "How many parking spaces come with the home?"])}' + LINKS,
       stat="3 BHK  ·  997 and 1,056 sq ft plans")
 topic("3-bhk-garden-floor-plan-kharadi", "plans", "3 BHK Garden Floor Plan in Kharadi: 1,219 sq ft",
-      "3 BHK Garden floor plan at Ceratec Central Park, Kharadi: the 1,219 sq ft plan with its formed terrace, room sizes and questions about the garden area.",
+      "3 BHK Garden floor plan at Ceratec Central Park Greater Kharadi: the 1,219 sq ft plan with its formed terrace, room sizes and questions about the garden area.",
       ["The 3 BHK Garden shown is 1,219 sq ft.", "It adds a large formed terrace to a 3 BHK layout.", "Terrace area is counted at 33% in the plan table."],
-      f'<h2 id="plan">The 3 BHK Garden plan</h2><p>The 3 BHK Garden at Ceratec Central Park, Kharadi is the largest home with a private terrace. The developer\'s launch material lists carpet areas of 1,159 to 1,219 sq ft; the drawing below is the 1,219 sq ft plan.</p>{fig("1219")}'
+      f'<h2 id="plan">The 3 BHK Garden plan</h2><p>The 3 BHK Garden at Ceratec Central Park Greater Kharadi is the largest home with a private terrace. The developer\'s launch material lists carpet areas of 1,159 to 1,219 sq ft; the drawing below is the 1,219 sq ft plan.</p>{fig("1219")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["1219"])}<p>{breakdown("1219")}</p>'
       f'<h2 id="rooms">Rooms</h2>{room_table("1219")}'
       f'<h2 id="terrace">The terrace, in practice</h2>{li(PLANS["1219"]["notes"])}'
@@ -201,18 +201,18 @@ topic("3-bhk-garden-floor-plan-kharadi", "plans", "3 BHK Garden Floor Plan in Kh
       f'<h2 id="suits">Who it suits</h2><p>It suits a family that wants three bedrooms and real outdoor space, such as for children to play or plants. {price_para("3 BHK")}</p>' + LINKS,
       stat="3 BHK Garden  ·  1,219 sq ft plan")
 topic("4-5-bhk-duplex-floor-plan-kharadi", "plans", "4.5 BHK Duplex Floor Plan in Kharadi: 1,358 & 1,850 sq ft",
-      "4.5 BHK duplex floor plans at Ceratec Central Park, Kharadi: the small (1,358 sq ft) and large (1,850 sq ft) duplexes with both levels and room sizes.",
+      "4.5 BHK duplex floor plans at Ceratec Central Park Greater Kharadi: the small (1,358 sq ft) and large (1,850 sq ft) duplexes with both levels and room sizes.",
       ["Two duplex plans: 1,358 and 1,850 sq ft.", "Both have a double-height living space and an internal staircase.", "The large duplex adds a study room and bigger bedrooms."],
-      f'<h2 id="plans">The two duplex plans</h2><p>Ceratec Central Park, Kharadi has 4.5 BHK duplex homes in two sizes. Each plan has a lower level with the living room, kitchen and bedrooms, and an upper level with more bedrooms, joined by an internal staircase.</p>{fig("1358")}{fig("1850")}'
+      f'<h2 id="plans">The two duplex plans</h2><p>Ceratec Central Park Greater Kharadi has 4.5 BHK duplex homes in two sizes. Each plan has a lower level with the living room, kitchen and bedrooms, and an upper level with more bedrooms, joined by an internal staircase.</p>{fig("1358")}{fig("1850")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["1358", "1850"])}<p>{breakdown("1358")}</p>'
       f'<h2 id="compare">What the large duplex adds</h2>{li(["A dining area of 11\'2\" x 11\'0\" on the lower level, where the small duplex has none shown.", "A study room of 11\'3\" x 9\'0\" on the upper level, where the small duplex has a family sitting room of the same size.", "Larger bedrooms, with 11\'0\" x 13\'0\" on both levels, against 10\'0\" x 12\'0\" in the small plan.", "Both have four toilets, two on each level."])}'
       f'<h2 id="suits">Who a duplex suits</h2><p>A duplex suits a large or multigenerational household that wants bedrooms separated by level, or a buyer who wants a double-height living room. {price_para("4.5 BHK Duplex")}</p>'
       f'<h2 id="ask">Questions before you choose</h2>{li(["Which towers and floors have duplexes, and how is the upper level accessed?", "What are the ceiling heights, and who maintains the double-height window or glazing?", "How are stairs finished, and how do they suit older residents or toddlers?", "What do the higher area and the maintenance charges add to the monthly cost?"])}' + LINKS,
       stat="4.5 BHK Duplex  ·  1,358 and 1,850 sq ft")
 topic("858-sq-ft-flat-floor-plan-kharadi", "plans", "858 sq ft Flat Floor Plan in Kharadi: Study Room Layout",
-      "858 sq ft floor plan at Ceratec Central Park, Kharadi: two bedrooms plus a study room, with room sizes, balcony area and what to confirm about the type.",
+      "858 sq ft floor plan at Ceratec Central Park Greater Kharadi: two bedrooms plus a study room, with room sizes, balcony area and what to confirm about the type.",
       ["The 858 sq ft plan has two bedrooms and a study room.", "Flat carpet 73.87 sq m plus 5.88 sq m balcony.", "Confirm the type name and booking category with sales."],
-      f'<h2 id="plan">The 858 sq ft plan</h2><p>The smallest of the "3 BHK" range at Ceratec Central Park, Kharadi is the 858 sq ft plan. The drawing shows two bedrooms and a separate study room, rather than three full bedrooms.</p>{fig("858")}'
+      f'<h2 id="plan">The 858 sq ft plan</h2><p>The smallest of the "3 BHK" range at Ceratec Central Park Greater Kharadi is the 858 sq ft plan. The drawing shows two bedrooms and a separate study room, rather than three full bedrooms.</p>{fig("858")}'
       f'<h2 id="area">How the area breaks down</h2>{plan_table(["858"])}<p>{breakdown("858")}</p>'
       f'<h2 id="rooms">Rooms</h2>{room_table("858")}'
       f'<h2 id="notes">What the layout tells you</h2>{li(PLANS["858"]["notes"])}'
@@ -242,7 +242,7 @@ for k, (t, lead, suit) in AREA_COPY.items():
     p = PLANS[k]
     sqm = p["tot"]
     topic(f"{k}-sq-ft-flat-in-kharadi" if "duplex" not in p["file"] else f"{k}-sq-ft-duplex-in-kharadi", "plans", t,
-          f"{p['sqft']:,} sq ft {p['kind']} plan at Ceratec Central Park, Kharadi: room sizes, flat carpet and balcony areas ({sqm} sq m total) and who it suits.",
+          f"{p['sqft']:,} sq ft {p['kind']} plan at Ceratec Central Park Greater Kharadi: room sizes, flat carpet and balcony areas ({sqm} sq m total) and who it suits.",
           [lead, f"Total carpet area {p['sqft']:,} sq ft ({sqm} sq m), flat carpet {p['flat']} sq m.", "Room sizes are read from the developer's plan drawing."],
           f'<h2 id="plan">The {p["sqft"]:,} sq ft plan</h2><p>{lead} At Ceratec Central Park, Awhalwadi, Kharadi, a home of {p["sqft"]:,} sq ft total carpet area is a {p["kind"]}.</p>{fig(k)}'
           f'<h2 id="area">Carpet area, balcony and terrace</h2>{plan_table([k])}<p>{breakdown(k)}</p>'
@@ -255,7 +255,7 @@ for k, (t, lead, suit) in AREA_COPY.items():
 rows = "".join(f"<tr><th>{PLANS[k]['sqft']:,} sq ft</th><td>{PLANS[k]['kind']}</td><td>{PLANS[k]['flat']}</td><td>{PLANS[k]['bal']}</td><td>{PLANS[k]['terrace'] or '-'}</td><td>{PLANS[k]['tot']}</td></tr>"
                for k in ("717", "787", "858", "884", "997", "1056", "1219", "1358", "1850"))
 topic("flat-carpet-vs-balcony-area-ceratec-floor-plans", "plans", "Carpet Area vs Balcony: Ceratec Central Park Plans",
-      "Flat carpet, open balcony and terrace for every Ceratec Central Park, Kharadi plan, in sq m and sq ft, and why the headline area includes the balcony.",
+      "Flat carpet, open balcony and terrace for every Ceratec Central Park Greater Kharadi plan, in sq m and sq ft, and why the headline area includes the balcony.",
       ["Each plan lists flat carpet, open balcony and sometimes terrace.", "The headline area adds them up, so it is larger than the area inside the walls.", "Compare projects on the same basis."],
       '<h2 id="table">All nine plans</h2><div class="tw"><table class="tbl compare"><thead><tr><th>Headline area</th><th>Type</th><th>Flat carpet (sq m)</th><th>Open balcony (sq m)</th><th>Terrace (sq m)</th><th>Total carpet (sq m)</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       '<p class="note">Figures as printed on the developer\'s plan drawings. Terraces are counted at 33% on the drawings that list them. One sq m is about 10.76 sq ft.</p>'
@@ -265,7 +265,7 @@ topic("flat-carpet-vs-balcony-area-ceratec-floor-plans", "plans", "Carpet Area v
       stat="Flat carpet vs balcony  ·  all nine plans")
 thumbs = "".join(f"@@PLANCARD:{PLANS[k]['file']}@@" for k in ("717", "787", "884", "858", "997", "1056", "1219", "1358", "1850"))
 topic("ceratec-central-park-floor-plan-pdf", "plans", "Ceratec Central Park Floor Plan PDF: View All Plans",
-      "View all nine Ceratec Central Park, Kharadi floor plans online, from 717 to 1,850 sq ft, and learn how to request the official PDF and cost sheet.",
+      "View all nine Ceratec Central Park Greater Kharadi floor plans online, from 717 to 1,850 sq ft, and learn how to request the official PDF and cost sheet.",
       ["All nine plans are shown here and open full-size.", "Ask the sales team for the official PDF and the plan of your unit.", "Plans follow the approved layout, which can differ."],
       '<h2 id="plans">All the plans</h2><p>The plans below are the developer\'s drawings for Ceratec Central Park at Awhalwadi, Kharadi, from the 717 sq ft 2 BHK to the 1,850 sq ft duplex. Tap a plan to open it full-size.</p><div class="plan-grid">' + thumbs + '</div>'
       '<h2 id="pdf">Getting the official PDF</h2><p>This page is not the brochure. For the official brochure, the plan of the exact unit you are considering and the current cost sheet, <a href="/#contact">send an enquiry</a>. Ask for the unit\'s plan with its flat number, because areas and layouts can differ by tower and floor.</p>'
@@ -286,64 +286,64 @@ def amen(slug, title, desc, takeaways, lead, img, body, stat):
           f'<h2 id="overview">{title.split(":")[0]}</h2><p>{lead}</p>@@IMG:{img}@@' + body + '<h2 id="ask">What to ask the sales team</h2>' + li(ASK) + MP, stat=stat)
 
 
-amen("swimming-pool-and-jacuzzi-at-ceratec-central-park", "Swimming Pool and Jacuzzi at Ceratec Central Park, Kharadi",
-     "Swimming pool, baby pool with slide, jacuzzi and poolside party area at Ceratec Central Park, Kharadi: what the developer lists and what to ask.",
+amen("swimming-pool-and-jacuzzi-at-ceratec-central-park", "Swimming Pool and Jacuzzi at Ceratec Central Park Greater Kharadi",
+     "Swimming pool, baby pool with slide, jacuzzi and poolside party area at Ceratec Central Park Greater Kharadi: what the developer lists and what to ask.",
      ["The developer lists a family swimming pool, a baby pool with a slide and a jacuzzi.", "A poolside party area is also listed.", "Ask about size, depth, timings and heating."],
      "The developer's amenity list for Ceratec Central Park includes a family swimming pool, a baby pool or play pool with a slide, a covered or open jacuzzi and a poolside party area. The pools sit in the central park and podium area shown on the master plan.",
      "central-park-aerial-night",
      f'<h2 id="list">What is listed</h2>{li(items("Water"))}<h2 id="check">What to check</h2>{li(["The pool size, depth and whether it is for residents only.", "Whether the pool and jacuzzi are heated, and whether that adds to the maintenance charge.", "Lifeguard, safety railings and a separate area for small children.", "Timings, and whether the poolside party area can be booked for private events."])}',
      "Water amenities  ·  pools and jacuzzi")
-amen("jogging-and-cycling-track-kharadi", "Jogging and Cycling Track at Ceratec Central Park, Kharadi",
-     "Jogging track, cycling track, sky walk, forest walk and open gymnasium at Ceratec Central Park, Kharadi: the developer's listed fitness amenities.",
+amen("jogging-and-cycling-track-kharadi", "Jogging and Cycling Track at Ceratec Central Park Greater Kharadi",
+     "Jogging track, cycling track, sky walk, forest walk and open gymnasium at Ceratec Central Park Greater Kharadi: the developer's listed fitness amenities.",
      ["The master plan lists a jogging track, a cycling track and an open gymnasium.", "A sky walk and a forest walk are also listed.", "Ask for track length, surface and lighting."],
      "A track you can use every morning matters more than a clubhouse you visit twice a year. The developer's master plan lists a jogging track and a cycling track on the Lifestyle Deck, an open gymnasium, an acupressure or foot-massage track, a sky walk and a forest walk.",
      "podium-jogging-track",
      f'<h2 id="list">What is listed</h2>{li(items("Health and wellness") + ["Sky walk", "Forest walk"])}<h2 id="check">What to check</h2>{li(["The length of the jogging and cycling tracks and whether they are continuous or broken by roads.", "The surface and lighting, especially for early mornings and evenings.", "Whether the tracks are on the podium or at ground level, and how you reach them from your tower.", "Whether cycling and jogging share one track at busy hours."])}',
      "Fitness  ·  jogging and cycling tracks")
-amen("clubhouse-gym-and-spa-at-ceratec-central-park", "Clubhouse, Gym and Spa at Ceratec Central Park, Kharadi",
-     "Gym, spa, yoga and dance studio, mini theatre, library and working cubicles in the Ceratec Central Park, Kharadi clubhouses: what is listed.",
+amen("clubhouse-gym-and-spa-at-ceratec-central-park", "Clubhouse, Gym and Spa at Ceratec Central Park Greater Kharadi",
+     "Gym, spa, yoga and dance studio, mini theatre, library and working cubicles in the Ceratec Central Park Greater Kharadi clubhouses: what is listed.",
      ["The developer lists seven grand clubhouses.", "Indoor amenities include a gym, a spa, a mini theatre and a library.", "Ask which clubhouse serves your tower."],
      "The developer describes seven grand clubhouses at Ceratec Central Park. The indoor amenities it lists include a gym, a mini theatre, a yoga, Zumba and dance studio, a spa and massage room, a library and study area, a guest room, a parlour and saloon, a day care centre and working cubicles.",
      "towers-podium-garden-view",
      f'<h2 id="list">What is listed</h2>{li(items("Indoor and clubhouse"))}<h2 id="check">What to check</h2>{li(["Which of the seven clubhouses serves your tower, and which amenities each one contains.", "Equipment, trainers and hours for the gym, and whether the spa is a paid service.", "Whether the working cubicles and the library can be booked and have reliable connectivity.", "Booking rules and charges for the guest room and the mini theatre."])}',
      "Clubhouse  ·  gym, spa and studio")
-amen("sports-courts-at-ceratec-central-park", "Sports Courts at Ceratec Central Park, Kharadi",
-     "Basketball, box cricket, football, pickleball, badminton, putting green and rock climbing wall at Ceratec Central Park, Kharadi: the Play Courts.",
+amen("sports-courts-at-ceratec-central-park", "Sports Courts at Ceratec Central Park Greater Kharadi",
+     "Basketball, box cricket, football, pickleball, badminton, putting green and rock climbing wall at Ceratec Central Park Greater Kharadi: the Play Courts.",
      ["The Play Courts list basketball, box cricket, football and pickleball.", "A putting green, a rock climbing wall and table tennis are also listed.", "Ask about lighting, booking and noise."],
      "The developer's master plan groups the sports amenities as Play Courts: a basketball court, a box cricket ground, a football court with pavilion seating, a pickleball court, an outdoor badminton court, a putting green or mini golf, a rock climbing wall, children's and toddler's play areas and table tennis.",
      "towers-garden-sunset-view",
      f'<h2 id="list">What is listed</h2>{li(items("Sport"))}<h2 id="check">What to check</h2>{li(["Whether the courts are lit for evening use and whether lighting is included in maintenance.", "Booking rules for the courts and the cricket and football grounds.", "How close the courts are to homes, because noise carries at night.", "Safety fencing and surfacing, and whether coaching is available."])}',
      "Sport  ·  courts and grounds")
-amen("kids-play-areas-at-ceratec-central-park", "Kids' Play Areas at Ceratec Central Park, Kharadi",
-     "Toddler's and children's play areas, natural play area, sand pit, baby pool and day care at Ceratec Central Park, Kharadi: what is listed.",
+amen("kids-play-areas-at-ceratec-central-park", "Kids' Play Areas at Ceratec Central Park Greater Kharadi",
+     "Toddler's and children's play areas, natural play area, sand pit, baby pool and day care at Ceratec Central Park Greater Kharadi: what is listed.",
      ["Separate toddler's and children's play areas are listed.", "A natural play area, sand pit and baby pool are also listed.", "A school and a day care centre are listed within the project."],
      "Families with young children usually weigh the play spaces first. The developer lists a toddler's play area, a children's play area, a natural play area, a sand pit, a hopscotch area, a baby pool with a slide and a day care centre, and describes a school within the project.",
      "towers-podium-garden-view",
      f'<h2 id="list">What is listed</h2>{li(items("Children"))}<h2 id="check">What to check</h2>{li(["Whether play areas are visible from where parents sit and away from roads and parking.", "The surface under swings and slides, and shade for hot afternoons.", "Which school operates within the project, its board, fees and admission rules, since the developer\'s material does not say.", "The hours, staffing and charges of the day care centre."])}',
      "Children  ·  play areas and day care")
-amen("senior-citizen-amenities-at-ceratec-central-park", "Senior Citizen Amenities at Ceratec Central Park, Kharadi",
-     "Senior sit-out areas, temple, meditation area and foot-massage track at Ceratec Central Park, Kharadi: the developer's senior living spaces.",
+amen("senior-citizen-amenities-at-ceratec-central-park", "Senior Citizen Amenities at Ceratec Central Park Greater Kharadi",
+     "Senior sit-out areas, temple, meditation area and foot-massage track at Ceratec Central Park Greater Kharadi: the developer's senior living spaces.",
      ["The developer lists dedicated senior living spaces.", "Senior citizen sit-outs, a temple and a meditation area are listed.", "Check distances, level paths and seating."],
      "The developer describes dedicated senior living spaces at Ceratec Central Park. The master plan lists senior citizen sit-out areas, a temple with a senior citizen sit-out, a meditation area and an acupressure or foot-massage track.",
      "central-park-aerial-night",
      f'<h2 id="list">What is listed</h2>{li(items("Community and seniors")[:2] + ["Meditation area", "Acupressure track / foot massage track"])}<h2 id="check">What to check</h2>{li(["How far the sit-outs and the temple are from your tower and the lifts.", "Whether the paths are level, shaded and lit, with seating along the way.", "Handrails and non-slip surfaces on tracks and steps.", "Access to a healthcare facility and the nearest hospital, which our <a href=\"/blog/locality/schools-and-hospitals-near-awhalwadi-kharadi/\">schools and hospitals guide</a> explains how to check."])}',
      "Seniors  ·  sit-outs, temple, meditation")
 amen("theme-gardens-and-central-park-kharadi", "Theme Gardens and the Central Park at Ceratec Central Park",
-     "Theme gardens, central park, 2.5 lakh sq ft podium and forest walk at Ceratec Central Park, Kharadi: flower, fragrant, herbal and labyrinth gardens.",
+     "Theme gardens, central park, 2.5 lakh sq ft podium and forest walk at Ceratec Central Park Greater Kharadi: flower, fragrant, herbal and labyrinth gardens.",
      ["The developer lists a 2.5 lakh sq ft central podium.", "Eight theme gardens are listed, from flower to labyrinth.", "A sky walk and a forest walk are also listed."],
      "The project is named for its central park. The developer describes a central podium of 2.5 lakh sq ft, and the master plan lists theme gardens including a flower garden, a fragrant garden, a mound garden, a palm grove, a bougainvillea arbor, a herbal plantation, a Nakshatra garden and a labyrinth garden.",
      "central-park-aerial-night",
      f'<h2 id="list">What is listed</h2>{li(items("Theme gardens and green spaces"))}<h2 id="check">What to check</h2>{li(["Which gardens are at podium level and which are at ground level.", "Who maintains the planting and how mature the trees will be at handover.", "Whether the podium is car-free, since that decides how safe it is for children and older residents.", "How the gardens are drained and watered, and whether a water treatment plant serves them."])}',
      "Gardens  ·  2.5 lakh sq ft podium")
 amen("party-lawn-amphitheatre-and-mini-theatre", "Party Lawn, Amphitheatre and Theatre: Ceratec Central Park",
-     "Party lawn, barbecue deck, amphitheatre, stage, fireplace and mini theatre at Ceratec Central Park, Kharadi: the entertainment amenities.",
+     "Party lawn, barbecue deck, amphitheatre, stage, fireplace and mini theatre at Ceratec Central Park Greater Kharadi: the entertainment amenities.",
      ["The master plan lists a party lawn, a barbecue deck and a stage.", "An amphitheatre, a fireplace and a mini theatre are also listed.", "Ask about booking, noise rules and charges."],
      "For birthdays, festivals and weekend gatherings, the developer's list includes a buffet area, a party lawn, a gazebo sit-out, a barbecue deck, a stage, an amphitheatre performing area, a fireplace, a selfie point, a multipurpose hall, a festival celebration area and a mini theatre.",
      "towers-garden-sunset-view",
      f'<h2 id="list">What is listed</h2>{li(items("Party and entertainment"))}<h2 id="check">What to check</h2>{li(["How events are booked and whether there is a fee for private use.", "Noise rules and closing times, since the lawn and the amphitheatre are close to homes.", "Whether the multipurpose hall and the mini theatre are indoors with air-conditioning.", "Who manages the festival celebration area and how events are coordinated."])}',
      "Entertainment  ·  lawn, amphitheatre, theatre")
 amen("school-and-retail-within-ceratec-central-park", "School, Retail Avenue and Water Plant: Ceratec Central Park",
-     "The school within the project, the grand retail avenue, school bus bay and water treatment plant at Ceratec Central Park, Kharadi: what the developer states.",
+     "The school within the project, the grand retail avenue, school bus bay and water treatment plant at Ceratec Central Park Greater Kharadi: what the developer states.",
      ["The developer states a school within the project.", "A grand retail avenue and a school bus bay are listed.", "A water treatment plant and 24-metre road frontage are stated."],
      "Beyond leisure amenities, the developer lists infrastructure that affects daily life: a school within the project, the Grand Retail Avenue, a school bus bay, a water treatment plant and a 24-metre proposed road frontage. The master plan also marks the school playground.",
      "master-plan-and-amenities",
@@ -363,8 +363,8 @@ amen("lifestyle-deck-leisure-deck-and-play-courts", "Lifestyle Deck, Leisure Dec
 
 # ------------------------------------------------------------------ register
 CATS_NEW = {
-    "plans": ("floor-plans", "Floor plans", "Floor plans, room sizes and carpet-area breakdowns for every home type at Ceratec Central Park, Kharadi."),
-    "amen": ("amenity-guides", "Amenity guides", "Pools, tracks, clubhouses, courts, gardens and play areas at Ceratec Central Park, Kharadi, with what to ask about each."),
+    "plans": ("floor-plans", "Floor plans", "Floor plans, room sizes and carpet-area breakdowns for every home type at Ceratec Central Park Greater Kharadi."),
+    "amen": ("amenity-guides", "Amenity guides", "Pools, tracks, clubhouses, courts, gardens and play areas at Ceratec Central Park Greater Kharadi, with what to ask about each."),
 }
 for _p in TOPICS:
     C.GUIDES.append(_p)

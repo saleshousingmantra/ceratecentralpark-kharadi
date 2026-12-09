@@ -45,7 +45,7 @@ def stat(g):
 
 def short_title(t):
     t = re.sub(r"\s*\|.*$", "", t)
-    t = t.replace("Ceratec Central Park Kharadi ", "").replace("Ceratec Central Park ", "")
+    t = t.replace("Ceratec Central Park Greater Kharadi ", "").replace("Ceratec Central Park ", "")
     return t.strip()
 
 
