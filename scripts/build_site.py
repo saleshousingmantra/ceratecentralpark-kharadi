@@ -545,7 +545,7 @@ def home():
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="badge-pill"><span class="pulse" aria-hidden="true"></span>Token Booking Open &middot; Kharadi, Pune</p>
-      <h1 id="heroTitle"><span class="h1-a">Ceratec Central Park</span> <span class="h1-b">Kharadi, Pune</span> <span class="h1-c">Smart, Garden &amp; Duplex Homes: 2, 3 &amp; 4.5 BHK</span></h1>
+      <h1 id="heroTitle"><span class="h1-a">Ceratec Central Park,</span> <span class="h1-b">Greater Kharadi, Pune</span> <span class="h1-c">Smart, Garden &amp; Duplex Homes: 2, 3 &amp; 4.5 BHK</span></h1>
       <p class="tagline">at Awhalwadi, part of Greater Kharadi, by {DEV}</p>
       <ul class="hero-points">
         <li>{ic("building")}<span>2, 3 &amp; 4.5 BHK<br>7 Home Types</span></li>
@@ -585,7 +585,7 @@ def home():
 
 <section class="section band" id="configurations" aria-labelledby="configTitle"><div class="container">
   <h2 id="configTitle" class="section-title light rv">Configuration <span class="hl">&amp; Pricing in Kharadi</span></h2>
-  <p class="lead light rv">Seven home types from 717 to 1,850 sq.ft. carpet, priced from {PRICE_FROM} to {PRICE_TO}.</p>
+  <p class="lead light rv">Seven home types at Ceratec Central Park, Greater Kharadi, from 717 to 1,850 sq.ft. carpet, priced from {PRICE_FROM} to {PRICE_TO}.</p>
   <div class="price-list">{cards}</div>
   <p class="note light rv">*Prices and carpet areas as given in the developer's launch material. Terms and conditions apply; prices and offers are subject to change as per approvals. <a href="/blog/ceratec-central-park/ceratec-central-park-price-list/">Full price list</a> &middot; <a href="/blog/ceratec-central-park/2-bhk-flats-in-kharadi-awhalwadi/">2 BHK</a> &middot; <a href="/blog/ceratec-central-park/3-bhk-flats-in-kharadi-awhalwadi/">3 BHK</a> &middot; <a href="/blog/ceratec-central-park/4-5-bhk-duplex-in-kharadi-awhalwadi/">4.5 BHK duplex</a></p>
 </div></section>
@@ -600,7 +600,7 @@ def home():
 <section class="section alt" id="overview" aria-labelledby="overviewTitle"><div class="container">
   <h2 id="overviewTitle" class="section-title rv">{NAME} <span class="hl">Project Overview</span></h2>
   <div class="overview single rv"><div class="ov-text">
-    <p>{NAME} by <strong>{DEV}</strong> is at <strong>Awhalwadi, Kharadi, Pune</strong> and is part of the Greater Kharadi development, which the developer describes as a 26-acre development with 26 residential towers (B+G+P+21+ recreational storeys), 3,122 single and duplex residences, a 2.5 lakh sq ft central podium and 7 clubhouses.</p>
+    <p><strong>Ceratec Central Park, Greater Kharadi</strong> by <strong>{DEV}</strong> is at <strong>Awhalwadi, Kharadi, Pune</strong> and is part of the Greater Kharadi development, which the developer describes as a 26-acre development with 26 residential towers (B+G+P+21+ recreational storeys), 3,122 single and duplex residences, a 2.5 lakh sq ft central podium and 7 clubhouses.</p>
     <p>The developer also lists a school within the project, a grand retail avenue, dedicated senior living spaces, a water treatment plant, a 24-metre proposed road frontage and circular master planning for better light and ventilation. It describes the site as approximately 15 minutes from EON IT Park.</p>
     <p>The message is "More choices. More space. More lifestyle." The mix runs from compact smart 2 BHK homes to garden residences and 4.5 BHK luxury duplexes, so one community covers many household sizes. Read the full <a href="/blog/ceratec-central-park/ceratec-central-park-kharadi-overview/">project overview</a>.</p>
   </div></div>
