@@ -562,14 +562,14 @@ def home():
   </div>
 </section>
 
-<div class="container"><ul class="trust-strip rv">
+<div class="container"><ul class="trust-strip">
   <li>{ic("building")}<span><small>By</small>{DEV}</span></li>
   <li>{ic("pin")}<span><small>Location</small>Awhalwadi, Kharadi</span></li>
   <li class="hl-cell">{ic("calendar")}<span><small>Status</small>Booking Open</span></li>
 </ul></div>
 
 <section class="section tight promo" id="launch-offers" aria-label="Launch advertisements"><div class="container">
-  <ul class="promo-row rv" aria-label="{NAME} launch advertisements">{promo}</ul>
+  <ul class="promo-row" aria-label="{NAME} launch advertisements">{promo}</ul>
   <p class="note promo-note">Developer's launch advertisements. Terms and conditions apply; prices and offers are subject to change.</p>
 </div></section>
 
