@@ -530,6 +530,15 @@ def home():
                    f'{img(locmap, locmap_alt, sizes="(min-width: 1024px) 900px, 94vw")}</button><figcaption>Location map supplied by the developer. Tap to enlarge.</figcaption></figure>')
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
+    def _glc(x):
+        return (f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{blog_img(x, "(min-width: 1024px) 360px, 90vw")}</span>'
+                f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>')
+    glc_all = ""
+    for _cat, _meta in CATS.items():
+        _items = [x for x in GUIDES if x["cat"] == _cat]
+        if _items:
+            glc_all += (f'<div class="gl-group"><h3 class="gl-gh"><a href="/blog/{_meta[0]}/">{_meta[1]}</a><small>{len(_items)} guides</small></h3>'
+                        f'<ul class="guide-links">{"".join(_glc(x) for x in _items)}</ul></div>')
     promos = [('ceratec-central-park-gold-token-offer', 'Ceratec Central Park Greater Kharadi: Gold Token booking is open, token amount ₹51,000, total benefits ₹3.5 lakh, by Ceratec Group'), ('ceratec-central-park-platinum-token-offer', 'Ceratec Central Park Greater Kharadi: Platinum Token booking is open, token amount ₹1.5 lakh, total benefits ₹4.5 lakh, by Ceratec Group'), ('ceratec-central-park-price-range-offer', 'Ceratec Central Park Greater Kharadi: launch advertisement listing the home types 2 BHK, 2 BHK Garden, 3 BHK Smart, 3 BHK Smart Garden, 3 BHK, 3 BHK Garden and 4.5 BHK Duplex, starting from ₹78.99 lakh to ₹2.29 crore, by Ceratec Group')]
     promo = "".join(f'<li><button type="button" class="promo-b zoom" data-zoom="/images/promo/{f}.webp" data-alt="{E(a, True)}" aria-label="Enlarge advertisement">{img("/images/promo/" + f + ".webp", a, sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 72vw")}</button></li>' for f, a in promos)
     gs = {x["slug"]: x for x in GUIDES}
@@ -666,7 +675,7 @@ def home():
   <p class="gl-eyebrow rv">Free Buyer Guides</p>
   <h2 id="guidesTitle" class="section-title rv">Kharadi <span class="hl">Buyer Guides</span></h2>
   <p class="gl-sub rv">Plain, practical reads on the home types, the token offers and the locality, so you can decide with confidence.</p>
-  <ul class="guide-links rv">{glc}</ul>
+  {glc_all}
   <p class="gl-quick rv">{quick}</p>
   <p class="guide-more rv"><a class="btn btn-gold" href="/blog/">Explore all guides {ic("arrow")}</a></p>
 </div></section>
@@ -808,8 +817,8 @@ def sitemap_html():
 
 def utility_pages():
     ld = [{"@context": "https://schema.org", "@graph": [org()]}]
-    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME}", "Thank you for your enquiry about Ceratec Central Park Greater Kharadi.", "Thank you", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
-                                     ("/404.html", "404.html", f"Page Not Found | {NAME}", "The page you are looking for could not be found.", "Page not found", "This page does not exist or has moved.")):
+    for path, fn, t, d, h1, dek in (("/thank-you/", "thank-you/index.html", f"Thank You | {NAME}", "Thank you for your enquiry about Ceratec Central Park Greater Kharadi.", f"Thank you for your {SHORT} enquiry", f"We have received your enquiry for {SHORT}. The sales team will contact you shortly with the price list and brochure."),
+                                     ("/404.html", "404.html", f"Page Not Found | {NAME}", "The page you are looking for could not be found.", f"Page not found at {SHORT}", "This page does not exist or has moved.")):
         hh = head(t, d, path, ld, robots="noindex, nofollow" if "thank" in path else "noindex, follow", blog=True)
         w(fn, hh + f"""<body class="blog"><div id="rp" aria-hidden="true"></div>{header(True)}
 <main id="main"><section class="bhero"><div class="container"><h1>{h1}</h1><p class="dek">{dek}</p><p><a class="btn btn-gold" href="/">Back to the home page</a> <a class="btn btn-outline-light" href="/blog/">Browse guides</a></p></div></section></main>
