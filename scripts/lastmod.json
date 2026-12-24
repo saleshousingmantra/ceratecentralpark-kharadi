@@ -1,59 +1,31 @@
 {
 "/": {
 "date": "2026-12-24",
-"hash": "5b7e6783cf292c6d83ad9eabc494a8c3"
+"hash": "f9335b144797fcc533d8c62cbb6c2819"
 },
 "/about/": {
 "date": "2026-12-09",
 "hash": "6e51292805ac9e82d38cea8359e16bf0"
 },
 "/blog/": {
-"date": "2026-12-09",
-"hash": "25dba109b40ef1827494ca2065d3daa7"
+"date": "2026-12-24",
+"hash": "24f390934018b0c3930a853e0df3376d"
 },
 "/blog/amenity-guides/": {
-"date": "2026-12-09",
-"hash": "9fd0974135f72fba37eb27caf3f79a78"
+"date": "2026-12-24",
+"hash": "c9db9cd7114d75a4d7bae609272516da"
 },
 "/blog/amenity-guides/clubhouse-gym-and-spa-at-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "cd18c5ada9aa121c9ac5b735066a4244"
+"date": "2026-12-24",
+"hash": "dd1776851f6a95a898fd5ddaa5f15d20"
 },
 "/blog/amenity-guides/jogging-and-cycling-track-kharadi/": {
-"date": "2026-12-09",
-"hash": "57679647209e05e35e26769e45800126"
-},
-"/blog/amenity-guides/kids-play-areas-at-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "1b8241d0eae29f253b65b37dd4fec76e"
-},
-"/blog/amenity-guides/lifestyle-deck-leisure-deck-and-play-courts/": {
-"date": "2026-12-09",
-"hash": "6fff2e0630922fef2c1044a878149ab9"
-},
-"/blog/amenity-guides/party-lawn-amphitheatre-and-mini-theatre/": {
-"date": "2026-12-09",
-"hash": "f25a75a0ef8a055ef89170a81a2b1fc2"
-},
-"/blog/amenity-guides/school-and-retail-within-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "23a20d80a20e17a0761a8a2b7e527163"
-},
-"/blog/amenity-guides/senior-citizen-amenities-at-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "ca8f22a055e4d0b32465b4cbbe06bf7a"
-},
-"/blog/amenity-guides/sports-courts-at-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "f28a189589aa84f52f7eb76027ef9bd0"
+"date": "2026-12-24",
+"hash": "c30ac2397e5488db40bdcb40c2376bc5"
 },
 "/blog/amenity-guides/swimming-pool-and-jacuzzi-at-ceratec-central-park/": {
-"date": "2026-12-09",
-"hash": "a8dd30098f8c22072bb042392d168836"
-},
-"/blog/amenity-guides/theme-gardens-and-central-park-kharadi/": {
-"date": "2026-12-09",
-"hash": "80b6da3d9ce0f6e6f986a84938dfb8ba"
+"date": "2026-12-24",
+"hash": "f8086799024d85ad56f859637e95d2e9"
 },
 "/blog/buying-guides/": {
 "date": "2026-12-09",
@@ -64,8 +36,8 @@
 "hash": "8d05fe36ace256cb5cb461e374ec5700"
 },
 "/blog/buying-guides/ceratec-central-park-amenities-buyers-guide/": {
-"date": "2026-12-09",
-"hash": "120a2dc8f89c4186534c69392b65d0ee"
+"date": "2026-12-24",
+"hash": "13e448c5face4655696110438d710fca"
 },
 "/blog/buying-guides/ceratec-central-park-token-booking-explained/": {
 "date": "2026-12-09",
@@ -84,8 +56,8 @@
 "hash": "879401096dc47f1139d3d2b6e036eb15"
 },
 "/blog/calculators/home-loan-emi-calculator/": {
-"date": "2026-12-09",
-"hash": "7f5776b6a2ccb218dbe0dbb83ac5ac3c"
+"date": "2026-12-24",
+"hash": "fa76ef62017007845ae0dbcc8deab06c"
 },
 "/blog/calculators/total-flat-cost-calculator/": {
 "date": "2026-12-09",
@@ -128,244 +100,68 @@
 "hash": "c36548133f5dafbe8a2c0933633ea02b"
 },
 "/blog/flats-by-budget/": {
-"date": "2026-12-09",
-"hash": "3e78f79a2cbf2af483618e65800c348f"
-},
-"/blog/flats-by-budget/flats-under-1-25-crore-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "9523ec3e0f411b63300af82e0e3f5b15"
-},
-"/blog/flats-by-budget/flats-under-1-5-crore-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "b3ee1ab68e257b6a6e6490578f4f1f0a"
+"date": "2026-12-24",
+"hash": "890aa12950b4bcd7948d279c2d3df650"
 },
 "/blog/flats-by-budget/flats-under-1-crore-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "d612bd7aa81c4b046d30780effdc4ebd"
-},
-"/blog/flats-by-budget/flats-under-2-crore-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "e9921540d9bc7522b2a6f30ade7080b0"
-},
-"/blog/flats-by-budget/flats-under-90-lakh-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "d4d851bb65b42144bceba274eced1279"
+"date": "2026-12-24",
+"hash": "939f3faee6fcafb3233c090413920c0d"
 },
 "/blog/floor-plans/": {
-"date": "2026-12-09",
-"hash": "88fccd474e32fca56e05418f1272f702"
-},
-"/blog/floor-plans/1056-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "7504a43da8c65f7eca46f116d235bc0b"
-},
-"/blog/floor-plans/1219-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "b77be1abde492a0b4f41e9c6737dc26d"
-},
-"/blog/floor-plans/1358-sq-ft-duplex-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "23ac4512e688301ca32967f8de73aea0"
-},
-"/blog/floor-plans/1850-sq-ft-duplex-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "4a0eb701dcc7fde291905d7ff157f2fe"
+"date": "2026-12-24",
+"hash": "c794868b93cad588e658598c12a4e980"
 },
 "/blog/floor-plans/2-bhk-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "7385f15eed1d1a6c50faa9dec177524e"
+"date": "2026-12-24",
+"hash": "7db884795e49a6e1569470d462bb2d15"
 },
 "/blog/floor-plans/2-bhk-garden-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "1b39865afca9ce2ed60d4e8688d8f6cd"
+"date": "2026-12-24",
+"hash": "93846c0109d1232b2dbde9804a9516f4"
 },
 "/blog/floor-plans/3-bhk-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "6510f9f6b7d53b9e9ceab9ae348827c9"
+"date": "2026-12-24",
+"hash": "f10b12104a1b5725d41bc481f00e28ac"
 },
 "/blog/floor-plans/3-bhk-garden-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "d87e6c5e7643f168b46c48331492d59d"
+"date": "2026-12-24",
+"hash": "3242eebe68aca5e795ba998fa58c9ed6"
 },
 "/blog/floor-plans/4-5-bhk-duplex-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "6e2bc018e740c31cd1b220ccdd05b2ae"
-},
-"/blog/floor-plans/717-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "31cc54add06b53c997790a8a27ea093b"
-},
-"/blog/floor-plans/787-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "d05b39cce46a8af0146924d4b68db6f9"
+"date": "2026-12-24",
+"hash": "80f724c2b644cd3ff12849f1d34986ed"
 },
 "/blog/floor-plans/858-sq-ft-flat-floor-plan-kharadi/": {
-"date": "2026-12-09",
-"hash": "d9992bfceaf48a8d76b6441b320ab36a"
-},
-"/blog/floor-plans/884-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "fda0a981a067f41dffcf346b1584229c"
-},
-"/blog/floor-plans/997-sq-ft-flat-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "423706869333969e7e4f47e45720f2c3"
-},
-"/blog/floor-plans/ceratec-central-park-floor-plan-pdf/": {
-"date": "2026-12-09",
-"hash": "81c1aaa3938644fdb8cbc68b18213999"
-},
-"/blog/floor-plans/flat-carpet-vs-balcony-area-ceratec-floor-plans/": {
-"date": "2026-12-09",
-"hash": "c1fe9024162dcc06698b347d93b7d58e"
+"date": "2026-12-24",
+"hash": "846c3b0e285e51dc8b047648c1d72d4b"
 },
 "/blog/home-types-by-area/": {
-"date": "2026-12-09",
-"hash": "844b6e955af44f9706f9ab4fb9a42ecb"
-},
-"/blog/home-types-by-area/2-bhk-flats-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "2909b66adf47473fa4042290e952a8ec"
-},
-"/blog/home-types-by-area/2-bhk-flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "f998cdcd4f5c82deecd58c01588c4e9e"
-},
-"/blog/home-types-by-area/2-bhk-flats-in-pune/": {
-"date": "2026-12-09",
-"hash": "7481515dd3168c23f8a3eafc7cf871ad"
-},
-"/blog/home-types-by-area/3-bhk-flats-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "5da12d7919a823c6a54a266229943890"
-},
-"/blog/home-types-by-area/3-bhk-flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "d45f842d4c08add020817afe1c45ec23"
-},
-"/blog/home-types-by-area/3-bhk-flats-in-pune/": {
-"date": "2026-12-09",
-"hash": "6fdca45f1a88208aa11ed2616b7028a5"
-},
-"/blog/home-types-by-area/4-5-bhk-duplex-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "f27d7ac30b507faa253c2a0440128b2b"
-},
-"/blog/home-types-by-area/4-5-bhk-duplex-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "80595bb529271992ac18e74a9a8dd862"
-},
-"/blog/home-types-by-area/4-5-bhk-duplex-in-pune/": {
-"date": "2026-12-09",
-"hash": "0aae0a4c658ba1c10d6f717d23efb5b7"
-},
-"/blog/home-types-by-area/duplex-flats-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "19864b5113c026b9f0946f4e289632f8"
-},
-"/blog/home-types-by-area/duplex-flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "8c4b57daa43239969cd1922b951bcb2c"
-},
-"/blog/home-types-by-area/duplex-flats-in-pune/": {
-"date": "2026-12-09",
-"hash": "0932fb4586e30d71d82166002f3c9205"
-},
-"/blog/home-types-by-area/flats-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "f520194ee4ef83996e5738650676c1ae"
+"date": "2026-12-24",
+"hash": "2c25e84a5d7c18ee1b2f1e5a288fcc2c"
 },
 "/blog/home-types-by-area/flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "031d5b461f9180dd36b1620f8478c4ef"
-},
-"/blog/home-types-by-area/flats-in-pune/": {
-"date": "2026-12-09",
-"hash": "0ad588c76e95a4912660fe3274af4a91"
-},
-"/blog/home-types-by-area/simplex-flats-in-awhalwadi/": {
-"date": "2026-12-09",
-"hash": "fa964594e03dc326bc61f51d94b1116d"
-},
-"/blog/home-types-by-area/simplex-flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "6cfaf2807c6bd974a55ec2ed02e7a777"
-},
-"/blog/home-types-by-area/simplex-flats-in-pune/": {
-"date": "2026-12-09",
-"hash": "ef3733ff8fd5e70d8df4baf76c7a3d84"
+"date": "2026-12-24",
+"hash": "3110ede35f498bf709a8553ec8f23ec1"
 },
 "/blog/kharadi-flat-guides/": {
-"date": "2026-12-09",
-"hash": "4b2787bd60fc9641697ed7ead59cd24e"
-},
-"/blog/kharadi-flat-guides/carpet-area-vs-built-up-area-vs-super-built-up/": {
-"date": "2026-12-09",
-"hash": "02d605f807ef572961ecb520fa96399e"
+"date": "2026-12-24",
+"hash": "f6563b48b6ce3624a6f0baf3fb473a34"
 },
 "/blog/kharadi-flat-guides/ceratec-central-park-brochure/": {
-"date": "2026-12-09",
-"hash": "ba985e680377f32ce9112bc412fe85d2"
+"date": "2026-12-24",
+"hash": "807919275b3af670dbfcfb5391ed7e7a"
 },
 "/blog/kharadi-flat-guides/ceratec-central-park-location-map/": {
-"date": "2026-12-09",
-"hash": "8179c0012e162cde6c8c684e4dbe88aa"
+"date": "2026-12-24",
+"hash": "f481bd993bbea0a6df860ef956995be7"
 },
 "/blog/kharadi-flat-guides/ceratec-central-park-possession-date/": {
-"date": "2026-12-09",
-"hash": "1833c77b45eeed0fffe8400055b82d64"
+"date": "2026-12-24",
+"hash": "236079ef8c0ee2dc078195284a72d471"
 },
 "/blog/kharadi-flat-guides/ceratec-central-park-reviews-is-it-worth-buying/": {
-"date": "2026-12-09",
-"hash": "0e2266b5c814c2cf80f102e914444cc5"
-},
-"/blog/kharadi-flat-guides/ceratec-central-park-site-visit-guide/": {
-"date": "2026-12-09",
-"hash": "e68b5ca50c3a3a65dd9ea3c82b9792a3"
-},
-"/blog/kharadi-flat-guides/family-3-bhk-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "0fcbee9cc5271d6c00bc9d9d2ccd4ac0"
-},
-"/blog/kharadi-flat-guides/first-home-2-bhk-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "aee292c2a22350ce94ea0730ae56636d"
-},
-"/blog/kharadi-flat-guides/flats-for-it-professionals-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "ff3414bbdc8b75859577d4b455fbb965"
-},
-"/blog/kharadi-flat-guides/flats-near-eon-it-park-kharadi/": {
-"date": "2026-12-09",
-"hash": "0818aa70b64485a7d035511550705c1a"
-},
-"/blog/kharadi-flat-guides/flats-near-gera-commerzone-kharadi/": {
-"date": "2026-12-09",
-"hash": "bc2010a75cf12f4d05e7dc176dcd056b"
-},
-"/blog/kharadi-flat-guides/flats-near-pune-airport-kharadi/": {
-"date": "2026-12-09",
-"hash": "cdfcf52a05cf683438a5a29f6925edc1"
-},
-"/blog/kharadi-flat-guides/flats-near-world-trade-center-kharadi/": {
-"date": "2026-12-09",
-"hash": "224dfc0d99ba025dd98623a5481920c3"
-},
-"/blog/kharadi-flat-guides/home-loan-checklist-for-new-flat/": {
-"date": "2026-12-09",
-"hash": "2ad9a7ddc762e74e1bf702e6c3e7e645"
-},
-"/blog/kharadi-flat-guides/invest-in-kharadi-flat-checklist/": {
-"date": "2026-12-09",
-"hash": "d41db8bd1836f2da00dee8267f59298b"
-},
-"/blog/kharadi-flat-guides/new-launch-flats-in-kharadi/": {
-"date": "2026-12-09",
-"hash": "cff9bdddeeb51521805a359525d069ce"
-},
-"/blog/kharadi-flat-guides/premium-flats-in-kharadi-pune/": {
-"date": "2026-12-09",
-"hash": "f6bca2dcf497acf9a3a518b409d37998"
+"date": "2026-12-24",
+"hash": "b513065068e97325756151a950930eb8"
 },
 "/blog/locality/": {
 "date": "2026-12-09",
@@ -392,7 +188,7 @@
 "hash": "43121ba5e7ee5fd507b61bb49e32082d"
 },
 "/sitemap/": {
-"date": "2026-12-09",
-"hash": "4e5809a7dc648c4e4917db5e568f4680"
+"date": "2026-12-24",
+"hash": "86cd42003c1ca408590b776d06f4c723"
 }
 }
