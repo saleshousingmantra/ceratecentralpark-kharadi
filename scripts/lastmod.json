@@ -1,15 +1,15 @@
 {
 "/": {
-"date": "2026-12-30",
-"hash": "d751ba5201e474ecefe934d949283298"
+"date": "2026-12-31",
+"hash": "c04ac7b2bbfc90824a9a66919a6cd5ca"
 },
 "/about/": {
 "date": "2026-12-09",
 "hash": "6e51292805ac9e82d38cea8359e16bf0"
 },
 "/blog/": {
-"date": "2026-12-30",
-"hash": "2e9448221544163bbee6d112b85e32ad"
+"date": "2026-12-31",
+"hash": "6b27005572afcf45e5100be87d2fdc60"
 },
 "/blog/amenity-guides/": {
 "date": "2026-12-28",
@@ -64,8 +64,8 @@
 "hash": "8d05fe36ace256cb5cb461e374ec5700"
 },
 "/blog/buying-guides/ceratec-central-park-amenities-buyers-guide/": {
-"date": "2026-12-24",
-"hash": "13e448c5face4655696110438d710fca"
+"date": "2026-12-31",
+"hash": "120a2dc8f89c4186534c69392b65d0ee"
 },
 "/blog/buying-guides/ceratec-central-park-token-booking-explained/": {
 "date": "2026-12-09",
@@ -128,12 +128,28 @@
 "hash": "c36548133f5dafbe8a2c0933633ea02b"
 },
 "/blog/flats-by-budget/": {
-"date": "2026-12-24",
-"hash": "890aa12950b4bcd7948d279c2d3df650"
+"date": "2026-12-31",
+"hash": "3e78f79a2cbf2af483618e65800c348f"
+},
+"/blog/flats-by-budget/flats-under-1-25-crore-in-kharadi/": {
+"date": "2026-12-31",
+"hash": "9523ec3e0f411b63300af82e0e3f5b15"
+},
+"/blog/flats-by-budget/flats-under-1-5-crore-in-kharadi/": {
+"date": "2026-12-31",
+"hash": "b3ee1ab68e257b6a6e6490578f4f1f0a"
 },
 "/blog/flats-by-budget/flats-under-1-crore-in-kharadi/": {
-"date": "2026-12-28",
-"hash": "5929d628bfdf58f5280eb4acc6b8c94c"
+"date": "2026-12-31",
+"hash": "d612bd7aa81c4b046d30780effdc4ebd"
+},
+"/blog/flats-by-budget/flats-under-2-crore-in-kharadi/": {
+"date": "2026-12-31",
+"hash": "e9921540d9bc7522b2a6f30ade7080b0"
+},
+"/blog/flats-by-budget/flats-under-90-lakh-in-kharadi/": {
+"date": "2026-12-31",
+"hash": "41792f1bf4b3af10c6cd246549eb4694"
 },
 "/blog/floor-plans/": {
 "date": "2026-12-26",
@@ -204,12 +220,16 @@
 "hash": "c1fe9024162dcc06698b347d93b7d58e"
 },
 "/blog/home-types-by-area/": {
-"date": "2026-12-24",
-"hash": "2c25e84a5d7c18ee1b2f1e5a288fcc2c"
+"date": "2026-12-31",
+"hash": "b0952b379e88cd96495e7626c7776731"
+},
+"/blog/home-types-by-area/2-bhk-flats-in-kharadi/": {
+"date": "2026-12-31",
+"hash": "7edd93b0e570cef0c36359ade7b7617e"
 },
 "/blog/home-types-by-area/flats-in-kharadi/": {
-"date": "2026-12-24",
-"hash": "3110ede35f498bf709a8553ec8f23ec1"
+"date": "2026-12-31",
+"hash": "6e25d8f414a70623cd05af5238a84921"
 },
 "/blog/kharadi-flat-guides/": {
 "date": "2026-12-30",
@@ -248,12 +268,12 @@
 "hash": "aee292c2a22350ce94ea0730ae56636d"
 },
 "/blog/kharadi-flat-guides/flats-for-it-professionals-in-kharadi/": {
-"date": "2026-12-29",
-"hash": "ca324b4d74d7cebd9b9be12f5df75a70"
+"date": "2026-12-31",
+"hash": "ff3414bbdc8b75859577d4b455fbb965"
 },
 "/blog/kharadi-flat-guides/flats-near-eon-it-park-kharadi/": {
-"date": "2026-12-28",
-"hash": "e43805c05eff5eeb9b8c899084a50a53"
+"date": "2026-12-31",
+"hash": "4aed590c1d900f1fe4323d6d5163b9e8"
 },
 "/blog/kharadi-flat-guides/flats-near-gera-commerzone-kharadi/": {
 "date": "2026-12-29",
@@ -308,7 +328,7 @@
 "hash": "43121ba5e7ee5fd507b61bb49e32082d"
 },
 "/sitemap/": {
-"date": "2026-12-30",
-"hash": "30c41027237bb2e9b9d23ce80d9c837c"
+"date": "2026-12-31",
+"hash": "3cd319cf83320940c1f32c71761eaf3a"
 }
 }
